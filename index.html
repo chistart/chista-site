@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chista — generative paintings</title>
-<meta name="description" content="Chista is a painter, illustrator and architect who works in code: generative series that begin by hand, each with its own engine for watercolour, pastel, ink, etching, wool or oil.">
+<meta name="description" content="Chista is a generative artist trying to paint with code, building a unique painting engine for each project.">
 <meta property="og:title" content="Chista — generative paintings">
 <meta property="og:description" content="Paintings that begin by hand and finish in code.">
 <meta property="og:image" content="https://chista.design/img/divoni-0.jpg">
@@ -402,8 +402,10 @@ ${EARLIER.map(e => `<a class="erow reveal" href="${e.url}"><span class="t">${esc
 <div class="box reveal"><p class="k" style="color:var(--mute)">Not yet released</p><p class="nm">New series</p><p>The other series on this site have not been released yet. Follow on X to hear first when the next one opens.</p><div class="bs"><a class="pill" href="${L.x}">@chistaai</a></div></div>
 </div></div>
 <div class="sec about" id="about"><h2 class="reveal">About</h2><div class="tx">
-<p class="reveal">I’m Chista, a painter, illustrator and architect who works in code. Since 2022 I have been turning my drawings and paintings into generative systems: cubist women, Japanese warriors, rugs, gardens, marbled paper, abstract fields of colour.</p>
-<p class="reveal">Most of my time goes into the tools. Each series gets its own engine, written for that work alone: a watercolour that bleeds on washi, a pastel that stays wet, a wool pile you could almost touch. The projects are where those techniques grow.</p>
+<p class="reveal">I'm Chista, a generative artist trying to paint with code.</p>
+<p class="reveal">I write my own tools and build a new painting engine for each project. I want algorithms to do more than generate images. I want them to hold a brush, mix colours, follow an idea, and explore possibilities far beyond what I could paint by hand.</p>
+<p class="reveal">Every project begins with something I want to express. The code is simply how I give it room to grow.</p>
+<p class="reveal">The imagination is mine. The possibilities are endless.</p>
 <p class="s reveal">Previous releases: sixteen collections on Tezos (2022–2023), Verse, Highlight. BONJOY on Base, 2026.</p></div></div>
 <footer><span>© 2026 Chista</span><span class="lk"><a href="${L.x}">X</a><a href="${L.opensea}">OpenSea</a><a href="${L.objkt}">objkt</a><a href="${L.seed}">seeded.art</a></span></footer>`;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

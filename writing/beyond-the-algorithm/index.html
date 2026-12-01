@@ -4,7 +4,7 @@
 <meta name="description" content="Generative art between artistic discovery, visual intelligence and market repetition. An essay by Chista.">
 <meta property="og:title" content="Beyond the Algorithm — Chista"><meta property="og:description" content="Generative art between artistic discovery, visual intelligence and market repetition.">
 <meta property="og:url" content="https://chista.design/writing/beyond-the-algorithm/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@chistaai">
-<link rel="icon" href="../../seal.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><style>
+<link rel="icon" href="../../seal.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
 :root{--disp:'Cormorant Garamond',Georgia,serif;--ui:'Jost',system-ui,sans-serif;--paper:#F5F2EC;--ink:#1B1917;--mute:#8A8076;--soft:#4B443D;--red:#B0322A;--night:#0E0D0C;--nink:#EDE7DD;--out:cubic-bezier(.22,1,.36,1);--col:min(680px,calc(100vw - 40px));--wide:min(1180px,calc(100vw - 28px))}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:clamp(19px,1.35vw + 12px,23px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -170,6 +170,83 @@ footer a{text-decoration:none}
  .top nav{gap:14px;font-size:11px}.logo .sig{height:30px}
  .fig{margin:40px 0 48px}
 }
+/* ============ REDESIGN ============ */
+:root{--disp:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#F4F0E8;--ink:#1E1B18;--soft:#544C43;--mute:#8F857A;--line:#1E1B1824;--col:min(660px,calc(100vw - 44px));--wide:min(1240px,calc(100vw - 32px))}
+body{font-family:var(--body);font-size:clamp(18px,.55vw + 15px,21px);line-height:1.68;font-optical-sizing:auto;font-weight:380;color:var(--ink)}
+.top nav{font-size:11px;letter-spacing:.14em}
+.kick,.meta,.srcs,.back h3,footer{font-size:11px;letter-spacing:.16em}
+.mast h1{font-family:var(--disp);font-weight:400;font-size:clamp(64px,13vw,220px);line-height:.84;letter-spacing:-.02em}
+.mast .sub{font-family:var(--disp);font-style:italic;font-size:clamp(22px,2.4vw,36px);line-height:1.2}
+.toc{font-family:var(--disp);font-size:22px;line-height:1.2;column-gap:56px;padding-top:80px}
+.toc a{padding:8px 0;border-bottom:1px solid var(--line)}
+.toc a span{font-size:10px;letter-spacing:.1em;padding-top:7px}
+.sec{padding-top:16vh}
+.sh{grid-template-columns:auto;gap:22px;margin:0 0 44px;padding-top:22px;border-top:1px solid var(--ink)}
+.sh .num{font-size:11px;letter-spacing:.14em;color:var(--red)}
+.sh .num i{font-style:normal;color:var(--mute);margin-left:6px}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:clamp(42px,5.4vw,82px);line-height:.98;letter-spacing:-.015em}
+.sec p{margin:0 0 1.1em}
+.lede{font-size:1.12em;line-height:1.6}
+.lede::first-letter{font-family:var(--disp);font-size:4.4em;line-height:.8;padding:.06em .08em 0 0;color:var(--ink)}
+.pull{font-family:var(--disp);font-size:clamp(32px,3.8vw,54px);line-height:1.08;margin:1.4em 0;padding:0 0 0 28px;border-left:2px solid var(--red)}
+.pull::before{display:none}
+.coda .final{font-family:var(--disp)}
+figcaption{font-size:11.5px;line-height:1.6;grid-template-columns:64px 1fr}
+figcaption>span{font-size:10px}
+.pc{font-family:var(--ui)!important;font-style:normal!important;font-size:11.5px!important;line-height:1.6!important;text-align:left!important;max-width:620px!important;margin:16px 0 0!important;color:var(--soft)}
+.bt{font-size:10.5px;letter-spacing:.12em;border-radius:0;padding:9px 14px}
+.plate{margin:64px 0 72px}
+.pi{background:none!important;aspect-ratio:auto!important;display:block;overflow:visible}
+.pi img{max-width:100%;max-height:none;width:100%;height:auto;box-shadow:none;outline:1px solid var(--line)}
+.pls{align-items:start}
+.plate.n1 .pls{grid-template-columns:minmax(0,760px)}
+.plate.pair .pl:first-child::after{top:30%}
+.pl p{font-size:11px;line-height:1.5;margin-top:10px}
+.pl p b{font-weight:500}
+.pl p span{font-size:10px}
+.plate.six .pls{grid-template-columns:repeat(3,1fr)}
+.plate.six .pl:first-child{grid-column:span 2;grid-row:span 2}
+.spread,.strip{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:90px 0;padding:clamp(40px,7vw,110px) 0}
+.spread.rv,.strip.rv{translate:none}
+.spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center;padding-left:max(16px,calc((100vw - 1240px)/2));padding-right:max(16px,calc((100vw - 1240px)/2));box-sizing:border-box}
+.spread.dark{background:#14120F;color:#EEE7DC}
+.spread:not(.dark){background:#E9E2D5}
+.sp-media img,.sp-media video{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sp-k{display:block;font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.spread.dark .sp-k{color:#E2796D}
+.sp-text h3,.st-head h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;margin:0 0 22px;letter-spacing:-.01em}
+.sp-text p,.st-head p{font-family:var(--body);font-style:italic;font-size:clamp(17px,1.2vw,20px);line-height:1.6;margin:0 0 26px;max-width:38ch}
+.sp-text dl{margin:0 0 26px;border-top:1px solid currentColor}
+.sp-text dl div{display:grid;grid-template-columns:90px 1fr;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.35);font-family:var(--ui);font-size:11px}
+.sp-text dt{opacity:.6;text-transform:uppercase;letter-spacing:.14em;font-size:10px;padding-top:1px}
+.sp-text dd{margin:0}
+.sp-th{display:flex;gap:14px;margin:0 0 26px}
+.sp-th a{flex:1;max-width:150px;text-decoration:none}
+.sp-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.sp-th span{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.06em;margin-top:7px;opacity:.75}
+.sp-go{font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.sp-go::after{content:' \2192'}
+.strip{background:#14120F;color:#EEE7DC}
+.st-head{width:var(--wide);margin:0 auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.st-head .sp-k{grid-column:1/-1;margin:0;color:#E2796D}
+.st-head p{margin:0}
+.st-row{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2)) 10px;scrollbar-width:none}
+.st-row::-webkit-scrollbar{display:none}
+.st-row a{flex:0 0 clamp(220px,26vw,340px);scroll-snap-align:start;text-decoration:none;color:inherit}
+.st-row a div{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#1E1B17}
+.st-row img{max-width:86%;max-height:86%;object-fit:contain;box-shadow:0 30px 60px -30px #000}
+.st-row b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;margin:14px 0 2px}
+.st-row span{font-family:var(--ui);font-size:10.5px;opacity:.65}
+.qs h4,.share b,.trip h4,.tl-it em,.works a{font-family:var(--disp)}
+.qs h4{font-size:28px}
+@media (max-width:860px){
+ .spread{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
+ .st-head{grid-template-columns:1fr;gap:14px}
+ .sp-text p{max-width:none}
+ .st-row a{flex-basis:72vw}
+ .plate.six .pls{grid-template-columns:repeat(2,1fr)}
+}
+
 </style></head>
 <body>
 <div id="progress"></div>
@@ -179,9 +256,9 @@ footer a{text-decoration:none}
 <div class="t"><p class="kick">Essay</p><h1>Beyond the <em>Algorithm</em></h1>
 <p class="sub"><span>Generative art between artistic discovery, visual intelligence and market repetition</span></p></div>
 <div class="meta"><span>By <b>Chista</b></span><span>December 2026</span><span>Twelve parts · twelve figures</span><span>About 18 minutes</span></div></header>
-<nav aria-label="Contents"><ol class="toc"><li><a href="#s1"><span>I</span>Art before the computer</a></li><li><a href="#s2"><span>II</span>A history that began long before Web3</a></li><li><a href="#s3"><span>III</span>Generating images versus thinking visually</a></li><li><a href="#s4"><span>IV</span>The algorithm existed before the software</a></li><li><a href="#s5"><span>V</span>Abstraction as a territory of discovery</a></li><li><a href="#s6"><span>VI</span>Code is not merely a tool: it is a material</a></li><li><a href="#s7"><span>VII</span>When a technique becomes a brand</a></li><li><a href="#s8"><span>VIII</span>Repetition as research versus repetition as production</a></li><li><a href="#s9"><span>IX</span>The market as an invisible algorithm</a></li><li><a href="#s10"><span>X</span>The illusion of infinite originality</a></li><li><a href="#s11"><span>XI</span>Towards a more demanding generative art criticism</a></li><li><a href="#s12"><span>XII</span>Beyond the algorithm</a></li></ol></nav>
+<nav aria-label="Contents"><ol class="toc"><li><a href="#s1"><span>01</span>Art before the computer</a></li><li><a href="#s2"><span>02</span>A history that began long before Web3</a></li><li><a href="#s3"><span>03</span>Generating images versus thinking visually</a></li><li><a href="#s4"><span>04</span>The algorithm existed before the software</a></li><li><a href="#s5"><span>05</span>Abstraction as a territory of discovery</a></li><li><a href="#s6"><span>06</span>Code is not merely a tool: it is a material</a></li><li><a href="#s7"><span>07</span>When a technique becomes a brand</a></li><li><a href="#s8"><span>08</span>Repetition as research versus repetition as production</a></li><li><a href="#s9"><span>09</span>The market as an invisible algorithm</a></li><li><a href="#s10"><span>10</span>The illusion of infinite originality</a></li><li><a href="#s11"><span>11</span>Towards a more demanding generative art criticism</a></li><li><a href="#s12"><span>12</span>Beyond the algorithm</a></li></ol></nav>
 <main>
-<section class="sec" id="s1"><header class="sh rv"><span class="num">I</span><h2>Art before the computer</h2></header>
+<section class="sec" id="s1"><header class="sh rv"><span class="num">01<i>/ 12</i></span><h2>Art before the computer</h2></header>
 <p class="lede">Generative art did not begin with blockchain technology, nor did it begin with the invention of the computer. Its intellectual foundations lie much deeper in the history of art, mathematics, architecture, music and our understanding of natural systems.</p>
 <p>Long before artists had access to programming languages, they explored repetition, chance, geometric transformation, procedural instructions and the relationship between order and disorder. The computer introduced a new possibility: these investigations could become executable systems, capable of producing results beyond the artist’s immediate predictions.</p>
 <figure class="fig night wide rv" data-fig="order"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><label class="sl"><span>Order</span><input type="range" min="0" max="100" value="25" aria-label="Disorder"><span>Disorder</span></label><span class="val">order</span></div><figcaption><span>Fig. 1</span><div>Order and disorder are not opposites but a continuum. The same rule, with one parameter loosened, drifts from a grid into a field. <em>Set the balance with the slider; touch the field to disturb it locally.</em></div></figcaption></figure>
@@ -190,7 +267,7 @@ footer a{text-decoration:none}
 <figure class="plate rv n2 pair"><div class="pls"><a class="pl" href="https://commons.wikimedia.org/wiki/Category:Highway_and_Byways_by_Paul_Klee" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/klee.jpg" alt="Paul Klee, Highway and Byways"></div><p><b>Paul Klee</b>, <em>Highway and Byways</em>, 1929<span>Museum Ludwig, Cologne</span></p></a><a class="pl" href="https://zkm.de/en/artworks/hommage-a-paul-klee-nr-2" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/nake.jpg" alt="Frieder Nake, Hommage à Paul Klee Nr. 2"></div><p><b>Frieder Nake</b>, <em>Hommage à Paul Klee Nr. 2</em>, 1965<span>ZKM | Center for Art and Media Karlsruhe</span></p></a></div><figcaption class=pc>By hand, then by program. Klee taught visual elements as forces and relations; thirty-six years later Nake turned a Klee painting into code.</figcaption></figure>
 <p class="srcs">Sources <a href="#R01">1</a> <a href="#R02">2</a> <a href="#R03">3</a> <a href="#R14">14</a></p>
 </section>
-<section class="sec" id="s2"><header class="sh rv"><span class="num">II</span><h2>A history that began long before Web3</h2></header>
+<section class="sec" id="s2"><header class="sh rv"><span class="num">02<i>/ 12</i></span><h2>A history that began long before Web3</h2></header>
 <p>The early computer-art exhibitions of 1965, followed by Cybernetic Serendipity in 1968, established many questions that remain central to generative art today: authorship, automation, randomness, artistic autonomy and the relationship between human intention and machine execution. These questions were never exclusively technological. They belonged to the broader intellectual history of twentieth-century art.</p>
 <p>Jasia Reichardt’s exhibition at the Institute of Contemporary Arts in London brought artists, engineers, musicians and computer scientists into a shared experimental space. The 1966 exhibition Systemic Painting at the Guggenheim had already foregrounded formal systems in painting. Both exhibitions offer a useful corrective to the notion that algorithmic art emerged in isolation from traditional artistic inquiry.</p>
 <figure class="plate rv n2 "><div class="pls"><a class="pl" href="https://archive.studiointernational.com/SICS1968/StudioInternationalCyberneticSerendipity-1968.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/cyber.jpg" alt="Jasia Reichardt (ed.), Cybernetic Serendipity: The Computer and the Arts"></div><p><b>Jasia Reichardt (ed.)</b>, <em>Cybernetic Serendipity: The Computer and the Arts</em>, 1968<span>Studio International, London</span></p></a><a class="pl" href="https://www.lacma.org/art/exhibition/coded-art-enters-computer-age-1952-1982" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/coded.jpg" alt="Leslie Jones (ed.), Coded: Art Enters the Computer Age, 1952–1982"></div><p><b>Leslie Jones (ed.)</b>, <em>Coded: Art Enters the Computer Age, 1952–1982</em>, 2023<span>LACMA / DelMonico Books</span></p></a></div></figure>
@@ -199,17 +276,17 @@ footer a{text-decoration:none}
 <figure class="fig paper wide rv" data-fig="timeline"><div class="fwrap"></div><figcaption><span>Fig. 2</span>A longer history. Procedural thinking in art, a century before blockchain.</figcaption></figure>
 <p class="srcs">Sources <a href="#R04">4</a> <a href="#R05">5</a> <a href="#R09">9</a> <a href="#R06">6</a> <a href="#R07">7</a> <a href="#R08">8</a> <a href="#R25">25</a> <a href="#R26">26</a></p>
 </section>
-<section class="sec" id="s3"><header class="sh rv"><span class="num">III</span><h2>Generating images versus thinking visually</h2></header>
+<section class="sec" id="s3"><header class="sh rv"><span class="num">03<i>/ 12</i></span><h2>Generating images versus thinking visually</h2></header>
 <p>There is an important distinction between generating images through code and thinking visually through code.</p>
 <p>A person who has spent years studying drawing, painting, sculpture, composition, abstraction and art history carries an extensive visual archive in their mind. This archive influences not only what they create, but also what they are capable of imagining. Visual intelligence involves understanding relationships between forms, tension, rhythm, space, colour, material, meaning and perception.</p>
-<figure class="plate studio rv n3 "><span class="stk">From the studio</span><div class="pls"><a class="pl" href="../../#p/cubist"><div class="pi"><img loading="lazy" src="../../img/cube-c0.jpg" alt="Chista, Cube Girls"></div><p><b>Chista</b>, <em>Cube Girls</em><span>engine built from my pastel drawings</span></p></a><a class="pl" href="../../#p/divoni"><div class="pi"><img loading="lazy" src="../../img/divoni-0.jpg" alt="Chista, Divoni"></div><p><b>Chista</b>, <em>Divoni</em><span>from more than a hundred hand drawings</span></p></a><a class="pl" href="../../#p/simorgh"><div class="pi"><img loading="lazy" src="../../img/simorgh-1.jpg" alt="Chista, Simorgh"></div><p><b>Chista</b>, <em>Simorgh</em><span>from Persian book painting</span></p></a></div><figcaption class=pc>Each of these systems begins with drawings made by hand. The code does not replace that visual memory; it is written in its language.</figcaption></figure>
+<aside class="spread rv dark"><div class="sp-media"><a href="../../#p/cubist"><img loading="lazy" src="../../img/cube-c0.jpg" alt="Chista, Cube Girls"></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Cube Girls</span><h3>The drawing comes first</h3><p>Every system I write begins on paper. Cube Girls grew out of a series of my own cubist pastel portraits; the code learned their decisions — where a face breaks into planes, how a cheek takes colour — rather than inventing them.</p><dl><div><dt>Source</dt><dd>Hand-drawn pastel portraits</dd></div><div><dt>Engine</dt><dd>Custom, written for this series</dd></div></dl><div class="sp-th"><a href="../../#p/divoni"><img loading="lazy" src="../../img/divoni-0.jpg" alt="Chista, Divoni"><span>Divoni</span></a><a href="../../#p/simorgh"><img loading="lazy" src="../../img/simorgh-1.jpg" alt="Chista, Simorgh"><span>Simorgh</span></a></div><a class="sp-go" href="../../#p/cubist">See the work</a></div></aside>
 <p>This does not mean that a programmer without formal artistic training cannot become an exceptional artist. Mathematics and computation can themselves lead to visual discoveries that an academically trained painter might never have imagined. Nor does a traditional artistic education guarantee originality. The distinction is not between two professions, but between different forms of knowledge and the depth with which they interact.</p>
 <p>Paul Klee’s investigations at the Bauhaus are particularly relevant here. His teaching approached visual elements as dynamic relationships rather than merely decorative components. His 1925 Pedagogical Sketchbook demonstrates how artistic practice can emerge from a systematic understanding of visual phenomena.</p>
 <p>Visual knowledge becomes a framework through which the artist can discover possibilities. A technically sophisticated algorithm may generate millions of different compositions while remaining confined to a narrow conceptual universe. Conversely, an extremely simple algorithm may open a profound artistic territory. Technical complexity and artistic complexity are not interchangeable.</p>
 <figure class="fig paper wide rv" data-fig="venn"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 3</span><div><span class="vcap" data-d="Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.">Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.</span></div></figcaption></figure>
 <p class="srcs">Sources <a href="#R10">10</a> <a href="#R28">28</a> <a href="#R29">29</a></p>
 </section>
-<section class="sec" id="s4"><header class="sh rv"><span class="num">IV</span><h2>The algorithm existed before the software</h2></header>
+<section class="sec" id="s4"><header class="sh rv"><span class="num">04<i>/ 12</i></span><h2>The algorithm existed before the software</h2></header>
 <p>One of the most revealing ways to understand generative art is to examine artists who worked procedurally without computers.</p>
 <p>In 1960, François Morellet used odd and even numbers from a telephone directory to determine the distribution of coloured squares. Sol LeWitt’s Wall Drawing 86, conceived in 1970, begins with instructions rather than a fixed image; its execution can be delegated. Vera Molnár had already been developing procedural drawings and paintings before gaining access to a computer in 1968. Her Interruptions series explores the relationship between order and controlled disorder.</p>
 <figure class="plate rv n3 "><div class="pls"><a class="pl" href="https://www.moma.org/collection/works/105479" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/morellet.jpg" alt="François Morellet, Random Distribution of 40,000 Squares"></div><p><b>François Morellet</b>, <em>Random Distribution of 40,000 Squares</em>, 1960<span>The Museum of Modern Art, New York</span></p></a><a class="pl" href="https://massmoca.org/event/walldrawing86/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/lewitt.jpg" alt="Sol LeWitt, Wall Drawing 86"></div><p><b>Sol LeWitt</b>, <em>Wall Drawing 86</em>, 1971<span>MASS MoCA</span></p></a><a class="pl" href="https://www.themorgan.org/drawings/item/405692" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/molnar.jpg" alt="Vera Molnár, Interruptions"></div><p><b>Vera Molnár</b>, <em>Interruptions</em>, 1968<span>The Morgan Library &amp; Museum, New York</span></p></a></div><figcaption class=pc>Chance, instruction, interruption: three procedures, each older than the personal computer.</figcaption></figure>
@@ -224,7 +301,7 @@ footer a{text-decoration:none}
 <figure class="plate rv n3 "><div class="pls"><a class="pl" href="https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/nees.jpg" alt="Georg Nees, Schotter"></div><p><b>Georg Nees</b>, <em>Schotter</em>, 1968–70<span>Victoria and Albert Museum, London</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/software-structures/map.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas106.jpg" alt="Casey Reas, Wall Drawing #106, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #106, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/software-structures/map.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas358.jpg" alt="Casey Reas, Wall Drawing #358, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #358, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a></div><figcaption class=pc>When the procedure moves into the machine: Nees lets a grid of squares fall into disorder; Reas runs two more LeWitt instructions as software.</figcaption></figure>
 <p class="srcs">Sources <a href="#R11">11</a> <a href="#R12">12</a> <a href="#R13">13</a> <a href="#R14">14</a> <a href="#R15">15</a></p>
 </section>
-<section class="sec" id="s5"><header class="sh rv"><span class="num">V</span><h2>Abstraction as a territory of discovery</h2></header>
+<section class="sec" id="s5"><header class="sh rv"><span class="num">05<i>/ 12</i></span><h2>Abstraction as a territory of discovery</h2></header>
 <p>For me, one of the most fascinating dimensions of generative art is abstraction: the ability to move beyond existing visual conventions and give form to relationships that cannot always be expressed through recognizable objects.</p>
 <p>Abstraction should not be confused with the absence of figuration. A painting composed of geometric shapes is not necessarily a profound abstract investigation, just as a figurative work is not necessarily devoid of abstract thinking. Abstraction is an intellectual operation. It can isolate, transform and reorganize aspects of reality in order to reveal relationships that are otherwise invisible.</p>
 <p>When Josef Albers investigated the interaction of colours through a deliberately restricted composition, he was not merely repeating squares. He was investigating how colours transform one another through context. His 1963 book Interaction of Color provides a theoretical framework for this investigation.</p>
@@ -237,19 +314,19 @@ footer a{text-decoration:none}
 <figure class="plate rv n2 pair small"><div class="pls"><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-art1.jpg" alt="Informatique-Mensuel, “Une esthétique programmée: un homme et un traceur”"></div><p><b>Informatique-Mensuel</b>, <em>“Une esthétique programmée: un homme et un traceur”</em>, 1971<span>September 1971</span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-art2.jpg" alt="Informatique-Mensuel, “Une esthétique programmée”, continued"></div><p><b>Informatique-Mensuel</b>, <em>“Une esthétique programmée”, continued</em>, 1971<span>September 1971</span></p></a></div><figcaption class=pc>The press, September 1971: “a man and a plotter”.</figcaption></figure>
 <p class="srcs">Sources <a href="#R16">16</a> <a href="#R19">19</a> <a href="#R20">20</a></p>
 </section>
-<section class="sec" id="s6"><header class="sh rv"><span class="num">VI</span><h2>Code is not merely a tool: it is a material</h2></header>
+<section class="sec" id="s6"><header class="sh rv"><span class="num">06<i>/ 12</i></span><h2>Code is not merely a tool: it is a material</h2></header>
 <p>In traditional art, the choice of material influences the nature of the artistic investigation. A pencil, a brush, a piece of charcoal and a block of marble do not simply provide different ways of producing the same image. Each material imposes its own physical conditions, introduces different possibilities and encourages different ways of thinking.</p>
 <p>The same applies to computation. A particle system, a recursive algorithm, a fragment shader, a three-dimensional rendering engine and a cellular automaton are not merely interchangeable technical solutions. Each establishes a different relationship between the artist, the image and the process through which the image emerges.</p>
 <p>In his Process series, Casey Reas investigates the relationship between written instructions, software interpretation and visual emergence. His Software Structures project, commissioned by the Whitney Museum, establishes a dialogue with Sol LeWitt’s conceptual practice.</p>
 <figure class="plate rv n1 "><div class="pls"><a class="pl" href="https://collections.vam.ac.uk/item/O1225402" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas.jpg" alt="Casey Reas, Process 18 (Software 3)"></div><p><b>Casey Reas</b>, <em>Process 18 (Software 3)</em>, 2010<span>Victoria and Albert Museum, London</span></p></a></div></figure>
 <p>Generative art offers something extraordinary: the possibility of inventing not only the artwork but also the instrument through which it becomes possible. Sometimes, an artist must create a new rendering engine, invent a brush, develop a shader or establish an entirely different set of physical laws before the intended artistic universe can emerge. The instrument does not always exist before the artistic idea. Sometimes, the idea demands the invention of its own instrument.</p>
 <figure class="fig night wide rv" data-fig="material"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt on" data-m="0">Particles</button><button class="bt" data-m="1">Recursion</button><button class="bt" data-m="2">Cellular automaton</button><button class="bt" data-m="3">Field</button></div><figcaption><span>Fig. 7</span><div>One idea — a circle — in four materials. Each process proposes a different image, and a different way of thinking. <em>Move your finger over it: the circle follows; in Recursion your position sets the branches and the scale; in the automaton, tap to plant new growth.</em></div></figcaption></figure>
-<figure class="plate studio rv n2 duo"><span class="stk">From the studio</span><div class="pls"><a class="pl" href="../../#p/allaprima"><div class="pi"><video src="../../img/ap-r3317p.mp4" poster="../../img/ap-r3317p.jpg" autoplay muted loop playsinline preload="metadata"></video></div><p><b>Chista</b>, <em>Alla Prima</em><span>the engine paints in layers: ground, underpainting, colour, glaze, varnish</span></p></a><a class="pl" href="../../#p/kumo"><div class="pi"><img loading="lazy" src="../../img/kumo-u0.jpg" alt="Chista, Kumo"></div><p><b>Chista</b>, <em>Kumo</em><span>ink floated and combed, as in marbled paper</span></p></a></div><figcaption class=pc>Code as material. For each project I build the instrument itself — a painting engine, a marbling engine — so that the medium, not only the image, is invented.</figcaption></figure>
+<aside class="spread rv dark"><div class="sp-media"><a href="../../#p/allaprima"><video src="../../img/ap-r3317p.mp4" poster="../../img/ap-r3317p.jpg" autoplay muted loop playsinline preload="metadata"></video></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Alla Prima</span><h3>Building the brush, not only the picture</h3><p>For Alla Prima I wrote the painting engine itself: a ground, an underpainting, colour, glaze, varnish — each layer laid down in sequence, as a painter would. What you see is not an image being revealed; it is a painting being made.</p><dl><div><dt>Material</dt><dd>Custom painting engine</dd></div><div><dt>Shown</dt><dd>One complete painting, start to finish</dd></div></dl><div class="sp-th"><a href="../../#p/kumo"><img loading="lazy" src="../../img/kumo-u0.jpg" alt="Chista, Kumo · marbling engine"><span>Kumo · marbling engine</span></a><a href="../../#p/hanabi"><img loading="lazy" src="../../img/hanabi-n10.jpg" alt="Chista, Hanabi"><span>Hanabi</span></a></div><a class="sp-go" href="../../#p/allaprima">See the work</a></div></aside>
 <p>Learning new programming paradigms, developing custom shaders and exploring unfamiliar rendering techniques can therefore be understood as material research. However, mastering more sophisticated tools does not automatically produce more significant art. The artistic question must remain fundamental. Otherwise, the limitations of the instrument gradually become the limitations of the imagination.</p>
 <figure class="fig paper wide rv" data-fig="process"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 8</span><div>Material research as a loop: the instrument is invented in answer to a question, and its behaviour returns new questions.</div></figcaption></figure>
 <p class="srcs">Sources <a href="#R17">17</a> <a href="#R18">18</a> <a href="#R28">28</a></p>
 </section>
-<section class="sec" id="s7"><header class="sh rv"><span class="num">VII</span><h2>When a technique becomes a brand</h2></header>
+<section class="sec" id="s7"><header class="sh rv"><span class="num">07<i>/ 12</i></span><h2>When a technique becomes a brand</h2></header>
 <p>One of my principal concerns about contemporary generative art, particularly within Web3, is the growing confusion between a recognizable aesthetic and an artistic worldview.</p>
 <p>An artist discovers a technique, sometimes one that has already been extensively explored in art history, implements it through code and becomes associated with it. Because that aesthetic appears unfamiliar within a relatively enclosed cultural environment, it is perceived as original. The artist then spends years producing variations of essentially the same visual formula, presenting repetition as artistic identity.</p>
 <figure class="plate rv n1 "><div class="pls"><a class="pl" href="https://www.maxhetzler.com/artists/bridget-riley/selected-works" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/riley.jpg" alt="Bridget Riley, Movement in Squares"></div><p><b>Bridget Riley</b>, <em>Movement in Squares</em>, 1961<span>Courtesy Bridget Riley Archive</span></p></a></div><figcaption class=pc>Optical interference: a visual language already explored, with full depth, decades before the blockchain.</figcaption></figure>
@@ -259,10 +336,10 @@ footer a{text-decoration:none}
 <figure class="fig paper wide rv" data-fig="repetition"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 9</span><div>Two kinds of repetition over six years. Above, a formula is re-coloured. Below, a single question keeps changing its form.</div></figcaption></figure>
 <p class="srcs">Sources <a href="#R09">9</a> <a href="#R26">26</a> <a href="#R20">20</a> <a href="#R23">23</a></p>
 </section>
-<section class="sec" id="s8"><header class="sh rv"><span class="num">VIII</span><h2>Repetition as research versus repetition as production</h2></header>
+<section class="sec" id="s8"><header class="sh rv"><span class="num">08<i>/ 12</i></span><h2>Repetition as research versus repetition as production</h2></header>
 <p>Repetition itself is not the problem. Some of the most important artists of the twentieth century worked within remarkably restricted visual vocabularies. Josef Albers returned repeatedly to the square. Vera Molnár investigated variations of lines and geometric structures. Manfred Mohr devoted decades to mathematical relationships derived from cubes and higher-dimensional structures.</p>
 <p>But these artists demonstrate why repetition must be understood through the nature of the investigation, rather than through visual similarity alone. Mohr’s investigations evolved from geometric and combinatorial systems to higher-dimensional rotations, shaped canvases and other manifestations of mathematical structures. The apparent continuity of his visual language concealed considerable development within its underlying system.</p>
-<figure class="plate studio rv n2 pair"><span class="stk">From the studio</span><div class="pls"><a class="pl" href="../../#p/boro"><div class="pi"><img loading="lazy" src="../../img/boro-f0.jpg" alt="Chista, Boro"></div><p><b>Chista</b>, <em>Boro</em><span>cloth mended with stitches</span></p></a><a class="pl" href="../../#p/cells"><div class="pi"><img loading="lazy" src="../../img/tsugi-0.jpg" alt="Chista, Tsugihagi"></div><p><b>Chista</b>, <em>Tsugihagi</em><span>patches joined into a new surface</span></p></a></div><figcaption class=pc>Repetition as research: one question about repair and renewal, asked again with a new instrument. The second work is not a variation of the first; it is the next question.</figcaption></figure>
+<aside class="spread rv"><div class="sp-media"><a href="../../#p/cells"><img loading="lazy" src="../../img/tsugi-0.jpg" alt="Chista, Tsugihagi"></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Tsugihagi</span><h3>One question, asked again</h3><p>Boro began with a question about repair — cloth mended until the mending becomes the image. Tsugihagi asks the same question with a different instrument: patches joined into a new surface. The second work is not a variation of the first. It is the next question.</p><dl><div><dt>Before</dt><dd>Boro — stitch and repair</dd></div><div><dt>After</dt><dd>Tsugihagi — patchwork as structure</dd></div></dl><div class="sp-th"><a href="../../#p/boro"><img loading="lazy" src="../../img/boro-f0.jpg" alt="Chista, Boro"><span>Boro</span></a></div><a class="sp-go" href="../../#p/cells">See the work</a></div></aside>
 <p>This is an important counterargument to the idea that an artist must constantly change their visual appearance to remain innovative. An artist may spend a lifetime investigating a single question. But the investigation must remain alive.</p>
 <blockquote class="pull rv">An artist may spend a lifetime investigating a single question. But the investigation must remain alive.</blockquote>
 <p>There is also a lesson in the artistic evolution of Picasso. Before and during the emergence of Cubism, Picasso explored radically different visual languages. His Blue Period, Rose Period and investigations into the fragmentation and reconstruction of form demonstrate that artistic identity need not depend on permanent allegiance to a single aesthetic. These transformations reflected changes in the artist’s relationship with representation itself.</p>
@@ -270,7 +347,7 @@ footer a{text-decoration:none}
 <p>The problem begins when repetition ceases to be a method of investigation and becomes a substitute for it. There is a fundamental difference between exploring the possibilities of a system and exploiting its commercial success.</p>
 <p class="srcs">Sources <a href="#R16">16</a> <a href="#R29">29</a> <a href="#R19">19</a> <a href="#R20">20</a> <a href="#R21">21</a></p>
 </section>
-<section class="sec" id="s9"><header class="sh rv"><span class="num">IX</span><h2>The market as an invisible algorithm</h2></header>
+<section class="sec" id="s9"><header class="sh rv"><span class="num">09<i>/ 12</i></span><h2>The market as an invisible algorithm</h2></header>
 <p>Generative art is produced through algorithms. But its contemporary distribution increasingly operates through another kind of system: the market itself.</p>
 <p>Within Web3, platform visibility, collector relationships, social networks, reputation, financial incentives and speculative expectations influence which artists become visible and which remain largely undiscovered. These mechanisms are not entirely new. Traditional galleries, auction houses and art institutions have long participated in the construction of artistic reputation and economic value.</p>
 <p>Blockchain technology may make certain transactions more transparent, but transparency does not necessarily eliminate inequality, concentrated influence or preferential relationships. A 2022 study in Scientific Reports examined the importance of repeated collector investment and network structure in crypto art. A separate study of six NFT art marketplaces, using transactions through August 2022, found that the top 10% of sellers accounted for 86% of monetary sales volume and the top 10% of buyers for 92%.</p>
@@ -284,17 +361,17 @@ footer a{text-decoration:none}
 <p>The paradox is that one of the most experimental artistic mediums in history can become commercially dependent on predictability.</p>
 <p class="srcs">Sources <a href="#R22">22</a> <a href="#R23">23</a> <a href="#R24">24</a></p>
 </section>
-<section class="sec" id="s10"><header class="sh rv"><span class="num">X</span><h2>The illusion of infinite originality</h2></header>
+<section class="sec" id="s10"><header class="sh rv"><span class="num">10<i>/ 12</i></span><h2>The illusion of infinite originality</h2></header>
 <p>The generative artist possesses an extraordinary capacity to produce variation. A single algorithm may generate hundreds, thousands or potentially millions of different images. However, numerical diversity should not be confused with artistic diversity.</p>
 <p>An enormous number of possible outputs can still belong to a limited conceptual universe. The discovery of a new seed is not necessarily the discovery of a new idea.</p>
 <p>This distinction does not invalidate long-form generative art. On the contrary, a deeply conceived long-form project can reveal relationships that could never be understood through a single image. The series itself can become the artwork. Variation becomes artistically meaningful when the underlying system deserves investigation.</p>
 <figure class="fig paper wide rv" data-fig="diversity"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt" data-a="seed">New seeds</button><button class="bt" data-a="sys">Another system</button></div><figcaption><span>Fig. 12</span><div>Numerical diversity is not artistic diversity. A new seed changes the image; a new system changes the question. <em>Tap for new seeds.</em></div></figcaption></figure>
 <p>There is also a considerable difference between a technical achievement and an artistic achievement. Discovering a sophisticated algorithm is fascinating, but the algorithm itself does not necessarily constitute an artistic proposition. Technical complexity cannot substitute for conceptual depth, visual intelligence or artistic necessity. At the same time, a mathematical discovery can itself constitute an artistic discovery when it opens a genuinely meaningful perceptual or conceptual territory.</p>
-<figure class="plate studio rv n6 six"><span class="stk">From the studio</span><div class="pls"><a class="pl" href="../../#p/niwa"><div class="pi"><img loading="lazy" src="../../img/niwa-q0.jpg" alt="Chista, Niwa"></div><p><b>Chista</b>, <em>Niwa</em><span>layered garden</span></p></a><a class="pl" href="../../#p/mugen"><div class="pi"><img loading="lazy" src="../../img/mugen-1.jpg" alt="Chista, Mugen"></div><p><b>Chista</b>, <em>Mugen</em><span>shapes before sleep</span></p></a><a class="pl" href="../../#p/ryuka"><div class="pi"><img loading="lazy" src="../../img/ryuka-b0.jpg" alt="Chista, Ryūka"></div><p><b>Chista</b>, <em>Ryūka</em><span>watercolour dragons</span></p></a><a class="pl" href="../../#p/polaroid"><div class="pi"><img loading="lazy" src="../../img/polaroid-g0.jpg" alt="Chista, Polaroid"></div><p><b>Chista</b>, <em>Polaroid</em><span>long exposure, real cities</span></p></a><a class="pl" href="../../#p/gunta"><div class="pi"><img loading="lazy" src="../../img/gunta-1.jpg" alt="Chista, Gunta"></div><p><b>Chista</b>, <em>Gunta</em><span>woven rug</span></p></a><a class="pl" href="../../#p/mewed"><div class="pi"><img loading="lazy" src="../../img/mewed-n0.jpg" alt="Chista, Mewed"></div><p><b>Chista</b>, <em>Mewed</em><span>etching</span></p></a></div><figcaption class=pc>Different systems, different questions. Each engine was built for a single body of work; none of these is a new seed of another.</figcaption></figure>
+<aside class="strip rv"><div class="st-head"><span class="sp-k">In the studio</span><h3>Six engines, six questions</h3><p>None of these is a new seed of another. Each engine was written for one body of work, and each began with a different question.</p></div><div class="st-row"><a href="../../#p/niwa"><div><img loading="lazy" src="../../img/niwa-q0.jpg" alt="Chista, Niwa"></div><b>Niwa</b><span>a layered garden</span></a><a href="../../#p/mugen"><div><img loading="lazy" src="../../img/mugen-1.jpg" alt="Chista, Mugen"></div><b>Mugen</b><span>shapes before sleep</span></a><a href="../../#p/ryuka"><div><img loading="lazy" src="../../img/ryuka-b0.jpg" alt="Chista, Ryūka"></div><b>Ryūka</b><span>dragons over ruined nature</span></a><a href="../../#p/polaroid"><div><img loading="lazy" src="../../img/polaroid-g0.jpg" alt="Chista, Polaroid"></div><b>Polaroid</b><span>travel memory as exposure</span></a><a href="../../#p/gunta"><div><img loading="lazy" src="../../img/gunta-1.jpg" alt="Chista, Gunta"></div><b>Gunta</b><span>a woven rug</span></a><a href="../../#p/mewed"><div><img loading="lazy" src="../../img/mewed-n0.jpg" alt="Chista, Mewed"></div><b>Mewed</b><span>the etched, captive bird</span></a></div></aside>
 <p>Generating thousands of images is a computational capacity. Giving those images a reason to exist is an artistic responsibility.</p>
 <p class="srcs">Sources <a href="#R14">14</a> <a href="#R15">15</a> <a href="#R17">17</a></p>
 </section>
-<section class="sec" id="s11"><header class="sh rv"><span class="num">XI</span><h2>Towards a more demanding generative art criticism</h2></header>
+<section class="sec" id="s11"><header class="sh rv"><span class="num">11<i>/ 12</i></span><h2>Towards a more demanding generative art criticism</h2></header>
 <p>Contemporary generative art requires a critical vocabulary that extends beyond technological novelty and commercial performance. When encountering a generative artwork, I believe we should be asking questions about its intention, historical awareness, visual intelligence, computational necessity, material invention, generative depth, artistic evolution and cultural significance.</p>
 <p>These questions do not constitute an objective formula for determining artistic quality. Art cannot be reduced to a checklist. They are invitations to look beyond the surface of an image and the technical sophistication of its production.</p>
 <p>An algorithm can be beautiful in itself. Mathematical discovery can constitute artistic discovery. A simple geometric system can produce a profound aesthetic experience. But none of these possibilities should exempt a work from critical examination.</p>
@@ -302,7 +379,7 @@ footer a{text-decoration:none}
 <div class="qs rv"><div class="q"><i>01</i><h4>Artistic intention</h4><p>What is the artist investigating?</p></div><div class="q"><i>02</i><h4>Historical awareness</h4><p>Has this territory been explored before?</p></div><div class="q"><i>03</i><h4>Visual intelligence</h4><p>How are form, space, colour and perception constructed?</p></div><div class="q"><i>04</i><h4>Computational necessity</h4><p>Why does this work need an algorithm?</p></div><div class="q"><i>05</i><h4>Material invention</h4><p>Does the process open new expressive possibilities?</p></div><div class="q"><i>06</i><h4>Generative depth</h4><p>Are the variations meaningful or merely numerical?</p></div><div class="q"><i>07</i><h4>Artistic evolution</h4><p>Does the investigation develop beyond its initial discovery?</p></div><div class="q"><i>08</i><h4>Cultural significance</h4><p>What remains when the financial context is removed?</p></div></div>
 <p class="srcs">Sources <a href="#R15">15</a> <a href="#R25">25</a> <a href="#R27">27</a></p>
 </section>
-<section class="sec coda" id="s12"><header class="sh rv"><span class="num">XII</span><h2>Beyond the algorithm</h2></header>
+<section class="sec coda" id="s12"><header class="sh rv"><span class="num">12<i>/ 12</i></span><h2>Beyond the algorithm</h2></header>
 <p>The future of generative art should not be measured solely by the sophistication of its algorithms, the number of its outputs or the financial value of its collections. Its greatest potential lies in its ability to invent new relationships between imagination, perception, computation and material.</p>
 <p>For me, artistic identity is not defined by the repetition of a visual signature, but by the continuity of an intellectual and artistic inquiry. That continuity does not require the artist to preserve the same colours, forms or techniques throughout their career. It requires the artist to preserve their curiosity.</p>
 <p>I would rather encounter an artist who repeatedly risks losing their recognizable aesthetic in pursuit of a new discovery than one whose imagination has become permanently dependent on a commercially successful formula.</p>
@@ -492,13 +569,13 @@ function venn(el) {
       cx.textAlign = 'center';
       for (let i = 0; i < 4; i++) {
         const [x, y] = C[i].pos;
-        cx.fillStyle = INK; cx.font = `400 ${fs}px "Cormorant Garamond", serif`; cx.fillText(C[i][0], x, y);
-        cx.fillStyle = '#4B443D'; cx.font = `400 ${fs * .55}px Jost, sans-serif`; cx.fillText(C[i][1].toUpperCase(), x, y + fs * .9);
+        cx.fillStyle = INK; cx.font = `400 ${fs}px "Instrument Serif", serif`; cx.fillText(C[i][0], x, y);
+        cx.fillStyle = '#4B443D'; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.fillText(C[i][1].toUpperCase(), x, y + fs * .9);
       }
       const pulse = 1 + .06 * Math.sin(t * 1.6);
       cx.fillStyle = PAPER; cx.beginPath(); cx.arc(cxm, cym, R * .2 * pulse, 0, TAU); cx.fill();
       cx.strokeStyle = RED; cx.lineWidth = 1; cx.stroke();
-      cx.fillStyle = RED; cx.font = `500 ${fs * .5}px Jost, sans-serif`;
+      cx.fillStyle = RED; cx.font = `500 ${fs * .5}px "IBM Plex Mono", monospace`;
       cx.fillText('ARTISTIC', cxm, cym - 1); cx.fillText('DISCOVERY', cxm, cym + fs * .6);
     }
   });
@@ -526,7 +603,7 @@ function chanceFig(el) {
     draw(s) {
       const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
       const n = 18, m = w * .08, c = (w - 2 * m) / n, shown = RM ? n * n : Math.min(n * n, Math.floor((t - start) * 60));
-      cx.font = `${c * .42}px Jost, sans-serif`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      cx.font = `${c * .42}px "IBM Plex Mono", monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
       for (let i = 0; i < n * n; i++) {
         const d = +PI_DIGITS[(i + off) % PI_DIGITS.length], x = m + (i % n) * c, y = m + Math.floor(i / n) * c;
         if (i < shown) { if (d % 2) { cx.fillStyle = d === 1 || d === 7 ? RED : INK; cx.fillRect(x + .5, y + .5, c - 1, c - 1); } }
@@ -738,10 +815,10 @@ function processFig(el) {
         cx.fillStyle = PAPER; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill(); cx.strokeStyle = near ? RED : INK; cx.lineWidth = 1.2; cx.stroke();
         const lx = x + (Math.cos(ang) > .3 ? 16 : Math.cos(ang) < -.3 ? -16 : 0), ly = y + (Math.sin(ang) < -.5 ? -18 : Math.sin(ang) > .5 ? 30 : 6);
         cx.textAlign = Math.cos(ang) > .3 ? 'left' : Math.cos(ang) < -.3 ? 'right' : 'center';
-        cx.fillStyle = near ? RED : INK; cx.font = `400 ${fs}px "Cormorant Garamond", serif`; cx.fillText(a, lx, ly);
-        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .5}px Jost, sans-serif`; cx.fillText(b.toUpperCase(), lx, ly + fs * .75);
+        cx.fillStyle = near ? RED : INK; cx.font = `400 ${fs}px "Instrument Serif", serif`; cx.fillText(a, lx, ly);
+        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .5}px "IBM Plex Mono", monospace`; cx.fillText(b.toUpperCase(), lx, ly + fs * .75);
       });
-      cx.textAlign = 'center'; cx.fillStyle = '#4B443D'; cx.font = `italic 400 ${fs * .85}px "Cormorant Garamond", serif`;
+      cx.textAlign = 'center'; cx.fillStyle = '#4B443D'; cx.font = `italic 400 ${fs * .85}px "Instrument Serif", serif`;
       cx.fillText('each discovery opens a new question', X, Y + 5);
     }
   });
@@ -779,14 +856,14 @@ function repetitionFig(el) {
       const prog = RM ? n : (t * .7) % (n + 2);
       ['Formula → variation', 'Question → transformation'].forEach((L, r) => {
         const y = rowY[r] - (w < 600 ? sz * .15 : 0);
-        cx.fillStyle = r ? RED : '#4B443D'; cx.font = `500 ${fs}px Jost, sans-serif`; cx.textAlign = 'left';
-        if (lab) { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y + sz * .45); cx.fillStyle = '#8A8076'; cx.font = `italic ${fs * 1.3}px "Cormorant Garamond", serif`; cx.fillText(L, pad, y + sz * .45 + fs * 1.6); }
+        cx.fillStyle = r ? RED : '#4B443D'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
+        if (lab) { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y + sz * .45); cx.fillStyle = '#8A8076'; cx.font = `italic ${fs * 1.3}px "Instrument Serif", serif`; cx.fillText(L, pad, y + sz * .45 + fs * 1.6); }
         else { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y - 10); }
         for (let k = 0; k < n; k++) {
           const x = pad + lab + k * (sz + gap); if (k > prog) { cx.strokeStyle = '#1B191722'; cx.strokeRect(x, y, sz, sz); continue; }
           tile(cx, x, y, sz, k, r === 1);
         }
-        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .85}px Jost, sans-serif`; cx.textAlign = 'center';
+        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .85}px "IBM Plex Mono", monospace`; cx.textAlign = 'center';
         if (r === 1) for (let k = 0; k < n; k++) cx.fillText('YEAR ' + (k + 1), pad + lab + k * (sz + gap) + sz / 2, y + sz + fs * 1.6);
       });
     }
@@ -813,11 +890,11 @@ function marketFig(el) {
       const fs = Math.max(12, Math.min(22, w / 40));
       N.forEach((n, i) => {
         const a = i / 4 * TAU - Math.PI / 2, x = X + Math.cos(a) * rx, y = Y + Math.sin(a) * ry;
-        cx.font = `400 ${fs}px "Cormorant Garamond", serif`; const tw = cx.measureText(n).width + 26;
+        cx.font = `400 ${fs}px "Instrument Serif", serif`; const tw = cx.measureText(n).width + 26;
         cx.fillStyle = NIGHT; cx.fillRect(x - tw / 2, y - fs * .9, tw, fs * 1.6); cx.strokeStyle = '#EDE7DD55'; cx.strokeRect(x - tw / 2, y - fs * .9, tw, fs * 1.6);
         cx.fillStyle = NINK; cx.textAlign = 'center'; cx.fillText(n, x, y + fs * .25);
       });
-      if (w >= 600) { cx.fillStyle = MUTE; cx.font = `400 ${fs * .55}px Jost, sans-serif`; cx.textAlign = 'center'; cx.fillText('THE LOOP TIGHTENS AS IT IS REWARDED', X, Y + 4); }
+      if (w >= 600) { cx.fillStyle = MUTE; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.textAlign = 'center'; cx.fillText('THE LOOP TIGHTENS AS IT IS REWARDED', X, Y + 4); }
     }
   });
 }
@@ -853,7 +930,7 @@ function diversityFig(el) {
       [0, 1].forEach(side => {
         const ox = narrow ? (w - (cols * sz + gap * (cols - 1))) / 2 : side * (half + 40) + (half - (cols * sz + gap * (cols - 1))) / 2;
         const oy = narrow ? side * h / 2 + 34 : 40;
-        cx.fillStyle = side ? RED : '#4B443D'; cx.font = `500 ${fs}px Jost, sans-serif`; cx.textAlign = 'left';
+        cx.fillStyle = side ? RED : '#4B443D'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
         cx.fillText(side ? 'DIFFERENT SYSTEMS · DIFFERENT QUESTIONS' : 'MANY OUTPUTS · ONE SYSTEM', ox, oy - 14);
         for (let k = 0; k < cols * rows; k++) {
           const x = ox + (k % cols) * (sz + gap), y = oy + Math.floor(k / cols) * (sz + gap);

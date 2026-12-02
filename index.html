@@ -7,13 +7,13 @@
 <meta name="description" content="Chista is a generative artist trying to paint with code, building a unique painting engine for each project.">
 <meta property="og:title" content="Chista — generative paintings">
 <meta property="og:description" content="Paintings that begin by hand and finish in code.">
-<meta property="og:image" content="https://chista.design/img/divoni-0.jpg">
+<meta property="og:image" content="https://chista.design/og/home.jpg">
 <meta property="og:url" content="https://chista.design/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@chistaai">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Shippori+Mincho:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root{--disp:'Cormorant Garamond','Shippori Mincho',serif;--ui:'Jost',system-ui,sans-serif;--paper:#F5F2EC;--ink:#1B1917;--mute:#8A8076;--soft:#4B443D;--red:#B0322A;--night:#0E0D0C;--nightInk:#EDE7DD;--nightMute:#9C9285;--ease:cubic-bezier(.76,0,.24,1);--out:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
@@ -230,11 +230,11 @@ footer .lk{display:flex;gap:26px;flex-wrap:wrap}
  #proj{padding-top:64px}.ctl{bottom:12px}
 }
 @media (max-width:600px){nav{gap:12px;font-size:10.5px;letter-spacing:.1em}.sigimg{display:none}header{padding:14px 16px}#proj{padding:76px 16px 40px}.slide{padding:76px 16px 76px}.ctl{left:16px;right:16px;gap:12px}.irow{gap:10px}.ih h1{font-size:64px}.cards{grid-template-columns:minmax(0,1fr)}}
-</style><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="swiss.css">
+</style><link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="swiss.css">
 </head>
 <body>
 <header><a class="logo" href="#" aria-label="Chista"><img class="sealimg" src="seal.png" alt=""><img class="sigimg" src="sig.png" alt="Chista"></a>
-<nav><a href="#" data-r="show">Works</a><a href="#index" data-r="index">Index</a><a href="#index/about" data-r="about">About</a><a href="writing/">Writing</a><a class="mint" href="https://verse.works/series/zanz-by-chista">Mint</a></nav></header>
+<nav><a href="#" data-r="show">Works</a><a href="#index" data-r="index">Index</a><a href="#index/about" data-r="about">About</a><a href="writing/">Writing</a><a href="cv/">CV</a><a class="mint" href="https://verse.works/series/zanz-by-chista">Mint</a></nav></header>
 <button class="close" id="close" aria-label="Back to works">×</button>
 <svg width="0" height="0" style="position:absolute"><filter id="wcf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="3" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.2"/></filter><filter id="liquid" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"><animate attributeName="baseFrequency" dur="14s" values="0.006 0.009;0.011 0.006;0.006 0.009" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="intro" hidden><div class="sigwrap" id="sw"><div class="sigbox"><div class="ink" id="ink"></div></div><img class="seal2" src="seal.png" alt=""></div><p>Generative paintings · tap to enter</p></div>
@@ -328,6 +328,7 @@ function renderProject(p) {
 <h1>${words(p.title)}</h1>${p.sub ? `<span class="sub rise">${esc(p.sub)}</span>` : ''}
 <p class="ln rise">${esc(p.line)}</p>
 ${p.sale ? `<p class="rise">${esc(p.sale.details)}<br>Mint opens ${esc(p.sale.date)}.</p><div class="acts rise"><a class="pill red" href="${p.sale.url}">View mint on Verse →</a></div>` : p.released ? `<div class="acts rise"><a class="pill red" href="${L.mint}">Mint on OpenSea</a><a class="pill" href="${L.opensea}">Secondary market</a></div>` : ''}
+<div class="acts rise">${!p.released && !p.sale && !p.ext ? `<a class="pill red" href="${L.x}">Follow for release news ↗</a>` : ''}<a class="pill" href="https://x.com/intent/post?text=${encodeURIComponent(p.title + ' by @chistaai')}&url=${encodeURIComponent('https://chista.design/p/' + p.id + '/')}">Share ↗</a></div>
 ${p.ext ? `<div class="acts rise"><a class="pill" href="${p.ext.url}">${esc(p.ext.label)} →</a><span class="note">${esc(p.ext.note)}</span></div>` : ''}
 <div class="info">${p.info.map((t, k) => `<p class="rise" style="transition-delay:${.35 + k * .12}s">${esc(t)}</p>`).join('')}${p.tech ? `<p class="tech rise" style="transition-delay:${.4 + p.info.length * .12}s">${esc(p.tech)}</p>` : ''}</div>
 <a class="nextp rise" href="#p/${nx.id}"><small>Next work</small><b>${esc(nx.title)} →</b></a></div></div>`;

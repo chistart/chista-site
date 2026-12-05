@@ -242,7 +242,7 @@ footer .lk{display:flex;gap:26px;flex-wrap:wrap}
 <div id="intro" hidden><div class="sigwrap" id="sw"><div class="sigbox"><div class="ink" id="ink"></div></div><img class="seal2" src="seal.png" alt=""></div><p>Generative paintings · tap to enter</p></div>
 <main>
 <section id="show" aria-label="Works"><div class="bg" id="bg"></div></section>
-<div class="ctl" id="ctl"><button class="arw" id="prev" aria-label="Previous work">↑</button><button class="arw" id="next" aria-label="Next work">↓</button><span id="cnt">01 / 18</span><div class="bar"><i id="bar"></i></div><button id="pause">Pause</button></div>
+<div class="ctl" id="ctl"><button class="arw" id="prev" aria-label="Previous work">↑</button><button class="arw" id="next" aria-label="Next work">↓</button><span id="cnt">01 / 23</span><div class="bar"><i id="bar"></i></div><button id="pause">Pause</button></div>
 <div class="hint">Scroll · swipe · tap a work</div>
 <div id="wipe" aria-hidden="true"></div>
 <section id="proj"></section>
@@ -408,7 +408,7 @@ ${EARLIER.map(e => `<a class="erow reveal" href="${e.url}"><span class="t">${esc
 <p class="reveal">I write my own tools and build a new painting engine for each project. I want algorithms to do more than generate images. I want them to hold a brush, mix colours, follow an idea, and explore possibilities far beyond what I could paint by hand.</p>
 <p class="reveal">Every project begins with something I want to express. The code is simply how I give it room to grow.</p>
 <p class="reveal">The imagination is mine. The possibilities are endless.</p>
-<p class="s reveal">Previous releases: sixteen collections on Tezos (2022–2023), Highlight.</p><p class="s reveal">Contact: <a href="mailto:chistacode@gmail.com" style="border-bottom:1px solid">chistacode@gmail.com</a> · <a href="cv/" style="border-bottom:1px solid">CV</a></p></div></div>
+<p class="s reveal">Previous releases: sixteen collections on Tezos (2022–2023), all sold out.</p><p class="s reveal">Contact: <a href="mailto:chistacode@gmail.com" style="border-bottom:1px solid">chistacode@gmail.com</a> · <a href="cv/" style="border-bottom:1px solid">CV</a></p></div></div>
 <footer><span>© 2026 Chista</span><span class="lk"><a href="mailto:chistacode@gmail.com">chistacode@gmail.com</a><a href="cv/">CV</a><a href="${L.x}">X</a><a href="${L.objkt}">objkt</a><a href="${L.fxhash}">fx(hash)</a><a href="${L.seed}">seeded.art</a></span></footer>`;
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('#index .irow').forEach(r => r.addEventListener('click', () => markFly(r.querySelector('img'))));

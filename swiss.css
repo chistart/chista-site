@@ -37,3 +37,7 @@ footer{border-top:2px solid var(--ink)}
 .irow{grid-template-columns:44px 74px minmax(0,1.2fr) 120px minmax(0,1.6fr)}
 .irow .y{font-size:11px}
 @media (max-width:900px),(orientation:portrait){.irow{grid-template-columns:34px 60px minmax(0,1fr) 92px}}
+/* titles: room for descenders (g, j, p, y) inside the reveal mask */
+.mask{padding-bottom:.16em;margin-bottom:-.16em;padding-right:.04em}
+/* show every work whole: thumbnails are fitted, never cropped */
+.irow img,.strip img{object-fit:contain!important}

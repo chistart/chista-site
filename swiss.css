@@ -1,0 +1,39 @@
+/* ===== Swiss / gallery system ===== */
+:root{--disp:'Inter Tight','Helvetica Neue',Arial,sans-serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--body:'Inter','Helvetica Neue',Arial,sans-serif;--paper:#F5F4F0;--ink:#0D0D0C;--mute:#8C8A84;--soft:#3E3D3A;--red:#C8302A;--night:#0B0B0A;--nightInk:#F2F1EC;--nightMute:#8F8D86;--rule:rgba(13,13,12,.16)}
+body{font-family:var(--body)}
+.serif{font-family:var(--disp);font-weight:500}
+nav{font-family:var(--ui);font-size:11px;letter-spacing:.08em}
+nav a::after{height:2px}
+.slide .num,.ctl,.ctl button,.hint,.irow .n,.irow .y,.erow span,.box .k,footer,.ptxt .yr,.ptxt .tech,.sctl,.nextp small,#lb .cap,.ptxt .note{font-family:var(--ui)!important;letter-spacing:.06em!important}
+/* oversized grotesk titles */
+.slide h2,.ptxt h1,.ih h1,.sec h2,.nextp b{font-family:var(--disp)!important;font-weight:600!important;letter-spacing:-.045em!important;line-height:.88!important}
+.slide h2{font-size:clamp(52px,8.6vw,150px)}
+.ptxt h1{font-size:clamp(52px,7vw,124px)}
+.ih h1{font-size:clamp(72px,14vw,240px)}
+.sec h2{font-size:clamp(44px,6vw,96px)}
+.slide .sub,.ptxt .sub{font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+.slide .ln,.ptxt .ln,.about .tx p{font-family:var(--body)!important;font-style:normal!important;letter-spacing:-.005em}
+.slide .ln{font-size:17px;line-height:1.55}
+.ptxt .ln{font-size:clamp(19px,1.6vw,23px);line-height:1.4;font-weight:500}
+.ptxt .info p{font-family:var(--body);font-size:15.5px;line-height:1.7;font-weight:400}
+.ptxt .yr{color:var(--red)!important}
+.irow .t,.erow .t,.box .nm,#lb .cap b{font-family:var(--disp)!important;font-weight:600;letter-spacing:-.03em}
+.irow .t span{font-family:var(--ui)!important;letter-spacing:.06em!important}
+.about .tx p{font-size:clamp(19px,1.8vw,26px);line-height:1.35;font-weight:500;letter-spacing:-.015em}
+/* no rounded anything */
+.pill,.ctl .arw,.sctl .arw,.sctl .play,.close,#lb .b,.seal{border-radius:0!important}
+.pill{font-family:var(--ui);font-size:11px;letter-spacing:.08em;padding:12px 18px}
+/* artwork first: no drop shadows, hairline only */
+.slide .art img,.slide .art video,.fly{box-shadow:none!important}
+/* fine rules, grid rows */
+.ih{border-bottom:2px solid var(--ink)}
+.irow,.erow{border-bottom:1px solid var(--rule)}
+.irow:hover{background:transparent;padding-left:0}
+.irow:hover .t{color:var(--red)}
+.box{border:0;border-top:2px solid var(--ink);padding:22px 0 0}
+footer{border-top:2px solid var(--ink)}
+.nextp{border-top:2px solid rgba(242,241,236,.6)}
+.ptxt .tech{border-top:1px solid rgba(242,241,236,.3)}
+.irow{grid-template-columns:44px 74px minmax(0,1.2fr) 120px minmax(0,1.6fr)}
+.irow .y{font-size:11px}
+@media (max-width:900px),(orientation:portrait){.irow{grid-template-columns:34px 60px minmax(0,1fr) 92px}}

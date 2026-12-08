@@ -42,7 +42,7 @@ img{max-width:100%}
 /* sections: heading in the margin, text in a reading column */
 .sec{width:var(--wide);margin:0 auto;padding:13vh 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .sec>*{grid-column:5 / span 6}
-.sec>.sh{grid-column:1 / span 4;grid-row:1 / span 3;align-self:start;position:sticky;top:96px;padding-right:var(--gut)}
+.sec>.sh{grid-column:1 / span 4;grid-row:1 / span 2;align-self:start;padding-right:var(--gut)}
 .sh .n{display:block;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mute);margin-bottom:10px;font-variant-numeric:tabular-nums}
 .sh h2{font-family:var(--sans);font-weight:600;font-size:clamp(28px,2.6vw,42px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .sec p{margin:0 0 1em;hyphens:auto;-webkit-hyphens:auto}
@@ -60,7 +60,10 @@ sup a{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--red);t
 .wi{display:block;text-decoration:none;color:var(--ink);margin:0}
 .wim{background:#E9E7E1;overflow:hidden}
 .wim img{display:block;width:100%;height:auto}
-.pl .wim img{max-height:min(80vh,780px);object-fit:cover;object-position:50% 35%}
+.pl .wim img{max-height:min(86vh,900px);width:auto;max-width:100%;margin:0 auto;object-fit:contain}
+.pl .wim{background:none}
+.pl .wim.fit{background:#E9E7E1}
+.pl .wim.fit img{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 30%}
 a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim img{transform:scale(1.025)}
 .cap{font-family:var(--sans);font-size:13.5px;line-height:1.45;color:var(--soft);margin:12px 0 0;max-width:40em}
 .cap b{font-weight:600;color:var(--ink)}
@@ -135,6 +138,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media (max-width:420px){.top{padding:14px 14px}.top nav{gap:12px;font-size:13.5px}.logo .sig{display:none}}
+
+.pl.mixed .wk-row{max-width:calc(var(--ar) * 84vh * 2 + var(--gut));margin:0 auto}
+.pl.mixed .wim img{max-height:none;width:100%}
 </style></head>
 <body>
 <div id="progress"></div>
@@ -151,7 +157,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="sec" id="s1"><header class="sh"><span class="n">1</span><h2>Still in the stone</h2></header>
 <p class=lede>In Michelangelo’s <em>Awakening Slave</em>, a torso is already there, but parts of the figure are still bound to the marble. The rough stone is not a backdrop. It is the same material as the body trying to emerge from it. Your eye keeps moving from a form you recognize to a surface where that form can only be imagined. You are looking at a sculpture and at the work of making a sculpture, at the same time.<sup><a href="#src1">1</a></sup></p>
 <p>A generative image can put the eye in a similar position. A field that normally fills with shapes is almost empty. The composition looks as though another pass might complete it. But the program has finished. Nothing failed to load; the image will not fill in if you wait. The relatively open version of Deep Garden below lets us see that visual kinship. I want to put these two kinds of incompletion next to each other without pretending that they have the same cause.</p>
-<div class="wk pl two"><div class="wk-row"><figure class="wi"><div class="wim"><img loading="lazy" src="img/h01.jpg" alt="A carved figure twists within a tall block whose lower sections are still rough." width="2268" height="4032"></div><p class="cap">Michelangelo, Awakening Slave, unfinished marble, Galleria dell’Accademia di Firenze.<span>Photograph: Yair Haklai, CC BY-SA 4.0, unchanged, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Awakening_slave_by_Michelangelo-Galleria_dell%27Accademia.jpg" target="_blank" rel="noopener">Source</a></span></p></figure><figure class="wi"><div class="wim"><img loading="lazy" src="img/d08.jpg" alt="Widely separated creatures on pale peach, with a bright red cluster low on the right." width="1083" height="1536"></div><p class="cap">Chista, Deep Garden, selected output. A relatively open warm field gives the individual shapes room to stand apart. This is a finished output, not a documented rare mint. <a href="../../#p/deepgarden">See the work</a></p></figure></div></div><figure class="study dark" data-fig="carve" data-src="img/"><div class="sthd"><span class="k">Study 1</span><b>Still in the stone</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Carve for me</button><button class="bt">Restore the block</button></div><figcaption class="cap">A block with a figure inside it. Drag across the stone to carve; the figure cannot be cut, only uncovered. Somewhere between the first cut and the last, the work is finished — and nothing in the block tells you where.</figcaption></figure>
+<div class="wk pl two mixed" style="--ar:0.7051"><div class="wk-row"><figure class="wi"><div class="wim fit" style="aspect-ratio:1083/1536"><img loading="lazy" src="img/h01.jpg" alt="A carved figure twists within a tall block whose lower sections are still rough." width="2268" height="4032"></div><p class="cap">Michelangelo, Awakening Slave, unfinished marble, Galleria dell’Accademia di Firenze.<span>Photograph: Yair Haklai, CC BY-SA 4.0, unchanged, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Awakening_slave_by_Michelangelo-Galleria_dell%27Accademia.jpg" target="_blank" rel="noopener">Source</a></span></p></figure><figure class="wi"><div class="wim"><img loading="lazy" src="img/d08.jpg" alt="Widely separated creatures on pale peach, with a bright red cluster low on the right." width="1083" height="1536"></div><p class="cap">Chista, Deep Garden, selected output. A relatively open warm field gives the individual shapes room to stand apart. This is a finished output, not a documented rare mint. <a href="../../#p/deepgarden">See the work</a></p></figure></div></div><figure class="study dark" data-fig="carve" data-src="img/"><div class="sthd"><span class="k">Study 1</span><b>Still in the stone</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Carve for me</button><button class="bt">Restore the block</button></div><figcaption class="cap">A block with a figure inside it. Drag across the stone to carve; the figure cannot be cut, only uncovered. Somewhere between the first cut and the last, the work is finished — and nothing in the block tells you where.</figcaption></figure>
 </section>
 <section class="sec" id="s2"><header class="sh"><span class="n">2</span><h2>What is lost when we finish?</h2></header>
 <p>In Cézanne’s <em>Gardanne</em>, houses gather into a dense cluster while parts of the canvas remain open. In Corot’s <em>Sibylle</em>, the face and the passages around it are articulated to different degrees. It is tempting to call every such contrast intentional, or to make a virtue out of every work an artist left unfinished. Neither claim is necessary. A painting can be abandoned, interrupted, or left as it is for reasons we no longer know. What we can see is what remains available to the eye: decisions made at different moments, and passages that still admit more than one possibility.<sup><a href="#src2">2</a></sup><sup><a href="#src3">3</a></sup></p>

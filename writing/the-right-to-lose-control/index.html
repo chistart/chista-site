@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Right to Lose Control — Chista</title>
+<meta name="description" content="The unfinished artwork, the rare output, and the artist who becomes a spectator. An essay by Chista.">
+<link rel="canonical" href="https://chista.design/writing/the-right-to-lose-control/">
+<meta property="og:type" content="article"><meta property="og:title" content="The Right to Lose Control — Chista"><meta property="og:description" content="The unfinished artwork, the rare output, and the artist who becomes a spectator.">
+<meta property="og:url" content="https://chista.design/writing/the-right-to-lose-control/"><meta property="og:image" content="https://chista.design/og/the-right-to-lose-control.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@chistaai"><meta name="twitter:image" content="https://chista.design/og/the-right-to-lose-control.jpg">
+<link rel="icon" href="../../seal.png"><link rel="stylesheet" href="/fonts/fonts.css"><style>
+:root{--disp:'Cormorant Garamond',Georgia,serif;--ui:'Jost',system-ui,sans-serif;--paper:#F5F2EC;--ink:#1B1917;--mute:#8A8076;--soft:#4B443D;--red:#B0322A;--night:#0E0D0C;--nink:#EDE7DD;--out:cubic-bezier(.22,1,.36,1);--col:min(680px,calc(100vw - 40px));--wide:min(1180px,calc(100vw - 28px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:clamp(19px,1.35vw + 12px,23px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,44px);background:linear-gradient(var(--paper) 55%,rgba(245,242,236,0));font-family:var(--ui)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}.logo .seal{width:30px}.logo .sig{height:36px;margin-top:10px}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.top nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.top nav a.on{border-color:currentColor}
+/* masthead */
+.mast{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:110px clamp(18px,4vw,64px) 40px;position:relative}
+.mast .hero{position:absolute;inset:0;z-index:0;opacity:.9}
+.mast .hero canvas{display:block}
+.mast .t{position:relative;z-index:1;align-self:center;max-width:1200px}
+.kick{font-family:var(--ui);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 22px}
+.mast h1{font-weight:400;font-size:clamp(56px,11vw,180px);line-height:.88;letter-spacing:-.025em;margin:0;background:var(--paper);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em}
+.mast h1 em{font-style:italic;color:var(--red)}
+.mast .sub{margin:28px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.3;max-width:760px;font-style:italic;color:var(--soft)}
+.mast .sub span{background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+.meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 36px;font-family:var(--ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-top:1px solid #1B191733;padding-top:16px;background:var(--paper)}
+.meta b{color:var(--ink);font-weight:500}
+.toc{list-style:none;padding:0;margin:0 auto;width:var(--col);padding:70px 0 20px;columns:2;column-gap:40px;font-size:17px}
+.toc li{break-inside:avoid;margin:0 0 8px}.toc a{text-decoration:none;display:flex;gap:12px}.toc a span{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--red);width:30px;flex:none;padding-top:5px}
+.toc a:hover{color:var(--red)}
+/* text */
+.sec{width:var(--col);margin:0 auto;padding:12vh 0 0}
+.sh{margin:0 0 34px;display:grid;gap:10px}
+.sh .num{font-family:var(--ui);font-size:12px;letter-spacing:.24em;color:var(--red)}
+.sh h2{font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.015em;margin:0}
+.sec p{margin:0 0 1.05em;hyphens:auto;-webkit-hyphens:auto}
+.lede::first-letter{float:left;font-size:5.6em;line-height:.78;padding:.06em .1em 0 0;color:var(--red)}
+.srcs{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:24px!important}
+.srcs a{display:inline-block;min-width:22px;text-align:center;text-decoration:none;border:1px solid #1B191726;border-radius:20px;padding:1px 6px;margin:2px;letter-spacing:.04em;color:var(--soft)}
+.srcs a:hover{border-color:var(--red);color:var(--red)}
+.pull{margin:1.6em -6vw;padding:0;font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-style:italic;letter-spacing:-.01em;color:var(--ink);border:0;position:relative}
+.pull::before{content:'';display:block;width:56px;height:2px;background:var(--red);margin:0 0 22px}
+/* figures */
+.fig{margin:56px 0 64px;width:var(--wide);position:relative;left:50%;transform:translateX(-50%)}
+.fig .fwrap{position:relative;overflow:hidden;border-radius:2px}
+.fig.night .fwrap{background:var(--night)}
+.fig.paper .fwrap{background:var(--paper);box-shadow:inset 0 0 0 1px #1B19171a}
+.fig .cv{width:100%;aspect-ratio:1.9;position:relative}
+.fig .cv.sq{aspect-ratio:1}
+.fig canvas{display:block}
+figcaption{display:grid;grid-template-columns:72px 1fr;gap:14px;font-family:var(--ui);font-size:13px;line-height:1.55;color:var(--soft);margin:14px auto 0;max-width:820px;padding:0 4px}
+figcaption>span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);padding-top:2px}
+figcaption em{font-style:normal;color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin:14px 0 0;font-family:var(--ui)}
+.bt{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #1B191740;border-radius:30px;padding:9px 16px;transition:all .3s}
+.bt:hover,.bt.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sl{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.sl input{-webkit-appearance:none;appearance:none;width:min(260px,50vw);height:2px;background:#1B191740;outline:0}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--red)}
+.sl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}
+.val{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);min-width:64px}
+/* triptych */
+.trip .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px)}
+.trip .tri>div{display:flex;flex-direction:column}
+.trip .cv{box-shadow:inset 0 0 0 1px #1B19171a;background:var(--paper)}
+.trip h4{font-weight:400;font-size:24px;margin:16px 0 4px;font-style:italic}
+.trip p{font-family:var(--ui);font-size:13px;line-height:1.55;color:var(--soft);margin:0 0 14px;flex:1}
+.trip .bt,.trip .sl{align-self:flex-start}
+.trip .fwrap,.fig.trip .fwrap{background:none}
+/* timeline */
+.tl{position:relative;height:440px;margin:0 5%}
+.tl-axis{position:absolute;left:0;right:0;top:50%;height:1px;background:#1B191733}
+.tl-axis i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.6s var(--out)}
+.tl.on .tl-axis i{transform:scaleX(1)}
+.tl-it{position:absolute;left:var(--p);top:50%;width:0;opacity:0;transition:opacity .6s calc(var(--i)*.14s)}
+.tl.on .tl-it{opacity:1}
+.tl-dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:1.5px solid var(--red)}
+.tl-it b,.tl-it em,.tl-it p{position:absolute;left:0;width:148px;transform:translateX(-50%);text-align:center}
+.tl-it b{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--red)}
+.tl-it em{font-style:normal;font-size:17px;line-height:1.1}
+.tl-it p{font-family:var(--ui);font-size:11px;line-height:1.4;color:var(--soft);margin:0}
+.tl-it:nth-child(even) b{top:16px}.tl-it:nth-child(even) em{top:36px}.tl-it:nth-child(even) p{top:76px}
+.tl-it:nth-child(odd) b{bottom:16px}.tl-it:nth-child(odd) em{bottom:36px}.tl-it:nth-child(odd) p{bottom:80px}
+.tl-it:nth-child(odd) em{bottom:34px}
+/* share */
+.share{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);padding:clamp(22px,4vw,56px)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:18px}
+.dots i{aspect-ratio:1;background:#1B191714;transition:background .5s calc(var(--k)*12ms)}
+[data-fig=share].on .dots i.on{background:var(--red)}
+.share b{display:block;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em}
+.share p{font-family:var(--ui);font-size:14px;color:var(--soft);margin:6px 0 0}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1B191726;width:var(--wide);position:relative;left:50%;transform:translateX(-50%);margin:50px 0;border:1px solid #1B191726}
+.qs .q{background:var(--paper);padding:26px 22px 30px;transition:background .4s}
+.qs .q:hover{background:#fff}
+.qs i{font-family:var(--ui);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--red)}
+.qs h4{font-weight:400;font-size:25px;line-height:1.05;margin:16px 0 10px}
+.qs p{font-family:var(--ui);font-size:13px;line-height:1.5;color:var(--soft);margin:0}
+/* coda */
+.coda .final{font-size:clamp(34px,4.6vw,66px);line-height:1.05;font-style:italic;letter-spacing:-.015em;margin:1.2em -4vw .4em;color:var(--ink)}
+.sign{width:var(--col);margin:60px auto 0;display:flex;align-items:flex-end;gap:16px}
+.sign img.s{height:92px}.sign img.k{width:44px;margin-bottom:8px}
+/* back matter */
+.back{width:var(--wide);margin:16vh auto 0;padding:56px 0 80px;border-top:1px solid #1B191733;display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,90px)}
+.back h3{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
+.works{list-style:none;margin:0;padding:0}
+.works a{display:grid;grid-template-columns:1fr auto;column-gap:12px;text-decoration:none;padding:9px 0;border-bottom:1px solid #1B19171c;font-size:17px;line-height:1.25}
+.works a:hover{color:var(--red)}
+.works b{font-weight:500;grid-column:1}.works em{grid-column:1}.works span{grid-row:1/3;grid-column:2;font-family:var(--ui);font-size:12px;color:var(--mute);align-self:center}
+.refs{list-style:none;margin:0;padding:0;font-family:var(--ui);font-size:13px;line-height:1.5}
+.refs li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid #1B19171c;scroll-margin-top:90px}
+.refs li:target{background:#B0322A12}
+.refs span{color:var(--red);font-size:11px;letter-spacing:.1em;padding-top:2px}
+.refs a{text-decoration:none}.refs a:hover{color:var(--red)}
+.note{font-family:var(--ui);font-size:12px;line-height:1.6;color:var(--mute);margin-top:26px}
+footer{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;padding:0 0 50px}
+footer a{text-decoration:none}
+
+.plate{margin:52px 0 60px;width:var(--wide);position:relative;left:50%;transform:translateX(-50%)}
+.pls{display:grid;gap:clamp(16px,2.4vw,36px);align-items:end}
+.plate.n1 .pls{grid-template-columns:minmax(0,640px);justify-content:center}
+.plate.n2 .pls{grid-template-columns:1fr 1fr}
+.plate.n3 .pls{grid-template-columns:repeat(3,1fr)}
+.plate.n6 .pls{grid-template-columns:repeat(3,1fr)}
+.plate.small{width:min(820px,calc(100vw - 28px))}
+.plate.pair .pl:first-child::after{content:'→';position:absolute;right:calc(-1 * clamp(16px,2.4vw,36px) / 2 - 7px);top:40%;font-family:var(--ui);color:var(--red);font-size:18px}
+.plate.pair .pl{position:relative}
+.plate.six .pi{aspect-ratio:1/1.1}
+.pl{text-decoration:none;display:block}
+.pi{background:#EDE7DC;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;overflow:hidden;position:relative}
+.plate.n1 .pi{aspect-ratio:4/3}
+.pi img{max-width:88%;max-height:88%;object-fit:contain;box-shadow:0 18px 40px -18px rgba(27,25,23,.45);transition:transform .9s var(--out)}
+.pl:hover .pi img{transform:scale(1.025)}
+.pi .ph{display:none;flex-direction:column;align-items:center;text-align:center;padding:20px;gap:6px}
+.pi .ph b{font-family:var(--ui);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.pi .ph em{font-size:24px;line-height:1.1}
+.pl.miss img{display:none}.pl.miss .ph{display:flex}
+.pl p{font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--soft);margin:12px 0 0}
+.pl p b{font-weight:500;color:var(--ink)}.pl p span{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.pl:hover p em{color:var(--red)}
+.pc{display:block;max-width:820px;margin:18px auto 0;font-family:var(--disp);font-style:italic;font-size:19px;line-height:1.45;color:var(--soft);text-align:center}
+@media (max-width:700px){.plate.n3 .pls,.plate.n2 .pls,.plate.n6 .pls{grid-template-columns:1fr 1fr}.plate.n6 .pl:last-child{grid-column:auto;max-width:none}.plate.n3 .pl:last-child{grid-column:1/-1;max-width:70%;justify-self:center}}
+.fig .cv{touch-action:pan-y}
+
+
+.studio{padding:clamp(20px,3vw,40px);background:#ECE6DB;border-top:2px solid var(--red)}
+.studio .stk{display:block;font-family:var(--ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.studio .pi{background:#E3DCCF}
+.pi video{max-width:88%;max-height:88%;box-shadow:0 18px 40px -18px rgba(27,25,23,.45)}
+
+/* reveal */
+.rv{opacity:0;translate:0 26px;transition:opacity 1.1s var(--out),translate 1.1s var(--out)}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
+@media (max-width:860px){
+ .qs{grid-template-columns:1fr 1fr}
+ .trip .tri{grid-template-columns:1fr;gap:36px}
+ .back{grid-template-columns:1fr}
+ .pull,.coda .final{margin-left:0;margin-right:0}
+ .tl{height:auto;margin:0;padding:24px 18px 24px 34px}
+ .tl-axis{left:18px;right:auto;top:24px;bottom:24px;width:1px;height:auto}.tl-axis i{transform:scaleY(0);transform-origin:50% 0}.tl.on .tl-axis i{transform:scaleY(1)}
+ .tl-it{position:relative;left:auto;top:auto;width:auto;padding:0 0 20px 16px}
+ .tl-dot{left:-21px;top:4px}
+ .tl-it b,.tl-it em,.tl-it p,.tl-it:nth-child(n) b,.tl-it:nth-child(n) em,.tl-it:nth-child(n) p{position:static;transform:none;width:auto;text-align:left;display:block}
+ .tl-it em{font-size:20px;margin:2px 0}
+}
+@media (max-width:600px){
+ .toc{columns:1}.share{grid-template-columns:1fr}.qs{grid-template-columns:1fr}
+ figcaption{grid-template-columns:1fr;gap:4px}
+ .top nav{gap:14px;font-size:11px}.logo .sig{height:30px}
+ .fig{margin:40px 0 48px}
+}
+/* ============ REDESIGN ============ */
+:root{--disp:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#F4F0E8;--ink:#1E1B18;--soft:#544C43;--mute:#8F857A;--line:#1E1B1824;--col:min(660px,calc(100vw - 44px));--wide:min(1240px,calc(100vw - 32px))}
+body{font-family:var(--body);font-size:clamp(18px,.55vw + 15px,21px);line-height:1.68;font-optical-sizing:auto;font-weight:380;color:var(--ink)}
+.top nav{font-size:11px;letter-spacing:.14em}
+.kick,.meta,.srcs,.back h3,footer{font-size:11px;letter-spacing:.16em}
+.mast h1{font-family:var(--disp);font-weight:400;font-size:clamp(64px,13vw,220px);line-height:.84;letter-spacing:-.02em}
+.mast .sub{font-family:var(--disp);font-style:italic;font-size:clamp(22px,2.4vw,36px);line-height:1.2}
+.toc{font-family:var(--disp);font-size:22px;line-height:1.2;column-gap:56px;padding-top:80px}
+.toc a{padding:8px 0;border-bottom:1px solid var(--line)}
+.toc a span{font-size:10px;letter-spacing:.1em;padding-top:7px}
+.sec{padding-top:16vh}
+.sh{grid-template-columns:auto;gap:22px;margin:0 0 44px;padding-top:22px;border-top:1px solid var(--ink)}
+.sh .num{font-size:11px;letter-spacing:.14em;color:var(--red)}
+.sh .num i{font-style:normal;color:var(--mute);margin-left:6px}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:clamp(42px,5.4vw,82px);line-height:.98;letter-spacing:-.015em}
+.sec p{margin:0 0 1.1em}
+.lede{font-size:1.12em;line-height:1.6}
+.lede::first-letter{font-family:var(--disp);font-size:4.4em;line-height:.8;padding:.06em .08em 0 0;color:var(--ink)}
+.pull{font-family:var(--disp);font-size:clamp(32px,3.8vw,54px);line-height:1.08;margin:1.4em 0;padding:0 0 0 28px;border-left:2px solid var(--red)}
+.pull::before{display:none}
+.coda .final{font-family:var(--disp)}
+figcaption{font-size:11.5px;line-height:1.6;grid-template-columns:64px 1fr}
+figcaption>span{font-size:10px}
+.pc{font-family:var(--ui)!important;font-style:normal!important;font-size:11.5px!important;line-height:1.6!important;text-align:left!important;max-width:620px!important;margin:16px 0 0!important;color:var(--soft)}
+.bt{font-size:10.5px;letter-spacing:.12em;border-radius:0;padding:9px 14px}
+.plate{margin:64px 0 72px}
+.pi{background:none!important;aspect-ratio:auto!important;display:block;overflow:visible}
+.pi img{max-width:100%;max-height:none;width:100%;height:auto;box-shadow:none;outline:1px solid var(--line)}
+.pls{align-items:start}
+.plate.n1 .pls{grid-template-columns:minmax(0,760px)}
+.plate.pair .pl:first-child::after{top:30%}
+.pl p{font-size:11px;line-height:1.5;margin-top:10px}
+.pl p b{font-weight:500}
+.pl p span{font-size:10px}
+.plate.six .pls{grid-template-columns:repeat(3,1fr)}
+.plate.six .pl:first-child{grid-column:span 2;grid-row:span 2}
+.spread,.strip{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:90px 0;padding:clamp(40px,7vw,110px) 0}
+.spread.rv,.strip.rv{translate:none}
+.spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center;padding-left:max(16px,calc((100vw - 1240px)/2));padding-right:max(16px,calc((100vw - 1240px)/2));box-sizing:border-box}
+.spread.dark{background:#14120F;color:#EEE7DC}
+.spread:not(.dark){background:#E9E2D5}
+.sp-media img,.sp-media video{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sp-k{display:block;font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.spread.dark .sp-k{color:#E2796D}
+.sp-text h3,.st-head h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;margin:0 0 22px;letter-spacing:-.01em}
+.sp-text p,.st-head p{font-family:var(--body);font-style:italic;font-size:clamp(17px,1.2vw,20px);line-height:1.6;margin:0 0 26px;max-width:38ch}
+.sp-text dl{margin:0 0 26px;border-top:1px solid currentColor}
+.sp-text dl div{display:grid;grid-template-columns:90px 1fr;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.35);font-family:var(--ui);font-size:11px}
+.sp-text dt{opacity:.6;text-transform:uppercase;letter-spacing:.14em;font-size:10px;padding-top:1px}
+.sp-text dd{margin:0}
+.sp-th{display:flex;gap:14px;margin:0 0 26px}
+.sp-th a{flex:1;max-width:150px;text-decoration:none}
+.sp-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.sp-th span{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.06em;margin-top:7px;opacity:.75}
+.sp-go{font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.sp-go::after{content:' \2192'}
+.strip{background:#14120F;color:#EEE7DC}
+.st-head{width:var(--wide);margin:0 auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.st-head .sp-k{grid-column:1/-1;margin:0;color:#E2796D}
+.st-head p{margin:0}
+.st-row{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2)) 10px;scrollbar-width:none}
+.st-row::-webkit-scrollbar{display:none}
+.st-row a{flex:0 0 clamp(220px,26vw,340px);scroll-snap-align:start;text-decoration:none;color:inherit}
+.st-row a div{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#1E1B17}
+.st-row img{max-width:86%;max-height:86%;object-fit:contain;box-shadow:0 30px 60px -30px #000}
+.st-row b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;margin:14px 0 2px}
+.st-row span{font-family:var(--ui);font-size:10.5px;opacity:.65}
+.qs h4,.share b,.trip h4,.tl-it em,.works a{font-family:var(--disp)}
+.qs h4{font-size:28px}
+@media (max-width:860px){
+ .spread{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
+ .st-head{grid-template-columns:1fr;gap:14px}
+ .sp-text p{max-width:none}
+ .st-row a{flex-basis:72vw}
+ .plate.six .pls{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ============ SWISS / GALLERY ============ */
+:root{--disp:'Inter Tight','Helvetica Neue',Arial,sans-serif;--body:'Inter','Helvetica Neue',Arial,sans-serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#F5F4F0;--ink:#0D0D0C;--soft:#3E3D3A;--mute:#8C8A84;--red:#C8302A;--line:rgba(13,13,12,.16);--col:min(640px,calc(100vw - 40px))}
+body{font-family:var(--body);font-size:clamp(16.5px,.4vw + 14px,18.5px);line-height:1.62;font-weight:400;letter-spacing:-.006em}
+.mast{padding-top:120px}
+.mast .hero{opacity:.55}
+.mast h1{font-family:var(--disp);font-weight:600;font-size:clamp(68px,15vw,260px);line-height:.82;letter-spacing:-.055em;background:none;padding:0;display:block}
+.mast h1 em{font-style:normal;color:var(--ink)}
+.mast h1 em::before{content:'';display:inline-block;width:.16em;height:.16em;background:var(--red);margin-right:.08em;vertical-align:.08em}
+.mast .sub{font-family:var(--disp);font-style:normal;font-weight:500;font-size:clamp(20px,2.4vw,36px);letter-spacing:-.025em;line-height:1.1;max-width:900px}
+.mast .sub span{background:none}
+.meta{border-top:2px solid var(--ink);background:none}
+.toc{font-family:var(--disp);font-weight:500;font-size:20px;letter-spacing:-.015em;width:var(--wide);columns:3;column-gap:28px}
+.toc a{border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--red)}
+.sec{width:var(--wide);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sec>*{grid-column:5 / span 7}
+.sec>.sh{grid-column:1 / -1}
+.sec>.fig,.sec>.plate,.sec>.qs,.sec>.spread,.sec>.strip{grid-column:1 / -1}
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:56px}
+.sh .num{grid-column:1 / span 4;font-size:11px;color:var(--ink)}
+.sh .num i{color:var(--mute)}
+.sh h2{grid-column:5 / span 8;font-family:var(--disp);font-weight:600;font-size:clamp(40px,5.6vw,96px);line-height:.9;letter-spacing:-.045em}
+.lede{font-size:1.25em;line-height:1.45;font-weight:500;letter-spacing:-.015em}
+.lede::first-letter{float:none;font-family:inherit;font-size:inherit;padding:0;color:inherit}
+.pull{grid-column:1 / -1!important;font-family:var(--disp);font-style:normal;font-weight:600;font-size:clamp(34px,4.6vw,78px);line-height:.95;letter-spacing:-.04em;border:0;padding:0;margin:.8em 0}
+.pull::before{display:block!important;content:'';width:22px;height:22px;background:var(--red);margin:0 0 22px}
+.coda .final{grid-column:1 / -1!important;font-family:var(--disp);font-style:normal;font-weight:600;letter-spacing:-.045em;line-height:.92}
+.srcs a{border-radius:0}
+.fig .fwrap{border-radius:0}
+figcaption{max-width:none;margin:12px 0 0;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0}
+figcaption>span{grid-column:1 / span 4}
+figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
+.pc{margin-left:calc((100% + 24px) * 4/12)!important}
+.plate{width:auto;left:auto;transform:none}
+.pl p b,.trip h4,.qs h4,.share b,.tl-it em,.works a,.st-row b,.sp-text h3,.st-head h3{font-family:var(--disp)!important;font-style:normal!important;font-weight:600;letter-spacing:-.03em}
+.trip h4{font-size:22px}
+.qs{width:auto;left:auto;transform:none;border:0;border-top:2px solid var(--ink);background:none;gap:0}
+.qs .q{border-bottom:1px solid var(--line);background:none;padding:22px 18px 26px 0}
+.qs h4{font-size:24px;line-height:1}
+.sp-text p,.st-head p{font-family:var(--body);font-style:normal;font-size:16px;line-height:1.6}
+.sp-text h3,.st-head h3{font-size:clamp(34px,4vw,64px);line-height:.92;letter-spacing:-.045em}
+.spread.dark,.strip{background:#0B0B0A}
+.spread:not(.dark){background:#E7E5DF}
+.sp-media img,.sp-media video,.st-row img{box-shadow:none}
+.st-row a div{background:#161614}
+.share b{font-size:clamp(70px,9vw,140px);letter-spacing:-.05em}
+.back{border-top:2px solid var(--ink)}
+.works a{font-size:16px}
+.sign img.s{height:70px}
+@media (max-width:860px){
+ .sec,.sh,figcaption{grid-template-columns:minmax(0,1fr)}
+ .sec>*,.sh .num,.sh h2,figcaption>span,figcaption>div{grid-column:1 / -1!important}
+ .pc{margin-left:0!important}
+ .toc{columns:1}
+}
+
+</style><style>
+.wk{grid-column:1 / -1!important;margin:56px 0 72px}
+.wk-row{display:grid;gap:clamp(10px,1.6vw,24px);align-items:start}
+.wi{display:block;text-decoration:none;color:var(--ink)}
+.wim{background:#E7E5DF;overflow:hidden}
+.wim img{display:block;width:100%;height:auto}
+.pl .wim img{max-height:min(78vh,760px);object-fit:cover;object-position:50% 35%}
+a.wi .wim img{transition:transform .8s var(--out)}a.wi:hover .wim img{transform:scale(1.03)}
+.pl p{font-family:var(--ui);font-size:11px;line-height:1.55;color:var(--soft);margin:12px 0 0;max-width:46ch}
+.pl p span{display:block;color:var(--mute);margin-top:4px}
+.pl p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.pl p a:hover{color:var(--red)}
+.pl.two .wk-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl.three .wk-row{grid-template-columns:1.15fr 1fr 1fr}
+.edition .wk-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk figcaption{display:grid;margin-top:16px}
+.ref{grid-column:5 / span 7!important;margin:28px 0 36px}
+.ref a{display:block;text-decoration:none;color:var(--ink);border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 18px;position:relative}
+.ref .rk{display:block;font-family:var(--ui);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.ref b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;line-height:1}
+.ref em{display:block;font-style:normal;font-family:var(--disp);font-size:18px;letter-spacing:-.01em;color:var(--soft);margin-top:6px}
+.ref p{font-family:var(--body);font-size:15px;line-height:1.55;color:var(--soft);margin:12px 0 12px;max-width:52ch}
+.ref .go{font-family:var(--ui);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:2px}
+.ref .go::after{content:'';display:inline-block;width:14px;height:1.5px;background:currentColor;vertical-align:3px;margin-left:8px;transition:width .3s}
+.ref a:hover{color:var(--red)}.ref a:hover b{color:var(--red)}.ref a:hover .go::after{width:26px}
+.study .fhd{display:flex;align-items:baseline;gap:18px;border-top:2px solid var(--ink);padding:10px 0 12px;font-family:var(--ui);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.study .fhd b{font-family:var(--disp);font-weight:600;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.03em;text-transform:none;color:var(--ink)}
+.study .fhd .val{margin-left:auto;color:var(--red);text-align:right}
+.study .fwrap{position:relative}
+.study.night .fwrap{background:#0B0B0A}
+.study .cv{aspect-ratio:auto}
+.study .cv canvas{display:block;touch-action:none;cursor:crosshair}
+.study[data-fig=breed] .cv canvas,.study[data-fig=family] .cv canvas{cursor:pointer}
+.study .ctl{justify-content:flex-start;gap:8px 10px}
+.bt.on{background:var(--ink);color:var(--paper)}
+.pop{position:absolute;z-index:3;width:228px;background:var(--paper);border:2px solid var(--ink);padding:12px;display:flex;flex-direction:column;gap:6px;box-shadow:8px 8px 0 rgba(13,13,12,.12)}
+.pop[hidden]{display:none}
+.pop p{margin:0 0 4px;font-family:var(--ui);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.pop .bt{text-align:left;width:100%}
+.pop .bt:hover{background:var(--red);border-color:var(--red);color:#fff}
+.pop .x{color:var(--mute)}
+.refs li{display:grid;grid-template-columns:28px 1fr;gap:8px;font-family:var(--body);font-size:14px;line-height:1.5;margin:0 0 10px}
+.refs li>span{font-family:var(--ui);font-size:11px;color:var(--red)}
+.refs a{color:var(--ink)}
+sup a{font-family:var(--ui);font-size:.62em;color:var(--red);text-decoration:none;margin-left:2px}
+.mast .hero{opacity:.8}
+@media (max-width:860px){
+ .ref{grid-column:1 / -1!important}
+ .pl.three .wk-row{grid-template-columns:1fr 1fr}
+ .pl.three .wi:first-child{grid-column:1 / -1}
+ .edition .wk-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .study .fhd{flex-wrap:wrap;gap:4px 12px}
+ .study .fhd .val{margin-left:0;width:100%;text-align:left}
+}
+</style></head>
+<body>
+<div id="progress"></div>
+<div class="top"><a class="logo" href="../../" aria-label="Chista — home"><img class="seal" src="../../seal.png" alt=""><img class="sig" src="../../sig.png" alt="Chista"></a>
+<nav><a href="../../">Works</a><a href="../../#index">Index</a><a class="on" href="../">Writing</a><a href="/cv/">CV</a></nav></div>
+<header class="mast"><div class="hero" data-fig="hero"></div>
+<div class="t"><p class="kick">Essay</p><h1>The Right to <em>Lose Control</em></h1>
+<p class="sub"><span>The unfinished artwork, the rare output, and the artist who becomes a spectator</span></p></div>
+<div class="meta"><span>By <b>Chista</b></span><span>December 2026</span><span>Eight parts · five studies</span><span>About 12 minutes</span></div></header>
+<nav aria-label="Contents"><ol class="toc"><li><a href="#s1"><span>01</span>Still in the stone</a></li><li><a href="#s2"><span>02</span>What is lost when we finish?</a></li><li><a href="#s3"><span>03</span>One correction, many unseen images</a></li><li><a href="#s4"><span>04</span>What a drawing passes on</a></li><li><a href="#s5"><span>05</span>Writing the odds</a></li><li><a href="#s6"><span>06</span>The artist in the audience</a></li><li><a href="#s7"><span>07</span>When the exception acquires a price</a></li><li><a href="#s8"><span>08</span>Leaving the possibility open</a></li></ol></nav>
+<main>
+<section class="sec" id="s1"><header class="sh rv"><span class="num">01<i>/ 08</i></span><h2>Still in the stone</h2></header>
+<p class=lede>In Michelangelo’s <em>Awakening Slave</em>, a torso is already there, but parts of the figure are still bound to the marble. The rough stone is not a backdrop. It is the same material as the body trying to emerge from it. Your eye keeps moving from a form you recognize to a surface where that form can only be imagined. You are looking at a sculpture and at the work of making a sculpture, at the same time.<sup><a href="#src1">1</a></sup></p>
+<p>A generative image can put the eye in a similar position. A field that normally fills with shapes is almost empty. The composition looks as though another pass might complete it. But the program has finished. Nothing failed to load; the image will not fill in if you wait. The relatively open version of Deep Garden below lets us see that visual kinship. I want to put these two kinds of incompletion next to each other without pretending that they have the same cause.</p>
+<figure class="wk pl two rv"><div class="wk-row"><div class="wi"><div class="wim"><img loading="lazy" src="img/h01.jpg" alt="A carved figure twists within a tall block whose lower sections are still rough." width="2268" height="4032"></div><p>Michelangelo, Awakening Slave, unfinished marble, Galleria dell’Accademia di Firenze. <span>Photograph: Yair Haklai, CC BY-SA 4.0, unchanged.</span><span><a href="https://commons.wikimedia.org/wiki/File:Awakening_slave_by_Michelangelo-Galleria_dell%27Accademia.jpg" target="_blank" rel="noopener">Source</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/d08.jpg" alt="Widely separated creatures on pale peach, with a bright red cluster low on the right." width="1083" height="1536"></div><p>Chista, Deep Garden, selected output. A relatively open warm field gives the individual shapes room to stand apart. This is a finished output, not a documented rare mint.<span><a href="../../#p/deepgarden">See the work</a></span></p></div></div></figure><figure class="fig study night wide rv" data-fig="carve"><div class="fhd"><span>Study 01</span><b>Still in the stone</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Carve for me</button><button class="bt">Restore the block</button></div><figcaption><span>Study 01</span><div>A block with a figure inside it. Drag across the stone to carve; the figure cannot be cut, only uncovered. Somewhere between the first cut and the last, the work is finished — and nothing in the block tells you where.</div></figcaption></figure>
+</section>
+<section class="sec" id="s2"><header class="sh rv"><span class="num">02<i>/ 08</i></span><h2>What is lost when we finish?</h2></header>
+<p>In Cézanne’s <em>Gardanne</em>, houses gather into a dense cluster while parts of the canvas remain open. In Corot’s <em>Sibylle</em>, the face and the passages around it are articulated to different degrees. It is tempting to call every such contrast intentional, or to make a virtue out of every work an artist left unfinished. Neither claim is necessary. A painting can be abandoned, interrupted, or left as it is for reasons we no longer know. What we can see is what remains available to the eye: decisions made at different moments, and passages that still admit more than one possibility.<sup><a href="#src2">2</a></sup><sup><a href="#src3">3</a></sup></p>
+<figure class="wk pl two rv"><div class="wk-row"><div class="wi"><div class="wim"><img loading="lazy" src="img/h02.jpg" alt="A hillside town in colored geometric facets with lighter open portions of canvas." width="953" height="1200"></div><p>Paul Cézanne, Gardanne, 1885–86. Oil on canvas, The Metropolitan Museum of Art (57.181). <span>The Met Open Access, CC0.</span><span><a href="https://www.metmuseum.org/art/collection/search/435871" target="_blank" rel="noopener">Source</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/h03.jpg" alt="A seated woman holding a flower emerges from a dark, thinly painted setting." width="956" height="1200"></div><p>Camille Corot, Sibylle, ca. 1870. Oil on canvas, The Metropolitan Museum of Art (29.100.565). <span>The Met Open Access, CC0.</span><span><a href="https://www.metmuseum.org/art/collection/search/435984" target="_blank" rel="noopener">Source</a></span></p></div></div></figure>
+<p>My own experience of drawing makes me wary of assuming that improvement always moves in one direction. I can make the second eye agree with the first and find that I have taken the expression out of both. I can close a line so neatly that it no longer looks like the same gesture. Sometimes another correction makes an image more accomplished and less particular. Stopping is not the opposite of judgment. It is one of the ways judgment shows itself.</p>
+<p>The circumstances of making a mark matter, even when they are invisible in the finished image. A hand can hesitate because it is tired or because the drawing has just suggested something the artist did not expect. Code can produce a line that looks exactly as hesitant. The two marks may look alike; they do not have the same history. In a generative work, the artist’s hesitation might be somewhere else entirely: in a condition they almost deleted and ultimately left in.</p>
+</section>
+<section class="sec" id="s3"><header class="sh rv"><span class="num">03<i>/ 08</i></span><h2>One correction, many unseen images</h2></header>
+<p>Francis Bacon’s <em>Painting</em> (1946) did not begin as the image we now see. Bacon recalled setting out to paint a bird descending into a field. Conservation research at MoMA found substantial changes beneath the surface; the evidence is more complicated than any single story of an accident, but that is precisely what makes it useful here. A painting can change course while it is being made. The artist has to decide whether to cover the disturbance or follow it.<sup><a href="#src4">4</a></sup></p>
+<aside class="ref rv"><a href="https://www.moma.org/collection/works/79204" target="_blank" rel="noopener"><span class="rk">Look closely</span><b>Francis Bacon</b><em>Painting, 1946. Oil and pastel on linen, MoMA</em><p>Bacon recalled beginning with a bird descending into a field. Conservation research found the painting changed course beneath its surface.</p><span class="go">View at the source</span></a></aside>
+<blockquote class="pull rv">When I correct a drawing, I change one drawing. When I change a line of generative code, I may remove an entire family of images I have not yet seen.</blockquote>
+<p>Suppose an arrangement seems too crowded. I can discard that particular output. Or I can prevent its constituent shapes from appearing together. The second choice solves the immediate problem, but it also removes combinations that would have looked nothing like the one that prompted it. The rule does not know which image annoyed me. It applies to all of them.</p>
+<figure class="fig study paper wide rv" data-fig="family"><div class="fhd"><span>Study 02</span><b>One correction, many unseen images</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div><div class="pop" hidden></div></div><div class="ctl"><button class="bt">Undo all rules</button></div><figcaption><span>Study 02</span><div>The outputs you have seen, from a system that can make a thousand. Tap one you would correct and choose what to forbid. The rule does not know which image annoyed you: it applies to all of them, and the red squares below are the images that will now never exist.</div></figcaption></figure>
+<p>Bacon’s revisions to <em>Triptych 1974–1977</em> give this distinction a physical counterpart: an earlier figure in the central panel was removed. Comparing the earlier and later states shows the scale of that particular decision. In a program, the equivalent deletion might hide the very images needed to see the scale of its effect.<sup><a href="#src8">8</a></sup></p>
+<aside class="ref rv"><a href="https://www.francis-bacon.com/revisions" target="_blank" rel="noopener"><span class="rk">Look closely</span><b>Francis Bacon</b><em>Triptych 1974–1977. The Revisions project documents changes to the center panel</em><p>The Revisions project compares earlier and later states of the centre panel, where a figure was removed.</p><span class="go">View at the source</span></a></aside>
+<p>This is why I am interested in the archive of rejected seeds. A batch of rejected images records more than the errors in a program. It records the artist’s boundaries: what I thought did not belong, when I thought so, and what changing my mind might have made possible. A genuine programming error and an unfamiliar composition are not the same thing. During a long session, it is easy to treat them as if they were.</p>
+</section>
+<section class="sec" id="s4"><header class="sh rv"><span class="num">04<i>/ 08</i></span><h2>What a drawing passes on</h2></header>
+<p>In <em>Deep Garden</em>, I built a visual genome from 255 sea creatures I had drawn by hand. The program can carry traits from a pair of forms into a new generation and combine them again. A descendant can feel familiar without corresponding to any single drawing. I can recognize the ancestry of a creature without having known its outline beforehand.</p>
+<figure class="wk pl three rv"><div class="wk-row"><div class="wi"><div class="wim"><img loading="lazy" src="img/d00.jpg" alt="Two colorful sea creatures above rows of small variations on a light background." width="992" height="1536"></div><p>Chista, Deep Garden, study in inheritance. Two parent forms sit above a family of computational descendants.<span><a href="../../#p/deepgarden">See the work</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/d04.jpg" alt="A purple scene with a red branching coral and a prominent blue form." width="1083" height="1536"></div><p>Chista, Deep Garden, selected output. A dark purple upper field over larger red and blue foreground forms.<span><a href="../../#p/deepgarden">See the work</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/d09.jpg" alt="Blue and violet washes with delicate lines and a few small bright forms." width="1083" height="1536"></div><p>Chista, Deep Garden, selected output. A muted blue-violet version with long trailing lines and a relatively open middle.<span><a href="../../#p/deepgarden">See the work</a></span></p></div></div></figure>
+<p>The process image is more revealing here than an isolated finished scene. It makes the passage from two parent forms to a family of descendants visible. What I transferred was not a catalogue of finished creatures. It was a set of ways a creature could take shape. That distinction matters when I look at the outputs: I can trace why a form belongs to the project without being able to say that I drew that form.</p>
+<figure class="fig study paper wide rv" data-fig="breed"><div class="fhd"><span>Study 03</span><b>What a drawing passes on</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Breed again</button><button class="bt">New parents</button><label class="sl"><span>Faithful</span><input type="range" min="0" max="60" value="12" aria-label="Mutation"><span>Mutant</span></label></div><figcaption><span>Study 03</span><div>Two parents, eight descendants. Each creature is twelve genes; each child takes every gene from one parent or the other, and a few mutate. Tap a child to make it a parent, or drag it onto the parent it should replace. You will recognise the family without having drawn any of its members.</div></figcaption></figure>
+<p>I encounter another version of the problem in <em>Alla Prima</em>. A program can imitate the accumulation of brush marks, but it does not inherit the physical event of painting. In <em>Boro</em>, the difference is between a textile worn and repaired through use, and a digital surface whose irregularity is deliberately constructed. The digital mark can have its own meaning. It does not need to borrow a history it never had.</p>
+<figure class="wk pl two rv"><div class="wk-row"><div class="wi"><div class="wim"><img loading="lazy" src="img/c01.jpg" alt="A color image from Chista’s procedural painting project." width="960" height="1280"></div><p>Chista, Alla Prima. A digital study in the accumulation of brush marks.<span><a href="../../#p/allaprima">See the work</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/c02.jpg" alt="A patterned composition by Chista from the Boro project." width="1120" height="1600"></div><p>Chista, Boro ぼろ. An irregular surface constructed in code rather than worn through use.<span><a href="../../#p/boro">See the work</a></span></p></div></div></figure>
+<p><em>Cube Girls: Études</em> is a more literal companion to the unfinished paintings. I wanted the working sheet to be the work the viewer sees: the underdrawing, small studies and notes are still present. A drawing can look provisional even when the decision to show it is final. In <em>Tsugihagi</em>, what remains visible is not an underdrawing but the seams. Neither needs to be mistaken for an abandoned work to sit next to one.</p>
+<figure class="wk pl two rv"><div class="wk-row"><div class="wi"><div class="wim"><img loading="lazy" src="img/c03.jpg" alt="A composition from the Cube Girls project." width="1197" height="1600"></div><p>Chista, Cube Girls. A companion reference for the transfer of drawn form into code.<span><a href="../../#p/cubegirls">See the work</a></span></p></div><div class="wi"><div class="wim"><img loading="lazy" src="img/c04.jpg" alt="A generative textile of separate pieces stitched into one surface." width="1280" height="1600"></div><p>Chista, Tsugihagi 継ぎ接ぎ. A patchwork in which the construction remains visible.<span><a href="../../#p/cells">See the work</a></span></p></div></div></figure>
+</section>
+<section class="sec" id="s5"><header class="sh rv"><span class="num">05<i>/ 08</i></span><h2>Writing the odds</h2></header>
+<p>There is a difference between keeping an unusual possibility and making it the dominant language of a collection. If a form interrupts the rhythm of a scene, I might want it to exist but occur infrequently. I could give it a chance of two or three percent. If I gave it a much higher weight, it might stop feeling like an exception and change the character of the whole series.</p>
+<p>The rare option need not be the best-looking one. It might be a color that displaces the palette, a version with very few elements, or a dense combination that borders on being too much. A project can be visually stronger for letting such configurations occur. It might be visually weaker if they became its everyday face. The percentage is not a grade I give the image. It is a decision about how often I want this kind of interruption to be possible.</p>
+<figure class="fig study paper wide rv" data-fig="odds"><div class="fhd"><span>Study 04</span><b>Writing the odds</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Reset the weights</button></div><figcaption><span>Study 04</span><div>Four kinds of output and the weights that decide how often each appears. Drag the bars. At three percent the nearly empty field is an exception; at forty it becomes the everyday face of the series. The percentage is not a grade — it decides how often an interruption is possible.</div></figcaption></figure>
+<p>Philip Galanter describes the delegation of some control to an independent system as central to generative art. Writing a condition is still exercising control; accepting that the eventual image is not identical to the condition is the act of delegation. Jean Arp’s torn-paper collages offer an earlier way of seeing that distinction. Letting fragments fall does not do away with judgment about what is worth keeping.<sup><a href="#src5">5</a></sup><sup><a href="#src6">6</a></sup></p>
+<aside class="ref rv"><a href="https://www.moma.org/collection/works/37013/" target="_blank" rel="noopener"><span class="rk">Look closely</span><b>Jean (Hans) Arp</b><em>Untitled (Collage with Squares Arranged according to the Laws of Chance), 1916–17. Torn-and-pasted paper, MoMA</em><p>Torn squares let fall onto the sheet — and then kept, arranged and glued. Chance, followed by judgment.</p><span class="go">View at the source</span></a></aside>
+<p>Vera Molnár’s <em>Saccades</em> offers a different model. Interruptions in a field of horizontal lines are not corrections to the system or evidence of its breakdown. They are among the things the system is there to produce. A rule can be exact about the conditions of an interruption without specifying how that interruption will read in the finished image.<sup><a href="#src9">9</a></sup></p>
+<aside class="ref rv"><a href="https://dam.org/museum/artists_ui/artists/molnar-vera/saccades/" target="_blank" rel="noopener"><span class="rk">Look closely</span><b>Vera Molnár</b><em>Saccades, 1977–79. Interruptions in horizontal lines become part of the composition</em><p>Breaks in a field of horizontal lines, produced by the rule rather than in spite of it.</p><span class="go">View at the source</span></a></aside>
+</section>
+<section class="sec" id="s6"><header class="sh rv"><span class="num">06<i>/ 08</i></span><h2>The artist in the audience</h2></header>
+<p>The code knows the probabilities. It does not hand me a list of the images a mint has not yet produced. Where outputs are determined as the edition is minted, I can study examples, simulate runs and know the rules better than anyone. Those rehearsals do not tell me which combinations will actually occur in that edition, or which output will be ranked rarest once the collection is visible.</p>
+<p>An example: I allow a composition with unusually few elements to appear occasionally. I know that an empty field is possible. What I do not know from that fact is which palette will land with it, what shape will be left standing, or whether the image will look impoverished or surprisingly deliberate. Nor does the weight of an individual trait tell me, on its own, which combination will take the first position in a rarity ranking. That depends on the realized collection and on how the ranking is calculated.</p>
+<figure class="fig study paper wide rv" data-fig="mint"><div class="fhd"><span>Study 05</span><b>The artist in the audience</b><span class="val"></span></div><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt">Mint one</button><button class="bt">Mint the edition</button><button class="bt">New edition</button><button class="bt">Ranking: sum of rarities</button></div><figcaption><span>Study 05</span><div>An edition of two hundred, minted one output at a time from the same weights. Watch which piece is ranked rarest, and how often that title moves. Then change the ranking formula: same images, different winner. The probabilities were written in advance; the result was not.</div></figcaption></figure>
+<p>It is a strange pleasure to look for that image after spending so long writing the system. I am looking for the outcome of a decision I made, but I did not make that particular image happen. For a moment I am doing what a collector does: looking across the edition, comparing pieces, finding an exception and trying to understand what makes it stand out. I have more clues than most spectators, not a different result to look at.</p>
+<figure class="wk edition rv"><div class="wk-row"><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d01.jpg" alt="A yellow fishlike shape above pink and orange forms."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d02.jpg" alt="An orange vessel and creatures on a warm cream field."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d03.jpg" alt="A dark murky field with widely scattered colored creatures."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d05.jpg" alt="Green water gives way to dense bright details along the bottom."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d06.jpg" alt="Red and white strands project upward into green water."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d07.jpg" alt="Bright pink and yellow patterned forms mass in the lower right."></div></a><a class="wi" href="../../#p/deepgarden"><div class="wim"><img loading="lazy" src="img/d10.jpg" alt="Small floating shapes over layered turquoise, orange and yellow forms."></div></a></div><figcaption><span>Deep Garden</span><div>Seven more outputs from the same system. Looking across an edition, the artist searches like anyone else.</div></figcaption></figure>
+</section>
+<section class="sec" id="s7"><header class="sh rv"><span class="num">07<i>/ 08</i></span><h2>When the exception acquires a price</h2></header>
+<p>The market enters after this distinction, not before it. The artist sets conditions for a trait to occur. A rarity system describes or ranks what appears. Collectors may then treat a high rarity rank as something worth paying for, even when the image itself is spare, odd, or visibly less resolved than a common one. A study of NFT collections found an association between rarity and price in the collections it examined. It did not measure beauty, and it cannot tell anybody which image to live with.<sup><a href="#src7">7</a></sup></p>
+<p>There is no contradiction in preferring a common output and paying attention to a rare one. Those are different kinds of interest. The mistake is to read a higher rank back into the artwork as proof of a stronger artistic decision. Sometimes the highest-ranked piece is the one I would have been least likely to frame if no ranking existed.</p>
+</section>
+<section class="sec coda" id="s8"><header class="sh rv"><span class="num">08<i>/ 08</i></span><h2>Leaving the possibility open</h2></header>
+<p>I keep returning to the marble. Looking at Michelangelo’s sculpture, I cannot finish the figure without imagining what I would do to it. Looking at an unexpectedly bare generative image, I am tempted to do something similar: raise the minimum number of forms, rule out the awkward gap, write one more condition. The difference is what that intervention would reach. I would not only be tidying the image in front of me. I would be changing which images were still allowed to come into the world.</p>
+<p>I do not want to confuse a broken program with an open artwork. The code ought to work. A composition can still be unresolved. I want to keep enough control to recognize the work as mine, without making recognition the only thing it can offer me.</p>
+<p class="final rv">I had written the probabilities. To see the result, I had to stand with everyone else.</p>
+</section>
+<div class="sign rv"><img class="s" src="../../sig.png" alt="Chista"><img class="k" src="../../seal.png" alt=""></div>
+</main>
+<section class="back">
+<div><h3>Works in this essay</h3><ul class="works"><li><a href="../../#p/deepgarden"><b>Chista</b><em>Deep Garden</em><span>Unreleased</span></a></li><li><a href="../../#p/allaprima"><b>Chista</b><em>Alla Prima</em><span>Unreleased</span></a></li><li><a href="../../#p/boro"><b>Chista</b><em>Boro</em><span>Unreleased</span></a></li><li><a href="../../#p/cubegirls"><b>Chista</b><em>Cube Girls: Études</em><span>Unreleased</span></a></li><li><a href="../../#p/cells"><b>Chista</b><em>Tsugihagi</em><span>Unreleased</span></a></li></ul><p class="note">Works by other artists appear as images only where the image is in the public domain or openly licensed; the others are linked to their holding institutions. The five studies run live in your browser and were written for this text — they illustrate a principle and reproduce no artwork.</p></div>
+<div><h3>Sources</h3><ol class="refs"><li id="src1"><span>1</span><div>Galleria dell’Accademia di Firenze, <a href="https://www.galleriaaccademiafirenze.it/en/artworks/prigione-che-si-ridesta-michelangelo-buonarroti/" target="_blank" rel="noopener"><em>Awakening Slave</em></a>.</div></li><li id="src2"><span>2</span><div>The Metropolitan Museum of Art, <a href="https://www.metmuseum.org/de/essays/unfinished-works-in-western-art" target="_blank" rel="noopener"><em>Unfinished Works in Western Art</em></a>. See also the object records in the figure credits.</div></li><li id="src3"><span>3</span><div>The Metropolitan Museum of Art, <a href="https://www.metmuseum.org/met-publications/unfinished" target="_blank" rel="noopener"><em>Unfinished: Thoughts Left Visible</em></a>, exhibition catalogue, 2016.</div></li><li id="src4"><span>4</span><div>Ellen Davis, <a href="https://www.moma.org/explore/inside_out/2015/11/19/francis-bacons-painting-1946-histories-and-conservation-part-1/" target="_blank" rel="noopener">“Francis Bacon’s Painting (1946): Histories and Conservation”</a>, MoMA, 2015.</div></li><li id="src5"><span>5</span><div>Philip Galanter, <a href="https://www.philipgalanter.com/downloads/ga2003_paper.pdf" target="_blank" rel="noopener">“What Is Generative Art?”</a>, 2003.</div></li><li id="src6"><span>6</span><div>MoMA, Jean (Hans) Arp, <a href="https://www.moma.org/collection/works/37013/" target="_blank" rel="noopener"><em>Untitled (Collage with Squares Arranged according to the Laws of Chance)</em></a>, 1916–17.</div></li><li id="src7"><span>7</span><div>Amin Mekacher et al., <a href="https://doi.org/10.1038/s41598-022-17922-5" target="_blank" rel="noopener">“Heterogeneous rarity patterns drive price dynamics in NFT collections”</a>, <em>Scientific Reports</em> 12, 2022.</div></li><li id="src8"><span>8</span><div>The Estate of Francis Bacon, <a href="https://www.francis-bacon.com/revisions" target="_blank" rel="noopener"><em>Revisions: Francis Bacon in the Act of Painting</em></a>.</div></li><li id="src9"><span>9</span><div>Digital Art Museum, Vera Molnár, <a href="https://dam.org/museum/artists_ui/artists/molnar-vera/saccades/" target="_blank" rel="noopener"><em>Saccades</em></a>, 1977–79.</div></li></ol></div>
+</section>
+<footer><a href="../">Writing</a> · <a href="../beyond-the-algorithm/">Beyond the Algorithm</a> · <a href="../../">chista.design</a></footer>
+<script>(() => {
+'use strict';
+const PAPER = '#F5F4F0', INK = '#0D0D0C', RED = '#C8302A', MUTE = '#8C8A84', SOFT = '#3E3D3A', NIGHT = '#0B0B0A', LINE = 'rgba(13,13,12,.14)';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+const MONO = '"IBM Plex Mono", ui-monospace, monospace', DISP = '"Inter Tight", "Helvetica Neue", Arial, sans-serif';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
+function rng(s) { s = (s >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function hash(a, b = 0) { let h = (a * 374761393 + b * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+function pick(w, u) { const t = w.reduce((a, b) => a + b, 0); let s = 0; for (let i = 0; i < w.length; i++) { s += w[i] / t; if (u < s) return i; } return w.length - 1; }
+
+/* ---------- scaffolding ---------- */
+function canvasFig(el, o) {
+  const cv = document.createElement('canvas'); el.appendChild(cv); el.style.aspectRatio = 'auto';
+  const cx = cv.getContext('2d');
+  const st = { w: 0, h: 0, t: 0, vis: false, raf: 0, last: 0, cv, cx, dirty: true };
+  function size() {
+    const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(w / o.aspect(w)));
+    if (w === st.w && h === st.h) return;
+    st.w = w; st.h = h; st.d = d; cv.width = w * d; cv.height = h * d; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cx.setTransform(d, 0, 0, d, 0, 0); o.resize && o.resize(st); st.dirty = true; o.draw(st, 0);
+  }
+  function loop(ts) { const dt = st.last ? Math.min(.05, (ts - st.last) / 1000) : 0; st.last = ts; st.t += dt; o.draw(st, dt); st.raf = requestAnimationFrame(loop); }
+  st.redraw = () => { st.dirty = true; if (!st.raf) o.draw(st, 0); };
+  new ResizeObserver(size).observe(el);
+  new IntersectionObserver(es => es.forEach(e => {
+    st.vis = e.isIntersecting;
+    if (st.vis && !st.raf) { st.last = 0; st.raf = requestAnimationFrame(loop); }
+    if (!st.vis && st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+  }), { rootMargin: '100px' }).observe(el);
+  size(); return st;
+}
+function pointer(el, h) {
+  const loc = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  let down = false, sx = 0, sy = 0, moved = false;
+  el.addEventListener('pointerdown', e => { down = true; moved = false; [sx, sy] = loc(e); try { el.setPointerCapture(e.pointerId); } catch (_) {} h.down && h.down(sx, sy, e); });
+  el.addEventListener('pointermove', e => { const [x, y] = loc(e); if (down && Math.hypot(x - sx, y - sy) > 6) moved = true; h.move && h.move(x, y, down, e); });
+  const up = e => { if (!down) return; down = false; const [x, y] = loc(e); h.up && h.up(x, y, moved, e); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') h.leave && h.leave(); });
+}
+function txt(cx, s, x, y, o = {}) { cx.globalAlpha = o.a == null ? 1 : o.a; cx.fillStyle = o.c || SOFT; cx.font = `${o.w || 500} ${o.s || 10.5}px ${o.f || MONO}`; cx.textAlign = o.al || 'left'; cx.textBaseline = o.bl || 'alphabetic'; cx.fillText(o.up === false ? s : String(s).toUpperCase(), x, y); cx.globalAlpha = 1; }
+const fmt = n => n.toLocaleString('en-US');
+
+/* ---------- the small composition used by figures 2, 4 and 5 ----------
+   A square field of horizontal lines with interruptions, a ground colour and one form. */
+const PALS = [
+  { n: 'Ink', bg: '#EEEBE4', ink: '#0D0D0C', a: '#C8302A' },
+  { n: 'Tide', bg: '#D6DEE0', ink: '#163242', a: '#E2A23A' },
+  { n: 'Rust', bg: '#E7D3C1', ink: '#3A2418', a: '#B5481F' },
+  { n: 'Night', bg: '#151514', ink: '#E9E6DF', a: '#C8302A' },
+  { n: 'Rose', bg: '#F1D4DA', ink: '#2F2F86', a: '#F2B84B' }];
+const DENS = ['Sparse', 'Even', 'Dense'], FORMS = ['Disc', 'Arc', 'Bar', 'None'], INTR = ['Unbroken', 'Broken', 'Shattered'];
+function genes(seed, w) {
+  const r = rng(seed * 9301 + 49297);
+  const g = { pal: pick(w ? w.pal : [40, 30, 20, 8, 2], r()), dens: pick(w ? w.dens : [25, 55, 20], r()), form: pick(w ? w.form : [35, 30, 25, 10], r()), intr: pick(w ? w.intr : [50, 38, 12], r()), s: seed };
+  g.empty = r() < (w ? w.empty : .02);
+  return g;
+}
+function comp(cx, x, y, s, g) {
+  const p = PALS[g.pal], r = rng(g.s * 7 + 3);
+  cx.fillStyle = p.bg; cx.fillRect(x, y, s, s);
+  const m = s * .12;
+  if (g.empty) { cx.fillStyle = p.a; const q = s * .07; cx.fillRect(x + m + r() * (s - 2 * m - q), y + m + r() * (s - 2 * m - q), q, q); return; }
+  const n = [6, 11, 19][g.dens], lw = Math.max(.6, s * [.028, .02, .014][g.dens]);
+  cx.fillStyle = p.ink;
+  for (let i = 0; i < n; i++) {
+    const yy = y + m + (s - 2 * m) * (n === 1 ? .5 : i / (n - 1)), gaps = [0, r() < .55 ? 1 : 0, 1 + Math.floor(r() * 3)][g.intr];
+    let xs = [x + m]; for (let k = 0; k < gaps; k++) xs.push(x + m + (s - 2 * m) * (.1 + r() * .8));
+    xs.sort((a, b) => a - b); xs.push(x + s - m);
+    for (let k = 0; k < xs.length - 1; k++) { const a = xs[k] + (k ? s * .035 : 0), b = xs[k + 1] - (k < xs.length - 2 ? s * .035 : 0); if (b > a) cx.fillRect(a, yy - lw / 2 + (g.intr === 2 ? (r() - .5) * s * .03 : 0), b - a, lw); }
+  }
+  const fx = x + m + r() * (s - 2 * m), fy = y + m + r() * (s - 2 * m), fr = s * (.12 + r() * .14);
+  cx.fillStyle = p.a; cx.beginPath();
+  if (g.form === 0) { cx.arc(fx, fy, fr, 0, TAU); cx.fill(); }
+  else if (g.form === 1) { cx.arc(fx, fy, fr * 1.2, Math.PI, TAU); cx.closePath(); cx.fill(); }
+  else if (g.form === 2) { cx.fillRect(fx - fr * .28, y + m * .6, fr * .56, s - m * 1.2); }
+}
+
+/* ---------- HERO: lines that stop where they like ---------- */
+function hero(el) {
+  let L = [], px = -1e3, py = -1e3;
+  pointer(el, { move: (x, y) => { px = x; py = y; }, leave: () => { px = py = -1e3; } });
+  canvasFig(el, {
+    aspect: w => w / Math.max(300, el.getBoundingClientRect().height),
+    resize(s) { const n = Math.floor(s.h / 11), r = rng(4); L = []; for (let i = 0; i < n; i++) L.push({ y: (i + .5) * s.h / n, t: .25 + r() * .75, c: 0, d: r() * 4, red: r() < .05, gap: r() < .35 ? .2 + r() * .6 : -1 }); },
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const x0 = w * (w < 700 ? .06 : .42), W = w - x0 - w * .04;
+      const nar = w < 700;
+      for (const l of L) {
+        if (nar && l.y > h * .3 && l.y < h * .86) continue;
+        const tg = RM ? l.t : clamp((t - l.d * .35) / 3, 0, 1) * l.t; l.c = mix(l.c, tg, .06);
+        const near = Math.abs(py - l.y) < 40 ? (1 - Math.abs(py - l.y) / 40) : 0;
+        const len = W * clamp(l.c + near * .25 * Math.sin(t * 2 + l.d), 0, 1);
+        cx.fillStyle = l.red ? RED : INK; cx.globalAlpha = l.red ? .7 : .22;
+        if (l.gap > 0 && len > W * l.gap) { const g = W * l.gap; cx.fillRect(x0, l.y, g - 10, 1.4); cx.fillRect(x0 + g + 10, l.y, len - g - 10, 1.4); }
+        else cx.fillRect(x0, l.y, len, 1.4);
+        if (l.c > .02) { cx.globalAlpha = l.red ? .9 : .4; cx.fillStyle = l.red ? RED : INK; cx.fillRect(x0 + len - 1, l.y - 2.3, 3, 6); }
+      }
+      cx.globalAlpha = 1;
+    }
+  });
+}
+
+/* ---------- FIG 1: still in the stone ---------- */
+function carveFig(el) {
+  const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bAuto, bReset] = el.querySelectorAll('button');
+  let G = null, chips = [], auto = 0, autoT = 0, tool = null;
+  // the figure: capsules in block-normalised coordinates (x 0..1, y 0..1)
+  const CAPS = [[.57, .12, .57, .15, .055], [.56, .18, .55, .23, .035], [.41, .27, .66, .25, .05], [.53, .28, .5, .5, .11], [.45, .56, .58, .57, .085], [.65, .25, .73, .13, .04], [.73, .13, .61, .05, .034], [.41, .28, .34, .44, .038], [.34, .44, .4, .56, .033], [.46, .58, .4, .76, .066], [.4, .76, .42, .95, .05], [.57, .58, .63, .75, .062], [.63, .75, .58, .93, .048]];
+  function sdf(u, v, ar) {
+    let d = 9; for (const [ax, ay, bx, by, r] of CAPS) {
+      const px = (u - ax) * ar, py = v - ay, qx = (bx - ax) * ar, qy = by - ay, h = clamp((px * qx + py * qy) / (qx * qx + qy * qy || 1), 0, 1);
+      const e = Math.hypot(px - qx * h, py - qy * h) - r; if (d === 9) d = e; else { const k = .035, hh = clamp(.5 + .5 * (e - d) / k, 0, 1); d = mix(e, d, hh) - k * hh * (1 - hh); }
+    } return d;
+  }
+  function build(s) {
+    const step = Math.max(3, Math.round(s.w / 270)), gw = Math.ceil(s.w / step), gh = Math.ceil(s.h / step), r = rng(11);
+    const bx0 = s.w < 600 ? .1 : .3, bx1 = s.w < 600 ? .9 : .7, by0 = .07, by1 = .97, ar = (bx1 - bx0) * s.w / ((by1 - by0) * s.h);
+    const cover = new Uint8Array(gw * gh), core = new Float32Array(gw * gh), tex = new Float32Array(gw * gh), shade = new Float32Array(gw * gh);
+    const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1), ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy); return mix(mix(a, b, ux), mix(c, d, ux), uy); };
+    let ncore = 0, nblock = 0;
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+      const k = j * gw + i, X = (i + .5) / gw, Y = (j + .5) / gh, u = (X - bx0) / (bx1 - bx0), v = (Y - by0) / (by1 - by0);
+      const edge = .018 * Math.sin(v * 37) + .012 * Math.sin(u * 53 + 2) + (r() - .5) * .012;
+      tex[k] = .55 * vn(i / 7, j / 7) + .25 * vn(i / 2.5 + 40, j / 2.5) + .2 * r();
+      if (u > edge && u < 1 - edge && v > edge * .6 && v < 1.02) {
+        cover[k] = 1; nblock++;
+        const d = sdf(u, v, ar); if (d < 0) { core[k] = Math.sqrt(clamp(-d / .1, .02, 1)); ncore++; }
+      }
+    }
+    for (let j = 1; j < gh - 1; j++) for (let i = 1; i < gw - 1; i++) { const k = j * gw + i; if (!core[k]) continue; const sx = (core[k + 1] - core[k - 1]) * 7, sy = (core[k + gw] - core[k - gw]) * 7, l = Math.hypot(sx, sy, 1); shade[k] = clamp(.35 + .75 * ((sx * .55 + sy * .62 + .56) / l) + core[k] * .12, 0, 1.1); }
+    G = { step, gw, gh, cover, core, tex, shade, ncore, nblock, img: null, off: document.createElement('canvas'), bx0, bx1, by0, by1 };
+    G.off.width = gw; G.off.height = gh; G.oc = G.off.getContext('2d'); G.img = G.oc.createImageData(gw, gh);
+    // the stone is already half-opened at the top, as in an unfinished figure
+    G.R = Math.max(12, s.w / 60); for (let n = 0; n < 260; n++) { const u = .3 + r() * .45, v = Math.pow(r(), 1.4) * .3; carveAt((bx0 + u * (bx1 - bx0)) * s.w, (by0 + v * (by1 - by0)) * s.h, G.R * .9, false); }
+    chips = []; s.dirty = true;
+  }
+  function carveAt(x, y, R, fly = true) {
+    if (!G) return 0; const { step, gw, gh, cover } = G, i0 = Math.floor((x - R) / step), i1 = Math.ceil((x + R) / step), j0 = Math.floor((y - R) / step), j1 = Math.ceil((y + R) / step); let n = 0;
+    for (let j = Math.max(0, j0); j < Math.min(gh, j1); j++) for (let i = Math.max(0, i0); i < Math.min(gw, i1); i++) {
+      const k = j * gw + i; if (!cover[k]) continue; const d = Math.hypot((i + .5) * step - x, (j + .5) * step - y) / R;
+      if (d < 1 && Math.random() > d * d * .9) { cover[k] = 0; n++; if (fly && chips.length < 900 && Math.random() < .5) chips.push({ x: (i + .5) * step, y: (j + .5) * step, vx: (Math.random() - .5) * 240, vy: -80 - Math.random() * 220, l: 1, s: step * (.6 + Math.random() * .8) }); }
+    }
+    return n;
+  }
+  let last = null;
+  pointer(box, {
+    down: (x, y) => { last = [x, y]; tool = [x, y]; auto = 0; carveAt(x, y, G.R); s.dirty = true; },
+    move: (x, y, dn) => { tool = [x, y]; if (dn && last) { const d = Math.hypot(x - last[0], y - last[1]), n = Math.ceil(d / (G.step * 1.5)); for (let q = 1; q <= n; q++) carveAt(mix(last[0], x, q / n), mix(last[1], y, q / n), G.R); last = [x, y]; } s.dirty = true; },
+    up: () => { last = null; }, leave: () => { tool = null; s.dirty = true; }
+  });
+  bAuto.addEventListener('click', () => { auto = auto ? 0 : 1; autoT = 0; bAuto.classList.toggle('on', !!auto); });
+  bReset.addEventListener('click', () => { auto = 0; bAuto.classList.remove('on'); build(s); });
+  const s = canvasFig(box, {
+    aspect: w => w < 600 ? .78 : 1.7,
+    resize: build,
+    draw(s, dt) {
+      if (auto) {
+        autoT += dt; const { bx0, bx1, by0, by1 } = G;
+        for (let q = 0; q < 6; q++) { const a = autoT * 1.7 + q, u = .5 + .42 * Math.sin(a * .9) * Math.cos(a * .23), v = clamp(.15 + autoT * .04 + .1 * Math.sin(a * 1.3), 0, .98); carveAt((bx0 + u * (bx1 - bx0)) * s.w, (by0 + v * (by1 - by0)) * s.h, G.R * .8); }
+        if (autoT * .04 > .82) { auto = 0; bAuto.classList.remove('on'); }
+        s.dirty = true;
+      }
+      if (!s.dirty && !chips.length) return; s.dirty = false;
+      const { cx, w, h } = s, { gw, gh, cover, core, tex, shade, img } = G, D = img.data;
+      let open = 0, seen = 0;
+      for (let k = 0; k < gw * gh; k++) {
+        const o = k * 4; let c;
+        if (cover[k]) { const v = 48 + tex[k] * 52; c = [v * 1.04, v, v * .94]; }
+        else if (core[k]) { seen++; const v = 60 + shade[k] * 190 + tex[k] * 12; c = [v, v * .98, v * .93]; }
+        else c = [11, 11, 10];
+        if (!cover[k] && !core[k]) { } else if (!cover[k]) { }
+        D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = 255;
+        if (!cover[k] && core[k] === 0 && G.nblock) open++;
+      }
+      G.oc.putImageData(img, 0, 0);
+      cx.imageSmoothingEnabled = false; cx.drawImage(G.off, 0, 0, gw * G.step, gh * G.step);
+      // chips
+      for (let i = chips.length - 1; i >= 0; i--) { const c = chips[i]; c.vy += 900 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.l -= dt * 1.4; if (c.l <= 0 || c.y > h) { chips.splice(i, 1); continue; } cx.globalAlpha = c.l; cx.fillStyle = '#7A7670'; cx.fillRect(c.x, c.y, c.s, c.s); }
+      cx.globalAlpha = 1;
+      if (tool) { cx.strokeStyle = RED; cx.lineWidth = 1.5; cx.beginPath(); cx.arc(tool[0], tool[1], G.R, 0, TAU); cx.stroke(); }
+      const pr = Math.round(seen / G.ncore * 100);
+      txt(cx, 'figure revealed', 16, 24, { c: '#8C8A84' }); txt(cx, pr + '%', 16, 52, { c: PAPER, f: DISP, w: 600, s: 30, up: false });
+      txt(cx, 'drag to carve', w - 16, 24, { c: '#8C8A84', al: 'right' });
+      if (out) out.textContent = pr < 35 ? 'still in the stone' : pr < 75 ? 'emerging' : pr < 97 ? 'almost finished' : 'finished';
+    }
+  });
+}
+
+/* ---------- FIG 2: one correction, many unseen images ---------- */
+function familyFig(el) {
+  const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bReset] = el.querySelectorAll('button'), pop = el.querySelector('.pop');
+  const N = 1000, ALL = []; for (let i = 0; i < N; i++) ALL.push(genes(i + 1));
+  const KEYS = [['dens', DENS, 'density'], ['form', FORMS, 'form'], ['pal', PALS.map(p => p.n), 'ground'], ['intr', INTR, 'line']];
+  let rules = [], geo = null, fade = new Float32Array(N), flash = 0;
+  const banned = g => rules.some(r => g[r.k] === r.v && (!g.empty || r.k === 'pal'));
+  function openPop(i, x, y) {
+    const g = ALL[i]; pop.innerHTML = `<p>Remove from the system</p>` + KEYS.map(([k, names, lab]) => `<button class="bt" data-k="${k}" data-v="${g[k]}">${lab}: ${names[g[k]]}</button>`).join('') + `<button class="bt x">Cancel</button>`;
+    const b = box.getBoundingClientRect(); pop.style.left = clamp(x - 110, 8, b.width - 236) + 'px'; pop.style.top = clamp(y + 12, 8, b.height - 220) + 'px'; pop.hidden = false;
+  }
+  pop.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return; pop.hidden = true; if (t.classList.contains('x')) return;
+    const k = t.dataset.k, v = +t.dataset.v; if (!rules.some(r => r.k === k && r.v === v)) rules.push({ k, v, lab: KEYS.find(q => q[0] === k)[2] + ' ' + KEYS.find(q => q[0] === k)[1][v] }); flash = 1; s.dirty = true;
+  });
+  bReset.addEventListener('click', () => { rules = []; pop.hidden = true; s.dirty = true; });
+  pointer(box, { up: (x, y, moved) => { if (moved || !geo) return; const c = Math.floor((x - geo.ox) / geo.cs), r = Math.floor((y - geo.oy) / geo.cs); if (c >= 0 && c < geo.cols && r >= 0 && r < geo.rows) { const i = r * geo.cols + c; if (!banned(ALL[i])) openPop(i, x, y); } else pop.hidden = true; } });
+  const s = canvasFig(box, {
+    aspect: w => { const n = w < 600, cols = n ? 6 : 12, rows = n ? 6 : 4, cs = (w - 32) / cols, dot = (w - 32) / (n ? 50 : 100); return w / (40 + rows * cs + 18 + 24 + (n ? 20 : 10) * dot + 34); },
+    draw(s, dt) {
+      let mv = s.dirty; s.dirty = false;
+      for (let i = 0; i < N; i++) { const tg = banned(ALL[i]) ? 1 : 0, nv = RM ? tg : mix(fade[i], tg, .12); if (Math.abs(nv - fade[i]) > .002) mv = true; fade[i] = Math.abs(nv - tg) < .002 ? tg : nv; }
+      if (flash > 0) { flash = Math.max(0, flash - dt * 1.2); mv = true; }
+      if (!mv) return;
+      const { cx, w, h } = s, narrow = w < 600, pad = 16, top = 40;
+      cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const cols = narrow ? 6 : 12, rows = narrow ? 6 : 4, cs = (w - pad * 2) / cols, ox = pad, oy = top; geo = { cols, rows, cs, ox, oy };
+      txt(cx, `the ${cols * rows} outputs you have seen`, pad, 24, { c: INK });
+      for (let i = 0; i < cols * rows; i++) {
+        const x = ox + (i % cols) * cs, y = oy + Math.floor(i / cols) * cs, g = ALL[i], f = fade[i];
+        comp(cx, x + 3, y + 3, cs - 6, g);
+        if (f > .01) { cx.globalAlpha = f * .86; cx.fillStyle = PAPER; cx.fillRect(x + 3, y + 3, cs - 6, cs - 6); cx.globalAlpha = f; cx.strokeStyle = RED; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x + 6, y + cs - 6); cx.lineTo(x + 6 + (cs - 12) * f, y + cs - 6 - (cs - 12) * f); cx.stroke(); cx.globalAlpha = 1; }
+      }
+      // the whole possibility space
+      const sy = oy + rows * cs + 18, sc = narrow ? 50 : 100, sr = N / sc, dot = (w - pad * 2) / sc;
+      txt(cx, `the ${fmt(N)} outputs the system can make`, pad, sy + 14, { c: INK }); cx.fillStyle = INK; cx.fillRect(pad, sy - 4, w - pad * 2, 1);
+      let gone = 0, goneSeen = 0;
+      for (let i = 0; i < N; i++) {
+        const x = pad + (i % sc) * dot, y = sy + 24 + Math.floor(i / sc) * dot, f = fade[i]; if (f > .5) { gone++; if (i < cols * rows) goneSeen++; }
+        cx.fillStyle = f > .5 ? RED : i < cols * rows ? INK : '#C9C6BE'; cx.globalAlpha = 1; const q = f > .5 ? dot - 1.5 : dot - 3.5; cx.fillRect(x + (dot - q) / 2, y + (dot - q) / 2, q, q);
+      }
+      cx.globalAlpha = 1;
+      const ty = sy + 24 + sr * dot + 20;
+      if (rules.length) {
+        txt(cx, `${rules.length === 1 ? 'one rule' : rules.length + ' rules'} · removed ${fmt(gone)} of ${fmt(N)} · you had seen ${goneSeen}`, pad, ty, { c: RED });
+        txt(cx, rules.map(r => 'no ' + r.lab).join(' · '), w - pad, 24, { c: RED, al: 'right' });
+      } else txt(cx, 'tap an output you would correct', pad, ty, { c: MUTE });
+      if (out) out.textContent = rules.length ? `${fmt(gone)} unseen images removed` : 'no rules yet';
+    }
+  });
+}
+
+/* ---------- FIG 3: what a drawing passes on ---------- */
+const CPAL = ['#C8302A', '#E2A23A', '#2B5F8A', '#2F7F6A', '#E58FA5', '#6D4C9A', '#0D0D0C', '#F2D7B6'];
+const GN = 12, GLAB = ['wave 2', 'wave 3', 'wave 5', 'length', 'body', 'marking', 'pattern', 'scale', 'arms', 'reach', 'eyes', 'fins'];
+function randG(r) { const g = []; for (let i = 0; i < GN; i++) g.push(r()); return g; }
+function breed(A, B, m, r) { const g = [], src = []; for (let i = 0; i < GN; i++) { const a = r() < .5; let v = a ? A[i] : B[i], s = a ? 0 : 1; if (r() < m) { v = clamp(v + (r() + r() + r() - 1.5) * .7, 0, 1); s = 2; } g.push(v); src.push(s); } return { g, src }; }
+function creature(cx, X, Y, R, g, t, look, ph = 0) {
+  const c1 = CPAL[Math.floor(g[4] * 7.99)], c2 = CPAL[(Math.floor(g[5] * 7.99) + (Math.floor(g[5] * 7.99) === Math.floor(g[4] * 7.99) ? 3 : 0)) % 8];
+  const el = .75 + g[3] * .7, sw = Math.sin(t * 2 + ph) * .05;
+  const pts = []; for (let i = 0; i < 64; i++) { const a = i / 64 * TAU, rr = R * (1 + (g[0] - .5) * .5 * Math.sin(2 * a + 1) + (g[1] - .5) * .4 * Math.sin(3 * a + sw * 4) + (g[2] - .5) * .25 * Math.sin(5 * a)); pts.push([X + Math.cos(a) * rr * el * .62, Y + Math.sin(a) * rr * .62 / Math.sqrt(el)]); }
+  // arms
+  const n = Math.floor(g[8] * 8.99), reach = R * (.5 + g[9] * 1.1);
+  cx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * (.15 + .7 * (n === 1 ? .5 : i / (n - 1))), bx = X + Math.cos(a) * R * .45 * el, by = Y + Math.sin(a) * R * .4;
+    cx.strokeStyle = INK; cx.lineWidth = Math.max(1, R * .045); cx.beginPath(); cx.moveTo(bx, by);
+    const w1 = Math.sin(t * 2.4 + i + ph) * R * .25, w2 = Math.sin(t * 1.7 + i * 2 + ph) * R * .3;
+    cx.bezierCurveTo(bx + Math.cos(a) * reach * .4 + w1, by + Math.sin(a) * reach * .4, bx + Math.cos(a) * reach * .8 - w2, by + Math.sin(a) * reach * .8, bx + Math.cos(a) * reach + w1 * .5, by + Math.sin(a) * reach);
+    cx.stroke(); cx.fillStyle = c2; cx.beginPath(); cx.arc(bx + Math.cos(a) * reach + w1 * .5, by + Math.sin(a) * reach, Math.max(1.5, R * .06), 0, TAU); cx.fill();
+  }
+  // fins
+  if (g[11] > .35) { const f = R * (g[11] - .3) * .9; cx.fillStyle = c2; for (const sgn of [-1, 1]) { cx.beginPath(); cx.moveTo(X + sgn * R * .55 * el, Y - R * .05); cx.lineTo(X + sgn * (R * .55 * el + f), Y - f * .8 + Math.sin(t * 3 + ph) * f * .2); cx.lineTo(X + sgn * (R * .5 * el + f * .6), Y + f * .4); cx.closePath(); cx.fill(); } }
+  // body
+  cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath();
+  cx.fillStyle = c1; cx.fill(); cx.save(); cx.clip();
+  const pt = Math.floor(g[6] * 2.99), sc = R * (.12 + g[7] * .22); cx.fillStyle = c2; cx.strokeStyle = c2;
+  if (pt === 0) { for (let x = X - R * 1.4; x < X + R * 1.4; x += sc * 1.6) cx.fillRect(x, Y - R, sc * .6, R * 2); }
+  else if (pt === 1) { for (let y = Y - R; y < Y + R; y += sc * 1.3) for (let x = X - R * 1.4 + ((y / sc) % 2) * sc * .6; x < X + R * 1.4; x += sc * 1.3) { cx.beginPath(); cx.arc(x, y, sc * .32, 0, TAU); cx.fill(); } }
+  else { cx.lineWidth = sc * .35; for (let rr = sc; rr < R * 1.4; rr += sc * 1.1) { cx.beginPath(); cx.arc(X + R * .2, Y + R * .1, rr, 0, TAU); cx.stroke(); } }
+  cx.restore();
+  cx.strokeStyle = INK; cx.lineWidth = Math.max(1, R * .035); cx.beginPath(); pts.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y)); cx.closePath(); cx.stroke();
+  // eyes follow the pointer
+  const ne = 1 + Math.floor(g[10] * 2.99);
+  for (let e = 0; e < ne; e++) {
+    const ex = X + R * el * .62 * (ne === 1 ? .25 : -.15 + e * .35 / (ne - 1 || 1)), ey = Y - R * .22 + (e % 2) * R * .08, er = R * (.16 - ne * .02);
+    cx.fillStyle = '#FFFDF8'; cx.beginPath(); cx.arc(ex, ey, er, 0, TAU); cx.fill(); cx.stroke();
+    let dx = 0, dy = 0; if (look) { const d = Math.hypot(look[0] - ex, look[1] - ey) || 1; dx = (look[0] - ex) / d * er * .45; dy = (look[1] - ey) / d * er * .45; }
+    cx.fillStyle = INK; cx.beginPath(); cx.arc(ex + dx, ey + dy, er * .48, 0, TAU); cx.fill();
+  }
+}
+function breedFig(el) {
+  const box = el.querySelector('.cv'), out = el.querySelector('.val'), inp = el.querySelector('input'), [bBreed, bNew] = el.querySelectorAll('button');
+  let r = rng(5), P = [randG(r), randG(r)], kids = [], gen = 1, look = null, drag = null, geo = null, swap = 0, born = 0;
+  const brood = () => { const m = +inp.value / 100; kids = []; for (let i = 0; i < 8; i++) kids.push(breed(P[0], P[1], m, r)); born = 0; };
+  brood();
+  bBreed.addEventListener('click', () => { gen++; brood(); });
+  bNew.addEventListener('click', () => { r = rng(Math.random() * 1e9); P = [randG(r), randG(r)]; gen = 1; brood(); });
+  inp.addEventListener('input', () => { if (out) out.textContent = `mutation ${inp.value}%`; });
+  const hitKid = (x, y) => geo ? geo.kids.findIndex(k => Math.hypot(x - k[0], y - k[1]) < k[2] * 1.05) : -1;
+  const hitPar = (x, y) => geo ? geo.par.findIndex(k => Math.abs(x - k[0]) < k[2] * 1.3 && Math.abs(y - k[1]) < k[2] * 1.3) : -1;
+  pointer(box, {
+    down: (x, y) => { const i = hitKid(x, y); if (i >= 0) drag = { i, x, y }; },
+    move: (x, y, dn) => { look = [x, y]; if (drag && dn) { drag.x = x; drag.y = y; } },
+    up: (x, y, moved) => {
+      if (!drag) return; const i = drag.i; drag = null;
+      let slot = moved ? hitPar(x, y) : -1; if (!moved) { slot = swap; swap = 1 - swap; }
+      if (slot < 0) return; P[slot] = kids[i].g.slice(); gen++; brood();
+    },
+    leave: () => { look = null; }
+  });
+  canvasFig(box, {
+    aspect: w => w < 600 ? .62 : 1.7,
+    draw(s, dt) {
+      const { cx, w, h, t } = s, narrow = w < 600, pad = 16; born = Math.min(1, born + dt * 1.6);
+      cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const topH = narrow ? h * .42 : h * .54, PR = Math.min(topH * .28, w * (narrow ? .16 : .1));
+      const par = [[w * (narrow ? .27 : .32), topH * .5 + 14, PR], [w * (narrow ? .73 : .68), topH * .5 + 14, PR]]; geo = { par, kids: [] };
+      txt(cx, `generation ${gen}`, pad, 24, { c: INK }); txt(cx, 'tap or drag a child onto a parent', w - pad, 24, { c: MUTE, al: 'right' });
+      par.forEach(([x, y, R], i) => {
+        if (drag && hitPar(drag.x, drag.y) === i) { cx.strokeStyle = RED; cx.lineWidth = 2; cx.strokeRect(x - R * 1.4, y - R * 1.3, R * 2.8, R * 2.6); }
+        creature(cx, x, y, R, P[i], t, look, i * 2);
+        txt(cx, i ? 'parent b' : 'parent a', x, y + R * 1.38 + 24, { c: SOFT, al: 'center' });
+        const bw = R * 2.2, cw = bw / GN; for (let k = 0; k < GN; k++) { const v = P[i][k]; cx.fillStyle = i ? '#B9B6AE' : INK; cx.globalAlpha = .25 + v * .75; cx.fillRect(x - bw / 2 + k * cw + 1, y + R * 1.38, cw - 2, 8); } cx.globalAlpha = 1;
+      });
+      cx.strokeStyle = MUTE; cx.lineWidth = 1.5; const mx = w / 2, my = par[0][1]; cx.beginPath(); cx.moveTo(mx - 8, my - 8); cx.lineTo(mx + 8, my + 8); cx.moveTo(mx + 8, my - 8); cx.lineTo(mx - 8, my + 8); cx.stroke();
+      // children
+      const cols = narrow ? 4 : 8, rows = narrow ? 2 : 1, cy0 = topH + 10, ch = (h - cy0 - 22) / rows, cwid = (w - pad * 2) / cols, KR = Math.min(cwid * .3, ch * .28);
+      cx.fillStyle = LINE; cx.fillRect(pad, topH, w - pad * 2, 1);
+      kids.forEach((k, i) => {
+        const x = pad + (i % cols + .5) * cwid, y = cy0 + Math.floor(i / cols) * ch + ch * .42, a = clamp(born * 1.6 - i * .08, 0, 1);
+        geo.kids.push([x, y, KR]);
+        if (drag && drag.i === i) return;
+        cx.globalAlpha = a; creature(cx, x, y + (1 - a) * 20, KR * (0.6 + .4 * a), k.g, t, look, i); cx.globalAlpha = 1;
+        const bw = KR * 2.4, cw = bw / GN; for (let q = 0; q < GN; q++) { cx.fillStyle = k.src[q] === 2 ? RED : k.src[q] ? '#B9B6AE' : INK; cx.fillRect(x - bw / 2 + q * cw + .5, y + KR * 1.3, cw - 1, 6); }
+      });
+      if (drag) { const k = kids[drag.i]; creature(cx, drag.x, drag.y, KR * 1.1, k.g, t, null, 0); }
+      const muts = kids.reduce((a, k) => a + k.src.filter(v => v === 2).length, 0);
+      let lx = pad; [[INK, 'gene from a'], ['#B9B6AE', 'gene from b'], [RED, `mutated · ${muts}`]].forEach(([c, l]) => { cx.fillStyle = c; cx.fillRect(lx, h - 16, 8, 8); txt(cx, l, lx + 13, h - 8, { c: MUTE, s: 9.5 }); lx += cx.measureText(l.toUpperCase()).width + 34; });
+    }
+  });
+}
+
+/* ---------- FIG 4: writing the odds ---------- */
+function oddsFig(el) {
+  const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bReset] = el.querySelectorAll('button');
+  const V = [{ n: 'Common field', c: '#B9B6AE' }, { n: 'Dense', c: INK }, { n: 'Saturated', c: '#2F2F86' }, { n: 'Nearly empty', c: RED }];
+  const DEF = [62, 24, 11, 3]; let W = DEF.slice(), geo = null, drag = -1, shown = new Float32Array(V.length);
+  const N = 120, U = []; for (let i = 0; i < N; i++) U.push(hash(i, 77));
+  function variantOf(i) { const t = W.reduce((a, b) => a + b, 0); let s = 0; for (let k = 0; k < V.length; k++) { s += W[k] / t; if (U[i] < s) return k; } return V.length - 1; }
+  function gOf(i, v) { const g = genes(i * 3 + 11); g.empty = v === 3; if (v === 1) { g.dens = 2; g.intr = 2; } if (v === 2) { g.pal = 4 - (i % 2); g.form = i % 3; } if (v === 0) { g.pal = i % 3; g.dens = 1; g.intr = Math.min(g.intr, 1); } return g; }
+  bReset.addEventListener('click', () => { W = DEF.slice(); s.dirty = true; });
+  const setW = (k, y) => { const { y0, y1 } = geo; W[k] = Math.round(clamp((y1 - y) / (y1 - y0), 0, 1) * 100); if (W.every(v => v === 0)) W[k] = 1; s.dirty = true; };
+  pointer(box, {
+    down: (x, y) => { if (!geo) return; const k = geo.bars.findIndex(b => x > b[0] - 6 && x < b[0] + b[1] + 6 && y > geo.y0 - 30 && y < geo.y1 + 30); if (k >= 0) { drag = k; setW(k, y); } },
+    move: (x, y, dn) => { if (dn && drag >= 0) setW(drag, y); }, up: () => { drag = -1; }
+  });
+  const s = canvasFig(box, {
+    aspect: w => { if (w < 600) { const cs = (w - 32) / 12; return w / (64 + 150 + 44 + 10 * cs + 30); } const rw = w - (32 + w * .34 + 40), cs = rw / 15; return w / (40 + 8 * cs + 34); },
+    draw(s, dt) {
+      const t = W.reduce((a, b) => a + b, 0) || 1; let mv = s.dirty; s.dirty = false;
+      for (let k = 0; k < V.length; k++) { const tg = W[k] / t, nv = mix(shown[k], tg, .2); if (Math.abs(nv - shown[k]) > .0005) mv = true; shown[k] = nv; }
+      if (!mv) return;
+      const { cx, w, h } = s, narrow = w < 600, pad = 16;
+      cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      // left: the weights you write
+      const lw = narrow ? w - pad * 2 : w * .34, y0 = 64, y1 = narrow ? y0 + 150 : h - 34, bw = (lw - 18 * 3) / 4;
+      geo = { y0, y1, bars: [] };
+      txt(cx, 'the weights · drag the bars', pad, 24, { c: INK });
+      V.forEach((v, k) => {
+        const x = pad + k * (bw + 18), p = shown[k], bh = (y1 - y0) * clamp(W[k] / 100, 0, 1); geo.bars.push([x, bw]);
+        cx.fillStyle = 'rgba(13,13,12,.07)'; cx.fillRect(x, y0, bw, y1 - y0);
+        cx.fillStyle = v.c; cx.fillRect(x, y1 - bh, bw, bh);
+        cx.fillStyle = INK; cx.fillRect(x - 3, y1 - bh - 1.5, bw + 6, 3);
+        txt(cx, Math.round(p * 100) + '%', x, y0 - 10, { c: k === 3 ? RED : INK, f: DISP, w: 600, s: narrow ? 17 : 22, up: false });
+        txt(cx, v.n, x, y1 + 16, { c: SOFT, s: narrow ? 8.5 : 9.5 });
+      });
+      // right: the series that results
+      const rx = narrow ? pad : pad + lw + 40, ry = narrow ? y1 + 44 : 40, rw = narrow ? w - pad * 2 : w - rx - pad;
+      const cols = narrow ? 12 : 15, rows = N / cols, cs = rw / cols;
+      txt(cx, 'one edition of 120', rx, ry - 12, { c: INK });
+      const cnt = [0, 0, 0, 0];
+      for (let i = 0; i < N; i++) { const v = variantOf(i); cnt[v]++; comp(cx, rx + (i % cols) * cs + 1.5, ry + Math.floor(i / cols) * cs + 1.5, cs - 3, gOf(i, v)); if (v === 3) { cx.strokeStyle = RED; cx.lineWidth = 1.5; cx.strokeRect(rx + (i % cols) * cs + 1.5, ry + Math.floor(i / cols) * cs + 1.5, cs - 3, cs - 3); } }
+      const ty = ry + rows * cs + 16;
+      const share = cnt[3] / N, mood = share < .06 ? 'an exception' : share < .2 ? 'a minority voice' : share < .45 ? 'a second language' : 'the everyday face of the series';
+      txt(cx, `nearly empty: ${cnt[3]} of ${N} · ${mood}`, rx, ty, { c: share >= .2 ? RED : SOFT });
+      if (out) out.textContent = mood;
+    }
+  });
+}
+
+/* ---------- FIG 5: the artist in the audience ---------- */
+function mintFig(el) {
+  const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bOne, bAll, bNew, bRank] = el.querySelectorAll('button');
+  const N = 200; let ed = 1, G = [], minted = 0, run = false, acc = 0, mode = 0, top = -1, changes = 0, hist = [], hl = 0;
+  const KEYS = ['pal', 'dens', 'form', 'intr', 'empty'];
+  function newEd() { G = []; for (let i = 0; i < N; i++) G.push(genes(ed * 1000 + i + 7)); minted = 0; top = -1; changes = 0; hist = []; run = false; bAll.classList.remove('on'); }
+  newEd();
+  function rank() {
+    if (!minted) return []; const f = KEYS.map(() => new Map());
+    for (let i = 0; i < minted; i++) KEYS.forEach((k, j) => f[j].set(+G[i][k], (f[j].get(+G[i][k]) || 0) + 1));
+    const sc = []; for (let i = 0; i < minted; i++) { let a = 0, b = 0; KEYS.forEach((k, j) => { const p = f[j].get(+G[i][k]) / minted; a += 1 / p; b += -Math.log(p); }); sc.push([i, mode ? b : a]); }
+    return sc.sort((x, y) => y[1] - x[1]);
+  }
+  const step = () => { if (minted < N) { minted++; const r = rank(), nt = r[0][0]; if (nt !== top) { if (top >= 0) changes++; top = nt; hl = 1; } hist.push(top); } else { run = false; bAll.classList.remove('on'); } s.dirty = true; };
+  bOne.addEventListener('click', () => { run = false; bAll.classList.remove('on'); step(); });
+  bAll.addEventListener('click', () => { if (minted >= N) return; run = !run; bAll.classList.toggle('on', run); });
+  bNew.addEventListener('click', () => { ed++; newEd(); s.dirty = true; });
+  bRank.addEventListener('click', () => { mode = 1 - mode; bRank.textContent = mode ? 'Ranking: information score' : 'Ranking: sum of rarities'; const r = rank(); if (r.length && r[0][0] !== top) { top = r[0][0]; changes++; hl = 1; } s.dirty = true; });
+  const s = canvasFig(box, {
+    aspect: w => { if (w < 600) { const cs = (w - 32) / 14; return w / (40 + 15 * cs + 26 + w * .42 + 24); } const cs = w * .62 / 20; return w / (40 + 10 * cs + 46); },
+    draw(s, dt) {
+      if (run) { acc += dt; while (acc > .04) { acc -= .04; step(); } }
+      if (hl > 0) { hl = Math.max(0, hl - dt * 1.5); s.dirty = true; }
+      if (!s.dirty) return; s.dirty = false;
+      const { cx, w, h } = s, narrow = w < 600, pad = 16;
+      cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const gw = narrow ? w - pad * 2 : w * .62, cols = narrow ? 14 : 20, rows = Math.ceil(N / cols), cs = gw / cols, gy = 40;
+      txt(cx, `edition ${ed} · ${minted} / ${N} minted`, pad, 24, { c: INK });
+      for (let i = 0; i < N; i++) {
+        const x = pad + (i % cols) * cs, y = gy + Math.floor(i / cols) * cs;
+        if (i < minted) comp(cx, x + 1, y + 1, cs - 2, G[i]); else { cx.fillStyle = 'rgba(13,13,12,.06)'; cx.fillRect(x + 1, y + 1, cs - 2, cs - 2); }
+        if (i === top) { cx.strokeStyle = RED; cx.lineWidth = 2 + hl * 3; cx.strokeRect(x - hl * 3, y - hl * 3, cs + hl * 6, cs + hl * 6); }
+      }
+      // the current rarest, enlarged
+      const px = narrow ? pad : pad + gw + 32, py = narrow ? gy + rows * cs + 26 : gy, pw = narrow ? w * .42 : w - px - pad;
+      const big = Math.min(pw, narrow ? h - py - 20 : h - py - 110);
+      txt(cx, 'ranked rarest so far', px, py - 12 + (narrow ? 0 : 0), { c: RED });
+      if (top >= 0) {
+        comp(cx, px, py, big, G[top]);
+        const g = G[top], tx = narrow ? px + big + 16 : px, ty = narrow ? py + 14 : py + big + 22;
+        const lines = [`no. ${top + 1}`, g.empty ? 'nearly empty' : `${PALS[g.pal].n} · ${DENS[g.dens]}`, g.empty ? PALS[g.pal].n + ' ground' : `${FORMS[g.form]} · ${INTR[g.intr]}`, `changed ${changes}×`];
+        lines.forEach((l, i) => txt(cx, l, tx, ty + i * 16, { c: i ? SOFT : INK, w: i ? 500 : 500 }));
+      } else { cx.fillStyle = 'rgba(13,13,12,.06)'; cx.fillRect(px, py, big, big); txt(cx, 'nothing minted yet', px + 10, py + 22, { c: MUTE }); }
+      // history of the "rarest" title
+      if (!narrow && hist.length > 1) {
+        const hx = pad, hy = h - 14, hw = gw; cx.fillStyle = LINE; cx.fillRect(hx, hy, hw, 1);
+        for (let i = 1; i < hist.length; i++) if (hist[i] !== hist[i - 1]) { cx.fillStyle = RED; cx.fillRect(hx + hw * i / N - 1, hy - 7, 2, 7); }
+        txt(cx, 'each tick: the title of rarest moved', hx, hy - 12, { c: MUTE, s: 9.5 });
+      }
+      if (out) out.textContent = top >= 0 ? `rarest: no. ${top + 1}` : 'not minted';
+    }
+  });
+}
+
+/* ---------- boot ---------- */
+const MAP = { hero, carve: carveFig, family: familyFig, breed: breedFig, odds: oddsFig, mint: mintFig };
+function boot() { document.querySelectorAll('[data-fig]').forEach(el => { try { MAP[el.dataset.fig](el); } catch (e) { console.error(el.dataset.fig, e); } }); }
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
+const bar = document.getElementById('progress');
+if (bar) addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`; }, { passive: true });
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body></html>

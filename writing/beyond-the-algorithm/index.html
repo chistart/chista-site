@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Beyond the Algorithm — Chista</title>
+<meta name="description" content="Generative art between artistic discovery, visual intelligence and market repetition. An essay by Chista.">
+<meta property="og:title" content="Beyond the Algorithm — Chista"><meta property="og:description" content="Generative art between artistic discovery, visual intelligence and market repetition.">
+<meta property="og:url" content="https://chista.design/writing/beyond-the-algorithm/"><meta property="og:image" content="https://chista.design/og/essay.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@chistaai"><meta name="twitter:image" content="https://chista.design/og/essay.jpg">
+<link rel="icon" href="../../seal.png"><link rel="stylesheet" href="/fonts/fonts.css"><style>
+:root{--disp:'Cormorant Garamond',Georgia,serif;--ui:'Jost',system-ui,sans-serif;--paper:#F5F2EC;--ink:#1B1917;--mute:#8A8076;--soft:#4B443D;--red:#B0322A;--night:#0E0D0C;--nink:#EDE7DD;--out:cubic-bezier(.22,1,.36,1);--col:min(680px,calc(100vw - 40px));--wide:min(1180px,calc(100vw - 28px))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:clamp(19px,1.35vw + 12px,23px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,3vw,44px);background:linear-gradient(var(--paper) 55%,rgba(245,242,236,0));font-family:var(--ui)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}.logo .seal{width:30px}.logo .sig{height:36px;margin-top:10px}
+.top nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:12px;letter-spacing:.16em;text-transform:uppercase}.top nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent}.top nav a.on{border-color:currentColor}
+/* masthead */
+.mast{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:110px clamp(18px,4vw,64px) 40px;position:relative}
+.mast .hero{position:absolute;inset:0;z-index:0;opacity:.9}
+.mast .hero canvas{display:block}
+.mast .t{position:relative;z-index:1;align-self:center;max-width:1200px}
+.kick{font-family:var(--ui);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 22px}
+.mast h1{font-weight:400;font-size:clamp(56px,11vw,180px);line-height:.88;letter-spacing:-.025em;margin:0;background:var(--paper);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .08em}
+.mast h1 em{font-style:italic;color:var(--red)}
+.mast .sub{margin:28px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.3;max-width:760px;font-style:italic;color:var(--soft)}
+.mast .sub span{background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
+.meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 36px;font-family:var(--ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-top:1px solid #1B191733;padding-top:16px;background:var(--paper)}
+.meta b{color:var(--ink);font-weight:500}
+.toc{list-style:none;padding:0;margin:0 auto;width:var(--col);padding:70px 0 20px;columns:2;column-gap:40px;font-size:17px}
+.toc li{break-inside:avoid;margin:0 0 8px}.toc a{text-decoration:none;display:flex;gap:12px}.toc a span{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--red);width:30px;flex:none;padding-top:5px}
+.toc a:hover{color:var(--red)}
+/* text */
+.sec{width:var(--col);margin:0 auto;padding:12vh 0 0}
+.sh{margin:0 0 34px;display:grid;gap:10px}
+.sh .num{font-family:var(--ui);font-size:12px;letter-spacing:.24em;color:var(--red)}
+.sh h2{font-weight:400;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-.015em;margin:0}
+.sec p{margin:0 0 1.05em;hyphens:auto;-webkit-hyphens:auto}
+.lede::first-letter{float:left;font-size:5.6em;line-height:.78;padding:.06em .1em 0 0;color:var(--red)}
+.srcs{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:24px!important}
+.srcs a{display:inline-block;min-width:22px;text-align:center;text-decoration:none;border:1px solid #1B191726;border-radius:20px;padding:1px 6px;margin:2px;letter-spacing:.04em;color:var(--soft)}
+.srcs a:hover{border-color:var(--red);color:var(--red)}
+.pull{margin:1.6em -6vw;padding:0;font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-style:italic;letter-spacing:-.01em;color:var(--ink);border:0;position:relative}
+.pull::before{content:'';display:block;width:56px;height:2px;background:var(--red);margin:0 0 22px}
+/* figures */
+.fig{margin:56px 0 64px;width:var(--wide);position:relative;left:50%;transform:translateX(-50%)}
+.fig .fwrap{position:relative;overflow:hidden;border-radius:2px}
+.fig.night .fwrap{background:var(--night)}
+.fig.paper .fwrap{background:var(--paper);box-shadow:inset 0 0 0 1px #1B19171a}
+.fig .cv{width:100%;aspect-ratio:1.9;position:relative}
+.fig .cv.sq{aspect-ratio:1}
+.fig canvas{display:block}
+figcaption{display:grid;grid-template-columns:72px 1fr;gap:14px;font-family:var(--ui);font-size:13px;line-height:1.55;color:var(--soft);margin:14px auto 0;max-width:820px;padding:0 4px}
+figcaption>span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);padding-top:2px}
+figcaption em{font-style:normal;color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin:14px 0 0;font-family:var(--ui)}
+.bt{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #1B191740;border-radius:30px;padding:9px 16px;transition:all .3s}
+.bt:hover,.bt.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sl{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.sl input{-webkit-appearance:none;appearance:none;width:min(260px,50vw);height:2px;background:#1B191740;outline:0}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--red)}
+.sl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}
+.val{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);min-width:64px}
+/* triptych */
+.trip .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px)}
+.trip .tri>div{display:flex;flex-direction:column}
+.trip .cv{box-shadow:inset 0 0 0 1px #1B19171a;background:var(--paper)}
+.trip h4{font-weight:400;font-size:24px;margin:16px 0 4px;font-style:italic}
+.trip p{font-family:var(--ui);font-size:13px;line-height:1.55;color:var(--soft);margin:0 0 14px;flex:1}
+.trip .bt,.trip .sl{align-self:flex-start}
+.trip .fwrap,.fig.trip .fwrap{background:none}
+/* timeline */
+.tl{position:relative;height:440px;margin:0 5%}
+.tl-axis{position:absolute;left:0;right:0;top:50%;height:1px;background:#1B191733}
+.tl-axis i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.6s var(--out)}
+.tl.on .tl-axis i{transform:scaleX(1)}
+.tl-it{position:absolute;left:var(--p);top:50%;width:0;opacity:0;transition:opacity .6s calc(var(--i)*.14s)}
+.tl.on .tl-it{opacity:1}
+.tl-dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:1.5px solid var(--red)}
+.tl-it b,.tl-it em,.tl-it p{position:absolute;left:0;width:148px;transform:translateX(-50%);text-align:center}
+.tl-it b{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--red)}
+.tl-it em{font-style:normal;font-size:17px;line-height:1.1}
+.tl-it p{font-family:var(--ui);font-size:11px;line-height:1.4;color:var(--soft);margin:0}
+.tl-it:nth-child(even) b{top:16px}.tl-it:nth-child(even) em{top:36px}.tl-it:nth-child(even) p{top:76px}
+.tl-it:nth-child(odd) b{bottom:16px}.tl-it:nth-child(odd) em{bottom:36px}.tl-it:nth-child(odd) p{bottom:80px}
+.tl-it:nth-child(odd) em{bottom:34px}
+/* share */
+.share{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);padding:clamp(22px,4vw,56px)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:18px}
+.dots i{aspect-ratio:1;background:#1B191714;transition:background .5s calc(var(--k)*12ms)}
+[data-fig=share].on .dots i.on{background:var(--red)}
+.share b{display:block;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em}
+.share p{font-family:var(--ui);font-size:14px;color:var(--soft);margin:6px 0 0}
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1B191726;width:var(--wide);position:relative;left:50%;transform:translateX(-50%);margin:50px 0;border:1px solid #1B191726}
+.qs .q{background:var(--paper);padding:26px 22px 30px;transition:background .4s}
+.qs .q:hover{background:#fff}
+.qs i{font-family:var(--ui);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--red)}
+.qs h4{font-weight:400;font-size:25px;line-height:1.05;margin:16px 0 10px}
+.qs p{font-family:var(--ui);font-size:13px;line-height:1.5;color:var(--soft);margin:0}
+/* coda */
+.coda .final{font-size:clamp(34px,4.6vw,66px);line-height:1.05;font-style:italic;letter-spacing:-.015em;margin:1.2em -4vw .4em;color:var(--ink)}
+.sign{width:var(--col);margin:60px auto 0;display:flex;align-items:flex-end;gap:16px}
+.sign img.s{height:92px}.sign img.k{width:44px;margin-bottom:8px}
+/* back matter */
+.back{width:var(--wide);margin:16vh auto 0;padding:56px 0 80px;border-top:1px solid #1B191733;display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,90px)}
+.back h3{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
+.works{list-style:none;margin:0;padding:0}
+.works a{display:grid;grid-template-columns:1fr auto;column-gap:12px;text-decoration:none;padding:9px 0;border-bottom:1px solid #1B19171c;font-size:17px;line-height:1.25}
+.works a:hover{color:var(--red)}
+.works b{font-weight:500;grid-column:1}.works em{grid-column:1}.works span{grid-row:1/3;grid-column:2;font-family:var(--ui);font-size:12px;color:var(--mute);align-self:center}
+.refs{list-style:none;margin:0;padding:0;font-family:var(--ui);font-size:13px;line-height:1.5}
+.refs li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid #1B19171c;scroll-margin-top:90px}
+.refs li:target{background:#B0322A12}
+.refs span{color:var(--red);font-size:11px;letter-spacing:.1em;padding-top:2px}
+.refs a{text-decoration:none}.refs a:hover{color:var(--red)}
+.note{font-family:var(--ui);font-size:12px;line-height:1.6;color:var(--mute);margin-top:26px}
+footer{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;padding:0 0 50px}
+footer a{text-decoration:none}
+
+.plate{margin:52px 0 60px;width:var(--wide);position:relative;left:50%;transform:translateX(-50%)}
+.pls{display:grid;gap:clamp(16px,2.4vw,36px);align-items:end}
+.plate.n1 .pls{grid-template-columns:minmax(0,640px);justify-content:center}
+.plate.n2 .pls{grid-template-columns:1fr 1fr}
+.plate.n3 .pls{grid-template-columns:repeat(3,1fr)}
+.plate.n6 .pls{grid-template-columns:repeat(3,1fr)}
+.plate.small{width:min(820px,calc(100vw - 28px))}
+.plate.pair .pl:first-child::after{content:'→';position:absolute;right:calc(-1 * clamp(16px,2.4vw,36px) / 2 - 7px);top:40%;font-family:var(--ui);color:var(--red);font-size:18px}
+.plate.pair .pl{position:relative}
+.plate.six .pi{aspect-ratio:1/1.1}
+.pl{text-decoration:none;display:block}
+.pi{background:#EDE7DC;display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;overflow:hidden;position:relative}
+.plate.n1 .pi{aspect-ratio:4/3}
+.pi img{max-width:88%;max-height:88%;object-fit:contain;box-shadow:0 18px 40px -18px rgba(27,25,23,.45);transition:transform .9s var(--out)}
+.pl:hover .pi img{transform:scale(1.025)}
+.pi .ph{display:none;flex-direction:column;align-items:center;text-align:center;padding:20px;gap:6px}
+.pi .ph b{font-family:var(--ui);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.pi .ph em{font-size:24px;line-height:1.1}
+.pl.miss img{display:none}.pl.miss .ph{display:flex}
+.pl p{font-family:var(--ui);font-size:12.5px;line-height:1.5;color:var(--soft);margin:12px 0 0}
+.pl p b{font-weight:500;color:var(--ink)}.pl p span{display:block;color:var(--mute);font-size:11px;margin-top:2px}
+.pl:hover p em{color:var(--red)}
+.pc{display:block;max-width:820px;margin:18px auto 0;font-family:var(--disp);font-style:italic;font-size:19px;line-height:1.45;color:var(--soft);text-align:center}
+@media (max-width:700px){.plate.n3 .pls,.plate.n2 .pls,.plate.n6 .pls{grid-template-columns:1fr 1fr}.plate.n6 .pl:last-child{grid-column:auto;max-width:none}.plate.n3 .pl:last-child{grid-column:1/-1;max-width:70%;justify-self:center}}
+.fig .cv{touch-action:pan-y}
+
+
+.studio{padding:clamp(20px,3vw,40px);background:#ECE6DB;border-top:2px solid var(--red)}
+.studio .stk{display:block;font-family:var(--ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.studio .pi{background:#E3DCCF}
+.pi video{max-width:88%;max-height:88%;box-shadow:0 18px 40px -18px rgba(27,25,23,.45)}
+
+/* reveal */
+.rv{opacity:0;translate:0 26px;transition:opacity 1.1s var(--out),translate 1.1s var(--out)}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}}
+@media (max-width:860px){
+ .qs{grid-template-columns:1fr 1fr}
+ .trip .tri{grid-template-columns:1fr;gap:36px}
+ .back{grid-template-columns:1fr}
+ .pull,.coda .final{margin-left:0;margin-right:0}
+ .tl{height:auto;margin:0;padding:24px 18px 24px 34px}
+ .tl-axis{left:18px;right:auto;top:24px;bottom:24px;width:1px;height:auto}.tl-axis i{transform:scaleY(0);transform-origin:50% 0}.tl.on .tl-axis i{transform:scaleY(1)}
+ .tl-it{position:relative;left:auto;top:auto;width:auto;padding:0 0 20px 16px}
+ .tl-dot{left:-21px;top:4px}
+ .tl-it b,.tl-it em,.tl-it p,.tl-it:nth-child(n) b,.tl-it:nth-child(n) em,.tl-it:nth-child(n) p{position:static;transform:none;width:auto;text-align:left;display:block}
+ .tl-it em{font-size:20px;margin:2px 0}
+}
+@media (max-width:600px){
+ .toc{columns:1}.share{grid-template-columns:1fr}.qs{grid-template-columns:1fr}
+ figcaption{grid-template-columns:1fr;gap:4px}
+ .top nav{gap:14px;font-size:11px}.logo .sig{height:30px}
+ .fig{margin:40px 0 48px}
+}
+/* ============ REDESIGN ============ */
+:root{--disp:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#F4F0E8;--ink:#1E1B18;--soft:#544C43;--mute:#8F857A;--line:#1E1B1824;--col:min(660px,calc(100vw - 44px));--wide:min(1240px,calc(100vw - 32px))}
+body{font-family:var(--body);font-size:clamp(18px,.55vw + 15px,21px);line-height:1.68;font-optical-sizing:auto;font-weight:380;color:var(--ink)}
+.top nav{font-size:11px;letter-spacing:.14em}
+.kick,.meta,.srcs,.back h3,footer{font-size:11px;letter-spacing:.16em}
+.mast h1{font-family:var(--disp);font-weight:400;font-size:clamp(64px,13vw,220px);line-height:.84;letter-spacing:-.02em}
+.mast .sub{font-family:var(--disp);font-style:italic;font-size:clamp(22px,2.4vw,36px);line-height:1.2}
+.toc{font-family:var(--disp);font-size:22px;line-height:1.2;column-gap:56px;padding-top:80px}
+.toc a{padding:8px 0;border-bottom:1px solid var(--line)}
+.toc a span{font-size:10px;letter-spacing:.1em;padding-top:7px}
+.sec{padding-top:16vh}
+.sh{grid-template-columns:auto;gap:22px;margin:0 0 44px;padding-top:22px;border-top:1px solid var(--ink)}
+.sh .num{font-size:11px;letter-spacing:.14em;color:var(--red)}
+.sh .num i{font-style:normal;color:var(--mute);margin-left:6px}
+.sh h2{font-family:var(--disp);font-weight:400;font-size:clamp(42px,5.4vw,82px);line-height:.98;letter-spacing:-.015em}
+.sec p{margin:0 0 1.1em}
+.lede{font-size:1.12em;line-height:1.6}
+.lede::first-letter{font-family:var(--disp);font-size:4.4em;line-height:.8;padding:.06em .08em 0 0;color:var(--ink)}
+.pull{font-family:var(--disp);font-size:clamp(32px,3.8vw,54px);line-height:1.08;margin:1.4em 0;padding:0 0 0 28px;border-left:2px solid var(--red)}
+.pull::before{display:none}
+.coda .final{font-family:var(--disp)}
+figcaption{font-size:11.5px;line-height:1.6;grid-template-columns:64px 1fr}
+figcaption>span{font-size:10px}
+.pc{font-family:var(--ui)!important;font-style:normal!important;font-size:11.5px!important;line-height:1.6!important;text-align:left!important;max-width:620px!important;margin:16px 0 0!important;color:var(--soft)}
+.bt{font-size:10.5px;letter-spacing:.12em;border-radius:0;padding:9px 14px}
+.plate{margin:64px 0 72px}
+.pi{background:none!important;aspect-ratio:auto!important;display:block;overflow:visible}
+.pi img{max-width:100%;max-height:none;width:100%;height:auto;box-shadow:none;outline:1px solid var(--line)}
+.pls{align-items:start}
+.plate.n1 .pls{grid-template-columns:minmax(0,760px)}
+.plate.pair .pl:first-child::after{top:30%}
+.pl p{font-size:11px;line-height:1.5;margin-top:10px}
+.pl p b{font-weight:500}
+.pl p span{font-size:10px}
+.plate.six .pls{grid-template-columns:repeat(3,1fr)}
+.plate.six .pl:first-child{grid-column:span 2;grid-row:span 2}
+.spread,.strip{width:100vw;position:relative;left:50%;transform:translateX(-50%);margin:90px 0;padding:clamp(40px,7vw,110px) 0}
+.spread.rv,.strip.rv{translate:none}
+.spread{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center;padding-left:max(16px,calc((100vw - 1240px)/2));padding-right:max(16px,calc((100vw - 1240px)/2));box-sizing:border-box}
+.spread.dark{background:#14120F;color:#EEE7DC}
+.spread:not(.dark){background:#E9E2D5}
+.sp-media img,.sp-media video{display:block;width:100%;height:auto;max-height:82vh;object-fit:contain;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.sp-k{display:block;font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:22px}
+.spread.dark .sp-k{color:#E2796D}
+.sp-text h3,.st-head h3{font-family:var(--disp);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;margin:0 0 22px;letter-spacing:-.01em}
+.sp-text p,.st-head p{font-family:var(--body);font-style:italic;font-size:clamp(17px,1.2vw,20px);line-height:1.6;margin:0 0 26px;max-width:38ch}
+.sp-text dl{margin:0 0 26px;border-top:1px solid currentColor}
+.sp-text dl div{display:grid;grid-template-columns:90px 1fr;padding:9px 0;border-bottom:1px solid rgba(127,127,127,.35);font-family:var(--ui);font-size:11px}
+.sp-text dt{opacity:.6;text-transform:uppercase;letter-spacing:.14em;font-size:10px;padding-top:1px}
+.sp-text dd{margin:0}
+.sp-th{display:flex;gap:14px;margin:0 0 26px}
+.sp-th a{flex:1;max-width:150px;text-decoration:none}
+.sp-th img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.sp-th span{display:block;font-family:var(--ui);font-size:10px;letter-spacing:.06em;margin-top:7px;opacity:.75}
+.sp-go{font-family:var(--ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+.sp-go::after{content:' \2192'}
+.strip{background:#14120F;color:#EEE7DC}
+.st-head{width:var(--wide);margin:0 auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.st-head .sp-k{grid-column:1/-1;margin:0;color:#E2796D}
+.st-head p{margin:0}
+.st-row{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,calc((100vw - 1240px)/2)) 10px;scrollbar-width:none}
+.st-row::-webkit-scrollbar{display:none}
+.st-row a{flex:0 0 clamp(220px,26vw,340px);scroll-snap-align:start;text-decoration:none;color:inherit}
+.st-row a div{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#1E1B17}
+.st-row img{max-width:86%;max-height:86%;object-fit:contain;box-shadow:0 30px 60px -30px #000}
+.st-row b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;margin:14px 0 2px}
+.st-row span{font-family:var(--ui);font-size:10.5px;opacity:.65}
+.qs h4,.share b,.trip h4,.tl-it em,.works a{font-family:var(--disp)}
+.qs h4{font-size:28px}
+@media (max-width:860px){
+ .spread{grid-template-columns:1fr;padding-left:20px;padding-right:20px}
+ .st-head{grid-template-columns:1fr;gap:14px}
+ .sp-text p{max-width:none}
+ .st-row a{flex-basis:72vw}
+ .plate.six .pls{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ============ SWISS / GALLERY ============ */
+:root{--disp:'Inter Tight','Helvetica Neue',Arial,sans-serif;--body:'Inter','Helvetica Neue',Arial,sans-serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#F5F4F0;--ink:#0D0D0C;--soft:#3E3D3A;--mute:#8C8A84;--red:#C8302A;--line:rgba(13,13,12,.16);--col:min(640px,calc(100vw - 40px))}
+body{font-family:var(--body);font-size:clamp(16.5px,.4vw + 14px,18.5px);line-height:1.62;font-weight:400;letter-spacing:-.006em}
+.mast{padding-top:120px}
+.mast .hero{opacity:.55}
+.mast h1{font-family:var(--disp);font-weight:600;font-size:clamp(68px,15vw,260px);line-height:.82;letter-spacing:-.055em;background:none;padding:0;display:block}
+.mast h1 em{font-style:normal;color:var(--ink)}
+.mast h1 em::before{content:'';display:inline-block;width:.16em;height:.16em;background:var(--red);margin-right:.08em;vertical-align:.08em}
+.mast .sub{font-family:var(--disp);font-style:normal;font-weight:500;font-size:clamp(20px,2.4vw,36px);letter-spacing:-.025em;line-height:1.1;max-width:900px}
+.mast .sub span{background:none}
+.meta{border-top:2px solid var(--ink);background:none}
+.toc{font-family:var(--disp);font-weight:500;font-size:20px;letter-spacing:-.015em;width:var(--wide);columns:3;column-gap:28px}
+.toc a{border-bottom:1px solid var(--line)}
+.toc a:hover{color:var(--red)}
+.sec{width:var(--wide);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.sec>*{grid-column:5 / span 7}
+.sec>.sh{grid-column:1 / -1}
+.sec>.fig,.sec>.plate,.sec>.qs,.sec>.spread,.sec>.strip{grid-column:1 / -1}
+.sh{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:56px}
+.sh .num{grid-column:1 / span 4;font-size:11px;color:var(--ink)}
+.sh .num i{color:var(--mute)}
+.sh h2{grid-column:5 / span 8;font-family:var(--disp);font-weight:600;font-size:clamp(40px,5.6vw,96px);line-height:.9;letter-spacing:-.045em}
+.lede{font-size:1.25em;line-height:1.45;font-weight:500;letter-spacing:-.015em}
+.lede::first-letter{float:none;font-family:inherit;font-size:inherit;padding:0;color:inherit}
+.pull{grid-column:1 / -1!important;font-family:var(--disp);font-style:normal;font-weight:600;font-size:clamp(34px,4.6vw,78px);line-height:.95;letter-spacing:-.04em;border:0;padding:0;margin:.8em 0}
+.pull::before{display:block!important;content:'';width:22px;height:22px;background:var(--red);margin:0 0 22px}
+.coda .final{grid-column:1 / -1!important;font-family:var(--disp);font-style:normal;font-weight:600;letter-spacing:-.045em;line-height:.92}
+.srcs a{border-radius:0}
+.fig .fwrap{border-radius:0}
+figcaption{max-width:none;margin:12px 0 0;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:0}
+figcaption>span{grid-column:1 / span 4}
+figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
+.pc{margin-left:calc((100% + 24px) * 4/12)!important}
+.plate{width:auto;left:auto;transform:none}
+.pl p b,.trip h4,.qs h4,.share b,.tl-it em,.works a,.st-row b,.sp-text h3,.st-head h3{font-family:var(--disp)!important;font-style:normal!important;font-weight:600;letter-spacing:-.03em}
+.trip h4{font-size:22px}
+.qs{width:auto;left:auto;transform:none;border:0;border-top:2px solid var(--ink);background:none;gap:0}
+.qs .q{border-bottom:1px solid var(--line);background:none;padding:22px 18px 26px 0}
+.qs h4{font-size:24px;line-height:1}
+.sp-text p,.st-head p{font-family:var(--body);font-style:normal;font-size:16px;line-height:1.6}
+.sp-text h3,.st-head h3{font-size:clamp(34px,4vw,64px);line-height:.92;letter-spacing:-.045em}
+.spread.dark,.strip{background:#0B0B0A}
+.spread:not(.dark){background:#E7E5DF}
+.sp-media img,.sp-media video,.st-row img{box-shadow:none}
+.st-row a div{background:#161614}
+.share b{font-size:clamp(70px,9vw,140px);letter-spacing:-.05em}
+.back{border-top:2px solid var(--ink)}
+.works a{font-size:16px}
+.sign img.s{height:70px}
+@media (max-width:860px){
+ .sec,.sh,figcaption{grid-template-columns:minmax(0,1fr)}
+ .sec>*,.sh .num,.sh h2,figcaption>span,figcaption>div{grid-column:1 / -1!important}
+ .pc{margin-left:0!important}
+ .toc{columns:1}
+}
+
+</style></head>
+<body>
+<div id="progress"></div>
+<div class="top"><a class="logo" href="../../" aria-label="Chista — home"><img class="seal" src="../../seal.png" alt=""><img class="sig" src="../../sig.png" alt="Chista"></a>
+<nav><a href="../../">Works</a><a href="../../#index">Index</a><a class="on" href="../">Writing</a><a href="/cv/">CV</a></nav></div>
+<header class="mast"><div class="hero" data-fig="hero"></div>
+<div class="t"><p class="kick">Essay</p><h1>Beyond the <em>Algorithm</em></h1>
+<p class="sub"><span>Generative art between artistic discovery, visual intelligence and market repetition</span></p></div>
+<div class="meta"><span>By <b>Chista</b></span><span>December 2026</span><span>Twelve parts · twelve figures</span><span>About 18 minutes</span></div></header>
+<nav aria-label="Contents"><ol class="toc"><li><a href="#s1"><span>01</span>Art before the computer</a></li><li><a href="#s2"><span>02</span>A history that began long before Web3</a></li><li><a href="#s3"><span>03</span>Generating images versus thinking visually</a></li><li><a href="#s4"><span>04</span>The algorithm existed before the software</a></li><li><a href="#s5"><span>05</span>Abstraction as a territory of discovery</a></li><li><a href="#s6"><span>06</span>Code is not merely a tool: it is a material</a></li><li><a href="#s7"><span>07</span>When a technique becomes a brand</a></li><li><a href="#s8"><span>08</span>Repetition as research versus repetition as production</a></li><li><a href="#s9"><span>09</span>The market as an invisible algorithm</a></li><li><a href="#s10"><span>10</span>The illusion of infinite originality</a></li><li><a href="#s11"><span>11</span>Towards a more demanding generative art criticism</a></li><li><a href="#s12"><span>12</span>Beyond the algorithm</a></li></ol></nav>
+<main>
+<section class="sec" id="s1"><header class="sh rv"><span class="num">01<i>/ 12</i></span><h2>Art before the computer</h2></header>
+<p class="lede">Generative art did not begin with blockchain technology, nor did it begin with the invention of the computer. Its intellectual foundations lie much deeper in the history of art, mathematics, architecture, music and our understanding of natural systems.</p>
+<p>Long before artists had access to programming languages, they explored repetition, chance, geometric transformation, procedural instructions and the relationship between order and disorder. The computer introduced a new possibility: these investigations could become executable systems, capable of producing results beyond the artist’s immediate predictions.</p>
+<figure class="fig night wide rv" data-fig="order"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><label class="sl"><span>Order</span><input type="range" min="0" max="100" value="25" aria-label="Disorder"><span>Disorder</span></label><span class="val">order</span></div><figcaption><span>Fig. 1</span><div>Order and disorder are not opposites but a continuum. The same rule, with one parameter loosened, drifts from a grid into a field. <em>Set the balance with the slider; touch the field to disturb it locally.</em></div></figcaption></figure>
+<p>But a new medium does not necessarily produce a new artistic language. Technology may expand the territory available to an artist without guaranteeing that the artist will explore it. This distinction is particularly important today, when generative art operates within an ecosystem where technological novelty, commercial recognition and artistic significance are often confused.</p>
+<p>The central question is no longer whether computers can produce art. It is whether artists can use computation to discover something that neither their existing tools nor their previous ways of thinking allowed them to imagine.</p>
+<figure class="plate rv n2 pair"><div class="pls"><a class="pl" href="https://commons.wikimedia.org/wiki/Category:Highway_and_Byways_by_Paul_Klee" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/klee.jpg" alt="Paul Klee, Highway and Byways"></div><p><b>Paul Klee</b>, <em>Highway and Byways</em>, 1929<span>Museum Ludwig, Cologne</span></p></a><a class="pl" href="https://zkm.de/en/artworks/hommage-a-paul-klee-nr-2" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/nake.jpg" alt="Frieder Nake, Hommage à Paul Klee Nr. 2"></div><p><b>Frieder Nake</b>, <em>Hommage à Paul Klee Nr. 2</em>, 1965<span>ZKM | Center for Art and Media Karlsruhe</span></p></a></div><figcaption class=pc>By hand, then by program. Klee taught visual elements as forces and relations; thirty-six years later Nake turned a Klee painting into code.</figcaption></figure>
+<p class="srcs">Sources <a href="#R01">1</a> <a href="#R02">2</a> <a href="#R03">3</a> <a href="#R14">14</a></p>
+</section>
+<section class="sec" id="s2"><header class="sh rv"><span class="num">02<i>/ 12</i></span><h2>A history that began long before Web3</h2></header>
+<p>The early computer-art exhibitions of 1965, followed by Cybernetic Serendipity in 1968, established many questions that remain central to generative art today: authorship, automation, randomness, artistic autonomy and the relationship between human intention and machine execution. These questions were never exclusively technological. They belonged to the broader intellectual history of twentieth-century art.</p>
+<p>Jasia Reichardt’s exhibition at the Institute of Contemporary Arts in London brought artists, engineers, musicians and computer scientists into a shared experimental space. The 1966 exhibition Systemic Painting at the Guggenheim had already foregrounded formal systems in painting. Both exhibitions offer a useful corrective to the notion that algorithmic art emerged in isolation from traditional artistic inquiry.</p>
+<figure class="plate rv n2 "><div class="pls"><a class="pl" href="https://archive.studiointernational.com/SICS1968/StudioInternationalCyberneticSerendipity-1968.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/cyber.jpg" alt="Jasia Reichardt (ed.), Cybernetic Serendipity: The Computer and the Arts"></div><p><b>Jasia Reichardt (ed.)</b>, <em>Cybernetic Serendipity: The Computer and the Arts</em>, 1968<span>Studio International, London</span></p></a><a class="pl" href="https://www.lacma.org/art/exhibition/coded-art-enters-computer-age-1952-1982" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/coded.jpg" alt="Leslie Jones (ed.), Coded: Art Enters the Computer Age, 1952–1982"></div><p><b>Leslie Jones (ed.)</b>, <em>Coded: Art Enters the Computer Age, 1952–1982</em>, 2023<span>LACMA / DelMonico Books</span></p></a></div></figure>
+<p>More recent exhibitions — Coded at LACMA (2023), Harold Cohen: AARON at the Whitney (2024), Vera Molnár at Centre Pompidou (2024), and Infinite Images at Toledo (2025) — situate computer-generated art within a much longer cultural history than digital collectibles.</p>
+<figure class="plate rv n2 "><div class="pls"><a class="pl" href="https://whitney.org/exhibitions/harold-cohen-aaron" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/aaron-work.jpg" alt="Harold Cohen, AARON"></div><p><b>Harold Cohen</b>, <em>AARON</em><span>Whitney Museum of American Art</span></p></a><a class="pl" href="https://infiniteimages.toledomuseum.org/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/toledo.jpg" alt="Toledo Museum of Art, Infinite Images: The Art of Algorithms, installation"></div><p><b>Toledo Museum of Art</b>, <em>Infinite Images: The Art of Algorithms, installation</em>, 2025<span></span></p></a></div></figure>
+<figure class="fig paper wide rv" data-fig="timeline"><div class="fwrap"></div><figcaption><span>Fig. 2</span>A longer history. Procedural thinking in art, a century before blockchain.</figcaption></figure>
+<p class="srcs">Sources <a href="#R04">4</a> <a href="#R05">5</a> <a href="#R09">9</a> <a href="#R06">6</a> <a href="#R07">7</a> <a href="#R08">8</a> <a href="#R25">25</a> <a href="#R26">26</a></p>
+</section>
+<section class="sec" id="s3"><header class="sh rv"><span class="num">03<i>/ 12</i></span><h2>Generating images versus thinking visually</h2></header>
+<p>There is an important distinction between generating images through code and thinking visually through code.</p>
+<p>A person who has spent years studying drawing, painting, sculpture, composition, abstraction and art history carries an extensive visual archive in their mind. This archive influences not only what they create, but also what they are capable of imagining. Visual intelligence involves understanding relationships between forms, tension, rhythm, space, colour, material, meaning and perception.</p>
+<aside class="spread rv dark"><div class="sp-media"><a href="../../#p/cubist"><img loading="lazy" src="../../img/cube-c0.jpg" alt="Chista, Cube Girls"></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Cube Girls</span><h3>The drawing comes first</h3><p>Every system I write begins on paper. Cube Girls grew out of a series of my own cubist pastel portraits; the code learned their decisions — where a face breaks into planes, how a cheek takes colour — rather than inventing them.</p><dl><div><dt>Source</dt><dd>Hand-drawn pastel portraits</dd></div><div><dt>Engine</dt><dd>Custom, written for this series</dd></div></dl><div class="sp-th"><a href="../../#p/divoni"><img loading="lazy" src="../../img/divoni-0.jpg" alt="Chista, Divoni"><span>Divoni</span></a><a href="../../#p/simorgh"><img loading="lazy" src="../../img/simorgh-1.jpg" alt="Chista, Simorgh"><span>Simorgh</span></a></div><a class="sp-go" href="../../#p/cubist">See the work</a></div></aside>
+<p>This does not mean that a programmer without formal artistic training cannot become an exceptional artist. Mathematics and computation can themselves lead to visual discoveries that an academically trained painter might never have imagined. Nor does a traditional artistic education guarantee originality. The distinction is not between two professions, but between different forms of knowledge and the depth with which they interact.</p>
+<p>Paul Klee’s investigations at the Bauhaus are particularly relevant here. His teaching approached visual elements as dynamic relationships rather than merely decorative components. His 1925 Pedagogical Sketchbook demonstrates how artistic practice can emerge from a systematic understanding of visual phenomena.</p>
+<p>Visual knowledge becomes a framework through which the artist can discover possibilities. A technically sophisticated algorithm may generate millions of different compositions while remaining confined to a narrow conceptual universe. Conversely, an extremely simple algorithm may open a profound artistic territory. Technical complexity and artistic complexity are not interchangeable.</p>
+<figure class="fig paper wide rv" data-fig="venn"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 3</span><div><span class="vcap" data-d="Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.">Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.</span></div></figcaption></figure>
+<p class="srcs">Sources <a href="#R10">10</a> <a href="#R28">28</a> <a href="#R29">29</a></p>
+</section>
+<section class="sec" id="s4"><header class="sh rv"><span class="num">04<i>/ 12</i></span><h2>The algorithm existed before the software</h2></header>
+<p>One of the most revealing ways to understand generative art is to examine artists who worked procedurally without computers.</p>
+<p>In 1960, François Morellet used odd and even numbers from a telephone directory to determine the distribution of coloured squares. Sol LeWitt’s Wall Drawing 86, conceived in 1970, begins with instructions rather than a fixed image; its execution can be delegated. Vera Molnár had already been developing procedural drawings and paintings before gaining access to a computer in 1968. Her Interruptions series explores the relationship between order and controlled disorder.</p>
+<figure class="plate rv n3 "><div class="pls"><a class="pl" href="https://www.moma.org/collection/works/105479" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/morellet.jpg" alt="François Morellet, Random Distribution of 40,000 Squares"></div><p><b>François Morellet</b>, <em>Random Distribution of 40,000 Squares</em>, 1960<span>The Museum of Modern Art, New York</span></p></a><a class="pl" href="https://massmoca.org/event/walldrawing86/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/lewitt.jpg" alt="Sol LeWitt, Wall Drawing 86"></div><p><b>Sol LeWitt</b>, <em>Wall Drawing 86</em>, 1971<span>MASS MoCA</span></p></a><a class="pl" href="https://www.themorgan.org/drawings/item/405692" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/molnar.jpg" alt="Vera Molnár, Interruptions"></div><p><b>Vera Molnár</b>, <em>Interruptions</em>, 1968<span>The Morgan Library &amp; Museum, New York</span></p></a></div><figcaption class=pc>Chance, instruction, interruption: three procedures, each older than the personal computer.</figcaption></figure>
+<figure class="fig paper wide rv trip"><div class="tri">
+<div data-fig="chance"><div class="cv sq"></div><h4>i. Chance, read from a list</h4><p>Odd digit: fill the square. Even digit: leave it empty. The digits of π stand in for a telephone directory.</p><button class="bt">Read the next page</button></div>
+<div data-fig="instruction"><div class="cv sq"></div><h4>ii. An instruction, delegated</h4><p>“Lines, none of them short, none of them straight, each one touching another.” Every hand that follows it draws a different work. Tap the paper to add a hand.</p><button class="bt">Give it to another hand</button></div>
+<div data-fig="interrupt"><div class="cv sq"></div><h4>iii. Order, interrupted</h4><p>A strict grid of strokes; then rotation and absence are allowed in, a little at a time. Drag across it to cut your own interruptions.</p><label class="sl"><span>Calm</span><input type="range" min="0" max="100" value="35" aria-label="Disorder"><span>Restless</span></label></div>
+</div><figcaption><span>Fig. 4</span>Three algorithms that need no computer. Studies of principles described in the text, written for this essay — not reproductions of the works discussed.</figcaption></figure>
+<p>These practices reveal that algorithmic thinking is not dependent on programming. The essential principle is the formulation of a system through which an artwork can emerge. Philip Galanter’s 2003 essay situates the autonomous system, rather than a specific technology, at the centre of generative art. Boden and Edmonds explore related distinctions in their 2009 study.</p>
+<figure class="plate rv n2 pair"><div class="pls"><a class="pl" href="https://massmoca.org/event/walldrawing85/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/lewitt85.jpg" alt="Sol LeWitt, Wall Drawing 85"></div><p><b>Sol LeWitt</b>, <em>Wall Drawing 85</em>, 1971<span>Installation, MASS MoCA</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/softwarestructures2016/_85/comments.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas85.jpg" alt="Casey Reas, Wall Drawing #85, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #85, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a></div><figcaption class=pc>One instruction, two materials. LeWitt’s Wall Drawing 85 in coloured pencil on a wall, and the same text run as software by Casey Reas in 2004, with LeWitt’s permission.</figcaption></figure>
+<p>An algorithm is not inherently digital. It can be an instruction, a sequence of gestures, a mathematical relationship or an arrangement of physical materials. What computation changes is the scale, speed, complexity and potential autonomy with which such systems can operate.</p>
+<figure class="plate rv n3 "><div class="pls"><a class="pl" href="https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/nees.jpg" alt="Georg Nees, Schotter"></div><p><b>Georg Nees</b>, <em>Schotter</em>, 1968–70<span>Victoria and Albert Museum, London</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/software-structures/map.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas106.jpg" alt="Casey Reas, Wall Drawing #106, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #106, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/software-structures/map.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas358.jpg" alt="Casey Reas, Wall Drawing #358, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #358, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a></div><figcaption class=pc>When the procedure moves into the machine: Nees lets a grid of squares fall into disorder; Reas runs two more LeWitt instructions as software.</figcaption></figure>
+<p class="srcs">Sources <a href="#R11">11</a> <a href="#R12">12</a> <a href="#R13">13</a> <a href="#R14">14</a> <a href="#R15">15</a></p>
+</section>
+<section class="sec" id="s5"><header class="sh rv"><span class="num">05<i>/ 12</i></span><h2>Abstraction as a territory of discovery</h2></header>
+<p>For me, one of the most fascinating dimensions of generative art is abstraction: the ability to move beyond existing visual conventions and give form to relationships that cannot always be expressed through recognizable objects.</p>
+<p>Abstraction should not be confused with the absence of figuration. A painting composed of geometric shapes is not necessarily a profound abstract investigation, just as a figurative work is not necessarily devoid of abstract thinking. Abstraction is an intellectual operation. It can isolate, transform and reorganize aspects of reality in order to reveal relationships that are otherwise invisible.</p>
+<p>When Josef Albers investigated the interaction of colours through a deliberately restricted composition, he was not merely repeating squares. He was investigating how colours transform one another through context. His 1963 book Interaction of Color provides a theoretical framework for this investigation.</p>
+<figure class="plate rv n1 "><div class="pls"><a class="pl" href="https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/albers.jpg" alt="Josef Albers, Interaction of Color"></div><p><b>Josef Albers</b>, <em>Interaction of Color</em>, 1963<span>Yale University Press</span></p></a></div></figure>
+<figure class="fig paper wide rv" data-fig="colour"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><label class="sl"><span>Hue</span><input type="range" min="0" max="360" value="28" aria-label="Hue"><span></span></label><button class="bt">Join the two squares</button></div><figcaption><span>Fig. 5</span><div>One colour, two identities. The two inner squares are painted with exactly the same value; only their surroundings differ. <em>Drag across the colours to shift the hue.</em></div></figcaption></figure>
+<p>Similarly, Manfred Mohr’s mathematical structures allow an exploration of spaces that are difficult to represent through conventional drawing. His investigations into cubes and higher-dimensional structures demonstrate how mathematics can become a visual language.</p>
+<figure class="plate rv n6 six"><div class="pls"><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr.jpg" alt="Manfred Mohr, Computer Graphics: Une esthétique programmée, catalogue"></div><p><b>Manfred Mohr</b>, <em>Computer Graphics: Une esthétique programmée, catalogue</em>, 1971<span>ARC, Musée d’Art Moderne de la Ville de Paris</span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-p7.jpg" alt="Manfred Mohr, Catalogue page 7"></div><p><b>Manfred Mohr</b>, <em>Catalogue page 7</em>, 1971<span></span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-p9.jpg" alt="Manfred Mohr, Catalogue page 9"></div><p><b>Manfred Mohr</b>, <em>Catalogue page 9</em>, 1971<span></span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-p13.jpg" alt="Manfred Mohr, Catalogue page 13"></div><p><b>Manfred Mohr</b>, <em>Catalogue page 13</em>, 1971<span></span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-p44.jpg" alt="Manfred Mohr, Catalogue page 44"></div><p><b>Manfred Mohr</b>, <em>Catalogue page 44</em>, 1971<span></span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-p39.jpg" alt="Manfred Mohr, Catalogue page 39"></div><p><b>Manfred Mohr</b>, <em>Catalogue page 39</em>, 1971<span></span></p></a></div><figcaption class=pc>Manfred Mohr, Paris 1971: the first solo museum exhibition of computer-generated drawings, plotted from his own programs.</figcaption></figure>
+<figure class="fig night wide rv" data-fig="hyper"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt on" data-m="0">Whole structure</button><button class="bt" data-m="1">A chosen subset of edges</button><button class="bt" data-m="2">Edges by dimension</button></div><figcaption><span>Fig. 6</span><div>A four-dimensional cube turning through a plane we cannot see. Mathematics, drawn, becomes a visual language. <em>Drag to turn it.</em></div></figcaption></figure>
+<p>However, translating an existing form into code is only one possible beginning. The more interesting question is what becomes visible through this translation that could not previously be seen.</p>
+<figure class="plate rv n2 pair small"><div class="pls"><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-art1.jpg" alt="Informatique-Mensuel, “Une esthétique programmée: un homme et un traceur”"></div><p><b>Informatique-Mensuel</b>, <em>“Une esthétique programmée: un homme et un traceur”</em>, 1971<span>September 1971</span></p></a><a class="pl" href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/mohr-art2.jpg" alt="Informatique-Mensuel, “Une esthétique programmée”, continued"></div><p><b>Informatique-Mensuel</b>, <em>“Une esthétique programmée”, continued</em>, 1971<span>September 1971</span></p></a></div><figcaption class=pc>The press, September 1971: “a man and a plotter”.</figcaption></figure>
+<p class="srcs">Sources <a href="#R16">16</a> <a href="#R19">19</a> <a href="#R20">20</a></p>
+</section>
+<section class="sec" id="s6"><header class="sh rv"><span class="num">06<i>/ 12</i></span><h2>Code is not merely a tool: it is a material</h2></header>
+<p>In traditional art, the choice of material influences the nature of the artistic investigation. A pencil, a brush, a piece of charcoal and a block of marble do not simply provide different ways of producing the same image. Each material imposes its own physical conditions, introduces different possibilities and encourages different ways of thinking.</p>
+<p>The same applies to computation. A particle system, a recursive algorithm, a fragment shader, a three-dimensional rendering engine and a cellular automaton are not merely interchangeable technical solutions. Each establishes a different relationship between the artist, the image and the process through which the image emerges.</p>
+<p>In his Process series, Casey Reas investigates the relationship between written instructions, software interpretation and visual emergence. His Software Structures project, commissioned by the Whitney Museum, establishes a dialogue with Sol LeWitt’s conceptual practice.</p>
+<figure class="plate rv n1 "><div class="pls"><a class="pl" href="https://collections.vam.ac.uk/item/O1225402" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas.jpg" alt="Casey Reas, Process 18 (Software 3)"></div><p><b>Casey Reas</b>, <em>Process 18 (Software 3)</em>, 2010<span>Victoria and Albert Museum, London</span></p></a></div></figure>
+<p>Generative art offers something extraordinary: the possibility of inventing not only the artwork but also the instrument through which it becomes possible. Sometimes, an artist must create a new rendering engine, invent a brush, develop a shader or establish an entirely different set of physical laws before the intended artistic universe can emerge. The instrument does not always exist before the artistic idea. Sometimes, the idea demands the invention of its own instrument.</p>
+<figure class="fig night wide rv" data-fig="material"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt on" data-m="0">Particles</button><button class="bt" data-m="1">Recursion</button><button class="bt" data-m="2">Cellular automaton</button><button class="bt" data-m="3">Field</button></div><figcaption><span>Fig. 7</span><div>One idea — a circle — in four materials. Each process proposes a different image, and a different way of thinking. <em>Move your finger over it: the circle follows; in Recursion your position sets the branches and the scale; in the automaton, tap to plant new growth.</em></div></figcaption></figure>
+<aside class="spread rv dark"><div class="sp-media"><a href="../../#p/allaprima"><video src="../../img/ap-r3317p.mp4" poster="../../img/ap-r3317p.jpg" autoplay muted loop playsinline preload="metadata"></video></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Alla Prima</span><h3>Building the brush, not only the picture</h3><p>For Alla Prima I wrote the painting engine itself: a ground, an underpainting, colour, glaze, varnish — each layer laid down in sequence, as a painter would. What you see is not an image being revealed; it is a painting being made.</p><dl><div><dt>Material</dt><dd>Custom painting engine</dd></div><div><dt>Shown</dt><dd>One complete painting, start to finish</dd></div></dl><div class="sp-th"><a href="../../#p/kumo"><img loading="lazy" src="../../img/kumo-u0.jpg" alt="Chista, Kumo · marbling engine"><span>Kumo · marbling engine</span></a><a href="../../#p/hanabi"><img loading="lazy" src="../../img/hanabi-n10.jpg" alt="Chista, Hanabi"><span>Hanabi</span></a></div><a class="sp-go" href="../../#p/allaprima">See the work</a></div></aside>
+<p>Learning new programming paradigms, developing custom shaders and exploring unfamiliar rendering techniques can therefore be understood as material research. However, mastering more sophisticated tools does not automatically produce more significant art. The artistic question must remain fundamental. Otherwise, the limitations of the instrument gradually become the limitations of the imagination.</p>
+<figure class="fig paper wide rv" data-fig="process"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 8</span><div>Material research as a loop: the instrument is invented in answer to a question, and its behaviour returns new questions.</div></figcaption></figure>
+<p class="srcs">Sources <a href="#R17">17</a> <a href="#R18">18</a> <a href="#R28">28</a></p>
+</section>
+<section class="sec" id="s7"><header class="sh rv"><span class="num">07<i>/ 12</i></span><h2>When a technique becomes a brand</h2></header>
+<p>One of my principal concerns about contemporary generative art, particularly within Web3, is the growing confusion between a recognizable aesthetic and an artistic worldview.</p>
+<p>An artist discovers a technique, sometimes one that has already been extensively explored in art history, implements it through code and becomes associated with it. Because that aesthetic appears unfamiliar within a relatively enclosed cultural environment, it is perceived as original. The artist then spends years producing variations of essentially the same visual formula, presenting repetition as artistic identity.</p>
+<figure class="plate rv n1 "><div class="pls"><a class="pl" href="https://www.maxhetzler.com/artists/bridget-riley/selected-works" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/riley.jpg" alt="Bridget Riley, Movement in Squares"></div><p><b>Bridget Riley</b>, <em>Movement in Squares</em>, 1961<span>Courtesy Bridget Riley Archive</span></p></a></div><figcaption class=pc>Optical interference: a visual language already explored, with full depth, decades before the blockchain.</figcaption></figure>
+<p>But being the first to introduce an aesthetic into a particular market is not the same as inventing it. A visual language may appear new within a community simply because that community is unfamiliar with its historical precedents. Geometric abstraction, optical interference, colour-field relationships, systematic repetition, controlled randomness and combinatorial structures were already subjects of extensive artistic research decades before NFTs existed.</p>
+<p>What matters is not simply whether an artist can reproduce these principles computationally, but whether their intervention contributes something meaningful to the investigation. A signature style should ideally be the consequence of an artistic journey, rather than a commercial decision made at its beginning.</p>
+<p>Today, I sometimes feel that the opposite is happening. The market discovers a recognizable formula, rewards it and consequently discourages the artist from moving beyond it. The result is a peculiar form of artistic imprisonment: the artist becomes commercially dependent on the very language they once discovered. Their most successful aesthetic becomes the boundary of their future imagination.</p>
+<figure class="fig paper wide rv" data-fig="repetition"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 9</span><div>Two kinds of repetition over six years. Above, a formula is re-coloured. Below, a single question keeps changing its form.</div></figcaption></figure>
+<p class="srcs">Sources <a href="#R09">9</a> <a href="#R26">26</a> <a href="#R20">20</a> <a href="#R23">23</a></p>
+</section>
+<section class="sec" id="s8"><header class="sh rv"><span class="num">08<i>/ 12</i></span><h2>Repetition as research versus repetition as production</h2></header>
+<p>Repetition itself is not the problem. Some of the most important artists of the twentieth century worked within remarkably restricted visual vocabularies. Josef Albers returned repeatedly to the square. Vera Molnár investigated variations of lines and geometric structures. Manfred Mohr devoted decades to mathematical relationships derived from cubes and higher-dimensional structures.</p>
+<p>But these artists demonstrate why repetition must be understood through the nature of the investigation, rather than through visual similarity alone. Mohr’s investigations evolved from geometric and combinatorial systems to higher-dimensional rotations, shaped canvases and other manifestations of mathematical structures. The apparent continuity of his visual language concealed considerable development within its underlying system.</p>
+<aside class="spread rv"><div class="sp-media"><a href="../../#p/cells"><img loading="lazy" src="../../img/tsugi-0.jpg" alt="Chista, Tsugihagi"></a></div><div class="sp-text"><span class="sp-k">In the studio &middot; Tsugihagi</span><h3>One question, asked again</h3><p>Boro began with a question about repair — cloth mended until the mending becomes the image. Tsugihagi asks the same question with a different instrument: patches joined into a new surface. The second work is not a variation of the first. It is the next question.</p><dl><div><dt>Before</dt><dd>Boro — stitch and repair</dd></div><div><dt>After</dt><dd>Tsugihagi — patchwork as structure</dd></div></dl><div class="sp-th"><a href="../../#p/boro"><img loading="lazy" src="../../img/boro-f0.jpg" alt="Chista, Boro"><span>Boro</span></a></div><a class="sp-go" href="../../#p/cells">See the work</a></div></aside>
+<p>This is an important counterargument to the idea that an artist must constantly change their visual appearance to remain innovative. An artist may spend a lifetime investigating a single question. But the investigation must remain alive.</p>
+<blockquote class="pull rv">An artist may spend a lifetime investigating a single question. But the investigation must remain alive.</blockquote>
+<p>There is also a lesson in the artistic evolution of Picasso. Before and during the emergence of Cubism, Picasso explored radically different visual languages. His Blue Period, Rose Period and investigations into the fragmentation and reconstruction of form demonstrate that artistic identity need not depend on permanent allegiance to a single aesthetic. These transformations reflected changes in the artist’s relationship with representation itself.</p>
+<figure class="plate rv n3 "><div class="pls"><a class="pl" href="https://www.artic.edu/artworks/28067/the-old-guitarist" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/guitarist.jpg" alt="Pablo Picasso, The Old Guitarist"></div><p><b>Pablo Picasso</b>, <em>The Old Guitarist</em>, 1903–04<span>The Art Institute of Chicago</span></p></a><a class="pl" href="https://www.nga.gov/artworks/46665-family-saltimbanques" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/saltimbanques.jpg" alt="Pablo Picasso, Family of Saltimbanques"></div><p><b>Pablo Picasso</b>, <em>Family of Saltimbanques</em>, 1905<span>National Gallery of Art, Washington</span></p></a><a class="pl" href="https://www.moma.org/collection/works/79766" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/picasso.jpg" alt="Pablo Picasso, Les Demoiselles d’Avignon"></div><p><b>Pablo Picasso</b>, <em>Les Demoiselles d’Avignon</em>, 1907<span>The Museum of Modern Art, New York</span></p></a></div><figcaption class=pc>Blue Period, Rose Period, Cubism — three years, three languages. An identity that does not depend on a single aesthetic.</figcaption></figure>
+<p>The problem begins when repetition ceases to be a method of investigation and becomes a substitute for it. There is a fundamental difference between exploring the possibilities of a system and exploiting its commercial success.</p>
+<p class="srcs">Sources <a href="#R16">16</a> <a href="#R29">29</a> <a href="#R19">19</a> <a href="#R20">20</a> <a href="#R21">21</a></p>
+</section>
+<section class="sec" id="s9"><header class="sh rv"><span class="num">09<i>/ 12</i></span><h2>The market as an invisible algorithm</h2></header>
+<p>Generative art is produced through algorithms. But its contemporary distribution increasingly operates through another kind of system: the market itself.</p>
+<p>Within Web3, platform visibility, collector relationships, social networks, reputation, financial incentives and speculative expectations influence which artists become visible and which remain largely undiscovered. These mechanisms are not entirely new. Traditional galleries, auction houses and art institutions have long participated in the construction of artistic reputation and economic value.</p>
+<p>Blockchain technology may make certain transactions more transparent, but transparency does not necessarily eliminate inequality, concentrated influence or preferential relationships. A 2022 study in Scientific Reports examined the importance of repeated collector investment and network structure in crypto art. A separate study of six NFT art marketplaces, using transactions through August 2022, found that the top 10% of sellers accounted for 86% of monetary sales volume and the top 10% of buyers for 92%.</p>
+<figure class="fig paper wide rv" data-fig="share"><div class="share">
+<div><div class="dots" data-p="86"></div><b>86%</b><p>of monetary sales volume went to the top 10% of sellers.</p></div>
+<div><div class="dots" data-p="92"></div><b>92%</b><p>of volume came from the top 10% of buyers.</p></div>
+</div><figcaption><span>Fig. 10</span>Six NFT art marketplaces, transactions through August 2022 (R23). Each square is one percent of total volume. Historical figures, not a current estimate.</figcaption></figure>
+<p>These figures do not demonstrate that successful artists lack artistic merit, nor do they establish that concentrated collecting is necessarily fraudulent. They do challenge the assumption that decentralized infrastructure automatically produces a decentralized cultural or economic environment.</p>
+<p>When the market rewards a particular aesthetic, artists may be encouraged to reproduce it. Collectors become familiar with that aesthetic. Platforms recognize its commercial potential and provide further visibility. A feedback loop emerges. Instead of generating new artistic possibilities, the market may generate increasingly recognizable commodities.</p>
+<figure class="fig night wide rv" data-fig="market"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 11</span><div>The market as an invisible algorithm: a loop that rewards what it already recognises.</div></figcaption></figure>
+<p>The paradox is that one of the most experimental artistic mediums in history can become commercially dependent on predictability.</p>
+<p class="srcs">Sources <a href="#R22">22</a> <a href="#R23">23</a> <a href="#R24">24</a></p>
+</section>
+<section class="sec" id="s10"><header class="sh rv"><span class="num">10<i>/ 12</i></span><h2>The illusion of infinite originality</h2></header>
+<p>The generative artist possesses an extraordinary capacity to produce variation. A single algorithm may generate hundreds, thousands or potentially millions of different images. However, numerical diversity should not be confused with artistic diversity.</p>
+<p>An enormous number of possible outputs can still belong to a limited conceptual universe. The discovery of a new seed is not necessarily the discovery of a new idea.</p>
+<p>This distinction does not invalidate long-form generative art. On the contrary, a deeply conceived long-form project can reveal relationships that could never be understood through a single image. The series itself can become the artwork. Variation becomes artistically meaningful when the underlying system deserves investigation.</p>
+<figure class="fig paper wide rv" data-fig="diversity"><div class="fwrap"><div class="cv"></div></div><div class="ctl"><button class="bt" data-a="seed">New seeds</button><button class="bt" data-a="sys">Another system</button></div><figcaption><span>Fig. 12</span><div>Numerical diversity is not artistic diversity. A new seed changes the image; a new system changes the question. <em>Tap for new seeds.</em></div></figcaption></figure>
+<p>There is also a considerable difference between a technical achievement and an artistic achievement. Discovering a sophisticated algorithm is fascinating, but the algorithm itself does not necessarily constitute an artistic proposition. Technical complexity cannot substitute for conceptual depth, visual intelligence or artistic necessity. At the same time, a mathematical discovery can itself constitute an artistic discovery when it opens a genuinely meaningful perceptual or conceptual territory.</p>
+<aside class="strip rv"><div class="st-head"><span class="sp-k">In the studio</span><h3>Six engines, six questions</h3><p>None of these is a new seed of another. Each engine was written for one body of work, and each began with a different question.</p></div><div class="st-row"><a href="../../#p/niwa"><div><img loading="lazy" src="../../img/niwa-q0.jpg" alt="Chista, Niwa"></div><b>Niwa</b><span>a layered garden</span></a><a href="../../#p/mugen"><div><img loading="lazy" src="../../img/mugen-1.jpg" alt="Chista, Mugen"></div><b>Mugen</b><span>shapes before sleep</span></a><a href="../../#p/ryuka"><div><img loading="lazy" src="../../img/ryuka-b0.jpg" alt="Chista, Ryūka"></div><b>Ryūka</b><span>dragons over ruined nature</span></a><a href="../../#p/polaroid"><div><img loading="lazy" src="../../img/polaroid-g0.jpg" alt="Chista, Polaroid"></div><b>Polaroid</b><span>travel memory as exposure</span></a><a href="../../#p/gunta"><div><img loading="lazy" src="../../img/gunta-1.jpg" alt="Chista, Gunta"></div><b>Gunta</b><span>a woven rug</span></a><a href="../../#p/mewed"><div><img loading="lazy" src="../../img/mewed-n0.jpg" alt="Chista, Mewed"></div><b>Mewed</b><span>the etched, captive bird</span></a></div></aside>
+<p>Generating thousands of images is a computational capacity. Giving those images a reason to exist is an artistic responsibility.</p>
+<p class="srcs">Sources <a href="#R14">14</a> <a href="#R15">15</a> <a href="#R17">17</a></p>
+</section>
+<section class="sec" id="s11"><header class="sh rv"><span class="num">11<i>/ 12</i></span><h2>Towards a more demanding generative art criticism</h2></header>
+<p>Contemporary generative art requires a critical vocabulary that extends beyond technological novelty and commercial performance. When encountering a generative artwork, I believe we should be asking questions about its intention, historical awareness, visual intelligence, computational necessity, material invention, generative depth, artistic evolution and cultural significance.</p>
+<p>These questions do not constitute an objective formula for determining artistic quality. Art cannot be reduced to a checklist. They are invitations to look beyond the surface of an image and the technical sophistication of its production.</p>
+<p>An algorithm can be beautiful in itself. Mathematical discovery can constitute artistic discovery. A simple geometric system can produce a profound aesthetic experience. But none of these possibilities should exempt a work from critical examination.</p>
+<p>Generative artists deserve to be discussed with the same intellectual seriousness that we bring to painting, sculpture, photography and other artistic mediums. Treating generative art as a technological novelty or a financial asset alone ultimately diminishes its cultural potential.</p>
+<div class="qs rv"><div class="q"><i>01</i><h4>Artistic intention</h4><p>What is the artist investigating?</p></div><div class="q"><i>02</i><h4>Historical awareness</h4><p>Has this territory been explored before?</p></div><div class="q"><i>03</i><h4>Visual intelligence</h4><p>How are form, space, colour and perception constructed?</p></div><div class="q"><i>04</i><h4>Computational necessity</h4><p>Why does this work need an algorithm?</p></div><div class="q"><i>05</i><h4>Material invention</h4><p>Does the process open new expressive possibilities?</p></div><div class="q"><i>06</i><h4>Generative depth</h4><p>Are the variations meaningful or merely numerical?</p></div><div class="q"><i>07</i><h4>Artistic evolution</h4><p>Does the investigation develop beyond its initial discovery?</p></div><div class="q"><i>08</i><h4>Cultural significance</h4><p>What remains when the financial context is removed?</p></div></div>
+<p class="srcs">Sources <a href="#R15">15</a> <a href="#R25">25</a> <a href="#R27">27</a></p>
+</section>
+<section class="sec coda" id="s12"><header class="sh rv"><span class="num">12<i>/ 12</i></span><h2>Beyond the algorithm</h2></header>
+<p>The future of generative art should not be measured solely by the sophistication of its algorithms, the number of its outputs or the financial value of its collections. Its greatest potential lies in its ability to invent new relationships between imagination, perception, computation and material.</p>
+<p>For me, artistic identity is not defined by the repetition of a visual signature, but by the continuity of an intellectual and artistic inquiry. That continuity does not require the artist to preserve the same colours, forms or techniques throughout their career. It requires the artist to preserve their curiosity.</p>
+<p>I would rather encounter an artist who repeatedly risks losing their recognizable aesthetic in pursuit of a new discovery than one whose imagination has become permanently dependent on a commercially successful formula.</p>
+<p>Code gives us the possibility of inventing our own brushes, materials, instruments and even the laws governing the worlds we create. Why restrict such an extraordinary medium to reproducing what has already become recognizable?</p>
+<p>A marketplace can establish a price. A community can establish a reputation. An algorithm can generate an image. But none of these alone can establish artistic significance.</p>
+<p class="final rv">The real challenge is not simply to generate new images, but to discover new ways of seeing.</p>
+</section>
+<div class="sign rv"><img class="s" src="../../sig.png" alt="Chista"><img class="k" src="../../seal.png" alt=""></div>
+</main>
+<section class="back">
+<div><h3>Works discussed</h3><ul class="works"><li><a href="https://commons.wikimedia.org/wiki/Category:Highway_and_Byways_by_Paul_Klee" target="_blank" rel="noopener"><b>Paul Klee</b><em>Highway and Byways</em><span>1929</span></a></li><li><a href="https://zkm.de/en/artworks/hommage-a-paul-klee-nr-2" target="_blank" rel="noopener"><b>Frieder Nake</b><em>Hommage à Paul Klee Nr. 2</em><span>1965</span></a></li><li><a href="https://archive.studiointernational.com/SICS1968/StudioInternationalCyberneticSerendipity-1968.html" target="_blank" rel="noopener"><b>Jasia Reichardt (ed.)</b><em>Cybernetic Serendipity: The Computer and the Arts</em><span>1968</span></a></li><li><a href="https://www.lacma.org/art/exhibition/coded-art-enters-computer-age-1952-1982" target="_blank" rel="noopener"><b>Leslie Jones (ed.)</b><em>Coded: Art Enters the Computer Age, 1952–1982</em><span>2023</span></a></li><li><a href="https://www.moma.org/collection/works/105479" target="_blank" rel="noopener"><b>François Morellet</b><em>Random Distribution of 40,000 Squares</em><span>1960</span></a></li><li><a href="https://massmoca.org/event/walldrawing86/" target="_blank" rel="noopener"><b>Sol LeWitt</b><em>Wall Drawing 86</em><span>1971</span></a></li><li><a href="https://www.themorgan.org/drawings/item/405692" target="_blank" rel="noopener"><b>Vera Molnár</b><em>Interruptions</em><span>1968</span></a></li><li><a href="https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/" target="_blank" rel="noopener"><b>Josef Albers</b><em>Interaction of Color</em><span>1963</span></a></li><li><a href="https://reas.com/process" target="_blank" rel="noopener"><b>Casey Reas</b><em>Process series</em><span>2005</span></a></li><li><a href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener"><b>Manfred Mohr</b><em>Une esthétique programmée</em><span>1971</span></a></li><li><a href="https://www.moma.org/collection/works/79766" target="_blank" rel="noopener"><b>Pablo Picasso</b><em>Les Demoiselles d’Avignon</em><span>1907</span></a></li><li><a href="https://whitney.org/exhibitions/harold-cohen-aaron" target="_blank" rel="noopener"><b>Harold Cohen</b><em>AARON exhibition</em><span>2024</span></a></li><li><a href="https://infiniteimages.toledomuseum.org/" target="_blank" rel="noopener"><b>Toledo Museum of Art</b><em>Infinite Images: The Art of Algorithms</em><span>2025</span></a></li><li><a href="https://www.maxhetzler.com/artists/bridget-riley/selected-works" target="_blank" rel="noopener"><b>Bridget Riley</b><em>Movement in Squares</em><span>1961</span></a></li><li><a href="https://www.artic.edu/artworks/28067/the-old-guitarist" target="_blank" rel="noopener"><b>Pablo Picasso</b><em>The Old Guitarist</em><span>1903–04</span></a></li><li><a href="https://spalterdigital.com/artworks/953" target="_blank" rel="noopener"><b>Georg Nees</b><em>Schotter</em><span>1968</span></a></li><li><a href="https://www.nga.gov/artworks/46665-family-saltimbanques" target="_blank" rel="noopener"><b>Pablo Picasso</b><em>Family of Saltimbanques</em><span>1905</span></a></li></ul><p class="note">Images of works by other artists are reproduced for criticism and study, with links to their holding institutions. Every other figure in this essay is drawn live in your browser, written for this text as a study of the principle being discussed.</p></div>
+<div><h3>Sources</h3><ol class="refs"><li id="R01"><span>1</span><a href="https://commons.wikimedia.org/wiki/Category:Highway_and_Byways_by_Paul_Klee" target="_blank" rel="noopener">Paul Klee, Highway and Byways (1929) — Wikimedia Commons</a></li><li id="R02"><span>2</span><a href="https://zkm.de/en/artworks/hommage-a-paul-klee-nr-2" target="_blank" rel="noopener">Frieder Nake, Hommage à Paul Klee Nr. 2 (1965) — ZKM</a></li><li id="R03"><span>3</span><a href="https://gazelliarthouse.com/exhibitions/143/works/artworks-8175-frieder-nake-hommage-a-paul-klee-13-9-65-nr.2-1965/" target="_blank" rel="noopener">Frieder Nake — artist account of the Klee connection, Gazelli Art House</a></li><li id="R04"><span>4</span><a href="https://archive.studiointernational.com/SICS1968/StudioInternationalCyberneticSerendipity-1968.html" target="_blank" rel="noopener">Jasia Reichardt (ed.), Cybernetic Serendipity: The Computer and the Arts (1968)</a></li><li id="R05"><span>5</span><a href="https://www.lacma.org/art/exhibition/coded-art-enters-computer-age-1952-1982" target="_blank" rel="noopener">LACMA, Coded: Art Enters the Computer Age, 1952–1982 (2023)</a></li><li id="R06"><span>6</span><a href="https://whitney.org/exhibitions/harold-cohen-aaron" target="_blank" rel="noopener">Whitney Museum, Harold Cohen: AARON (2024)</a></li><li id="R07"><span>7</span><a href="https://www.centrepompidou.fr/fr/programme/agenda/evenement/PA7jRZ5" target="_blank" rel="noopener">Centre Pompidou, Vera Molnár: Parler à l’œil (2024)</a></li><li id="R08"><span>8</span><a href="https://infiniteimages.toledomuseum.org/" target="_blank" rel="noopener">Toledo Museum of Art, Infinite Images: The Art of Algorithms (2025)</a></li><li id="R09"><span>9</span><a href="https://www.guggenheim.org/publication/systemic-painting" target="_blank" rel="noopener">Lawrence Alloway, Systemic Painting (1966), Guggenheim</a></li><li id="R10"><span>10</span><a href="https://www.metmuseum.org/art/collection/search/818890" target="_blank" rel="noopener">Paul Klee, Pedagogical Sketchbook (1925), Metropolitan Museum</a></li><li id="R11"><span>11</span><a href="https://www.moma.org/collection/works/105479" target="_blank" rel="noopener">François Morellet, Random Distribution of 40,000 Squares (1960), MoMA</a></li><li id="R12"><span>12</span><a href="https://massmoca.org/event/walldrawing86/" target="_blank" rel="noopener">Sol LeWitt, Wall Drawing 86 (1970), MASS MoCA</a></li><li id="R13"><span>13</span><a href="https://www.themorgan.org/drawings/item/405692" target="_blank" rel="noopener">Vera Molnár, Interruptions (1968), Morgan Library &amp; Museum</a></li><li id="R14"><span>14</span><a href="https://www.generativeart.com/on/cic/papersGA2003/a22.htm" target="_blank" rel="noopener">Philip Galanter, What Is Generative Art? (2003)</a></li><li id="R15"><span>15</span><a href="https://doi.org/10.1080/14626260902867915" target="_blank" rel="noopener">Margaret A. Boden and Ernest A. Edmonds, What Is Generative Art? (2009)</a></li><li id="R16"><span>16</span><a href="https://yalebooks.yale.edu/book/9780300179354/interaction-of-color/" target="_blank" rel="noopener">Josef Albers, Interaction of Color (1963), Yale University Press</a></li><li id="R17"><span>17</span><a href="https://reas.com/process" target="_blank" rel="noopener">Casey Reas, Process series</a></li><li id="R18"><span>18</span><a href="https://artport.whitney.org/commissions/softwarestructures/" target="_blank" rel="noopener">Casey Reas, Software Structures (2004), Whitney Artport</a></li><li id="R19"><span>19</span><a href="https://emohr.com/paris-1971/catalog/layoutcatalog71.html" target="_blank" rel="noopener">Manfred Mohr, Une esthétique programmée (1971), original exhibition catalogue</a></li><li id="R20"><span>20</span><a href="https://www.emohr.com/from_my_archives.html" target="_blank" rel="noopener">Manfred Mohr, artist archives</a></li><li id="R21"><span>21</span><a href="https://www.moma.org/collection/works/79766" target="_blank" rel="noopener">Picasso, Les Demoiselles d’Avignon (1907), MoMA</a></li><li id="R22"><span>22</span><a href="https://doi.org/10.1038/s41598-022-05146-6" target="_blank" rel="noopener">Vasan et al., Quantifying NFT-driven networks in crypto art (2022), Scientific Reports</a></li><li id="R23"><span>23</span><a href="https://doi.org/10.3389/fbloc.2022.1073499" target="_blank" rel="noopener">Seller-buyer networks in NFT art are driven by preferential ties (2023), Frontiers in Blockchain</a></li><li id="R24"><span>24</span><a href="https://doi.org/10.1038/s41598-021-00053-8" target="_blank" rel="noopener">Nadini et al., Mapping the NFT revolution (2021), Scientific Reports</a></li><li id="R25"><span>25</span><a href="https://www.bloomsbury.com/uk/when-the-machine-made-art-9781623562724/" target="_blank" rel="noopener">Grant D. Taylor, When the Machine Made Art (2014), Bloomsbury</a></li><li id="R26"><span>26</span><a href="https://zkm.de/en/publications/a-little-known-story-about-a-movement-a-magazine-and-the-computers-arrival-in-art" target="_blank" rel="noopener">Margit Rosen (ed.), A Little-Known Story about a Movement, a Magazine, and the Computer’s Arrival in Art (2011), ZKM / MIT Press</a></li><li id="R27"><span>27</span><a href="https://www.thamesandhudson.com/products/digital-art-world-of-art-2" target="_blank" rel="noopener">Christiane Paul, Digital Art, 4th ed. (2023), Thames &amp; Hudson</a></li><li id="R28"><span>28</span><a href="https://reas.com/publications" target="_blank" rel="noopener">Casey Reas, Chandler McWilliams and LUST, Form+Code in Design, Art, and Architecture (2010)</a></li><li id="R29"><span>29</span><a href="https://dam.org/museum/artists_ui/artists/molnar-vera/" target="_blank" rel="noopener">Digital Art Museum, Vera Molnár — works and interviews</a></li><li id="R30"><span>30</span><a href="https://dam.org/museum/essays_ui/essays/frieder-nake-interview-lines-fiction/" target="_blank" rel="noopener">Digital Art Museum, Frieder Nake — interview</a></li></ol></div>
+</section>
+<footer><a href="../">Writing</a> · <a href="../../">chista.design</a></footer>
+<script>(() => {
+'use strict';
+const PAPER = '#F5F2EC', INK = '#1B1917', RED = '#B0322A', NIGHT = '#0E0D0C', NINK = '#EDE7DD', MUTE = '#9C9285';
+const PAL = ['#B0322A', '#D9A441', '#2E3A6B', '#2F7F7A', '#E3A9A0', '#1B1917', '#6E8B5E', '#C96A2B'];
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+
+/* seeded random */
+function rng(s) { s = s >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function noise1(seed) { const r = rng(seed), g = []; for (let i = 0; i < 256; i++) g.push(r() * 2 - 1); return x => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return g[i & 255] * (1 - u) + g[(i + 1) & 255] * u; }; }
+
+/* canvas figure scaffolding: sizes to its box, runs only while visible */
+function canvasFig(el, opts) {
+  const cv = document.createElement('canvas'); el.appendChild(cv); if (opts.aspect) el.style.aspectRatio = 'auto';
+  const cx = cv.getContext('2d');
+  const st = { w: 0, h: 0, t: 0, vis: false, raf: 0, last: 0, cv, cx };
+  function size() {
+    const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const w = Math.max(10, Math.round(r.width)), h = Math.max(10, Math.round(opts.aspect ? r.width / opts.aspect(r.width) : r.height));
+    if (w === st.w && h === st.h) return;
+    st.w = w; st.h = h; cv.width = w * d; cv.height = h * d; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    cx.setTransform(d, 0, 0, d, 0, 0); opts.resize && opts.resize(st); if (!st.vis || RM || !opts.loop) opts.draw(st, 0);
+  }
+  function loop(ts) {
+    const dt = st.last ? Math.min(.05, (ts - st.last) / 1000) : 0; st.last = ts; st.t += dt;
+    opts.draw(st, dt); st.raf = requestAnimationFrame(loop);
+  }
+  st.redraw = () => opts.draw(st, 0);
+  st.kick = () => { if (!st.raf && (RM || !opts.loop)) opts.draw(st, 0); };
+  new ResizeObserver(size).observe(el);
+  new IntersectionObserver(es => es.forEach(e => {
+    st.vis = e.isIntersecting;
+    if (st.vis && opts.loop && !RM && !st.raf) { st.last = 0; st.raf = requestAnimationFrame(loop); }
+    if (!st.vis && st.raf) { cancelAnimationFrame(st.raf); st.raf = 0; }
+    if (st.vis && opts.onShow) opts.onShow(st);
+  }), { rootMargin: '120px' }).observe(el);
+  size();
+  return st;
+}
+const $ = (s, r = document) => r.querySelector(s);
+/* pointer: position in element space, works with finger and mouse */
+function ptr(el) {
+  const p = { x: 0, y: 0, in: false, down: false, dx: 0, dy: 0, taps: [] };
+  const loc = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  el.addEventListener('pointerdown', e => { [p.x, p.y] = loc(e); p.down = p.in = true; p.taps.push([p.x, p.y]); });
+  el.addEventListener('pointermove', e => { const [x, y] = loc(e); if (p.down) { p.dx += x - p.x; p.dy += y - p.y; } p.x = x; p.y = y; p.in = true; });
+  addEventListener('pointerup', () => { p.down = false; });
+  el.addEventListener('pointercancel', () => { p.down = false; p.in = false; });
+  el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') p.in = false; });
+  return p;
+}
+
+
+/* ---------- HERO: a line that learns to draw ---------- */
+function hero(el) {
+  const N = 120; let lines = [];
+  const nz = noise1(7), nz2 = noise1(19);
+  canvasFig(el, {
+    loop: true,
+    resize(s) { lines = []; for (let i = 0; i < N; i++) lines.push({ y: i / (N - 1), ph: i * .07 }); },
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const m = Math.min(w, h) * .08;
+      for (let i = 0; i < N; i++) {
+        const L = lines[i], k = i / (N - 1);
+        const chaos = Math.pow(Math.max(0, Math.sin(t * .18 + k * 2.2)), 3);
+        cx.beginPath();
+        const steps = 120;
+        for (let j = 0; j <= steps; j++) {
+          const u = j / steps, x = m + u * (w - 2 * m);
+          const a = nz(u * 4 + k * 3 + t * .15) * .5 + nz2(u * 11 - t * .2 + i) * .5;
+          const y = m + k * (h - 2 * m) + a * chaos * h * .09 + Math.sin(u * 9 + k * 5) * chaos * 3;
+          j ? cx.lineTo(x, y) : cx.moveTo(x, y);
+        }
+        const red = i === 61;
+        cx.strokeStyle = red ? RED : INK; cx.globalAlpha = red ? .95 : .18 + .5 * chaos;
+        cx.lineWidth = red ? 1.6 : .8; cx.stroke();
+      }
+      cx.globalAlpha = 1;
+    }
+  });
+}
+
+/* ---------- FIG: order ↔ disorder ---------- */
+function orderFig(el) {
+  const box = $('.cv', el), rg = $('input', el), out = $('.val', el);
+  let auto = true, amt = .25, lens = 0; const P = ptr(box);
+  const R = rng(4242), J = []; for (let i = 0; i < 4000; i++) J.push([R(), R(), R(), R()]);
+  const s = canvasFig(box, {
+    loop: true,
+    draw(s) {
+      const { cx, w, h, t } = s;
+      if (auto && !RM) { amt = .5 - .5 * Math.cos(t * .35); rg.value = Math.round(amt * 100); }
+      out.textContent = amt < .15 ? 'order' : amt > .8 ? 'disorder' : 'between';
+      cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
+      const n = w < 520 ? 22 : 34, cell = Math.min(w, h * 1.6) / n, rows = Math.floor(h / cell) - 2, cols = n;
+      const ox = (w - cols * cell) / 2, oy = (h - rows * cell) / 2;
+      lens += ((P.in ? 1 : 0) - lens) * .08;
+      cx.lineCap = 'round';
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const j = J[(r * cols + c) % J.length];
+        const gx = ox + (c + .5) * cell, gy = oy + (r + .5) * cell, dd = Math.hypot(gx - P.x, gy - P.y) / (Math.min(w, h) * .22);
+        const k = lens * Math.exp(-dd * dd), amtS = amt; amt = amt > .6 ? amt * (1 - k) : amt + k * (1 - amt);
+        const cxx = ox + (c + .5) * cell + (j[0] - .5) * cell * amt * .9;
+        const cyy = oy + (r + .5) * cell + (j[1] - .5) * cell * amt * .9;
+        const a = (j[2] - .5) * Math.PI * amt * 1.2 + Math.PI / 4;
+        const L = cell * .48;
+        if (j[3] < amt * .22) { amt = amtS; continue; }
+        cx.strokeStyle = j[3] > 1 - amt * .05 ? RED : NINK; cx.globalAlpha = .9; cx.lineWidth = Math.max(1, cell * .07);
+        cx.beginPath(); cx.moveTo(cxx - Math.cos(a) * L, cyy - Math.sin(a) * L); cx.lineTo(cxx + Math.cos(a) * L, cyy + Math.sin(a) * L); cx.stroke();
+        amt = amtS;
+      }
+      cx.globalAlpha = 1;
+    }
+  });
+  rg.addEventListener('input', () => { auto = false; amt = rg.value / 100; s.redraw(); });
+}
+
+/* ---------- FIG: timeline ---------- */
+function timeline(el) {
+  const D = [
+    [1925, 'Paul Klee', 'Pedagogical Sketchbook — visual elements taught as forces and relations.'],
+    [1959, 'Vera Molnár', 'Works with an “imaginary machine”: procedures by hand, before any computer.'],
+    [1960, 'François Morellet', 'Digits from a telephone directory decide where colour falls.'],
+    [1965, 'First computer-art exhibitions', 'Nake, Nees and Noll show plotter drawings in Stuttgart and New York.'],
+    [1966, 'Systemic Painting', 'Guggenheim, New York — formal systems at the centre of painting.'],
+    [1968, 'Cybernetic Serendipity', 'ICA, London — artists, engineers and musicians in one room.'],
+    [1970, 'Sol LeWitt', 'Wall Drawing 86 is conceived as instructions; the hand can be delegated.'],
+    [1973, 'Harold Cohen', 'Begins AARON, a program that draws.'],
+    [2003, 'Philip Galanter', '“What is Generative Art?” — the autonomous system as the defining idea.'],
+    [2004, 'Casey Reas', 'Software Structures, Whitney Artport — a dialogue with LeWitt.'],
+    [2021, 'NFT markets', 'Long-form generative series meet a speculative market.'],
+    [2023, 'Coded, LACMA', 'Museums begin to write the longer history.'],
+    [2024, 'AARON · Molnár', 'Whitney and Centre Pompidou retrospectives.'],
+    [2025, 'Infinite Images', 'Toledo Museum of Art — the art of algorithms.']
+  ];
+  const y0 = 1920, y1 = 2030;
+  const wrap = document.createElement('div'); wrap.className = 'tl';
+  wrap.innerHTML = `<div class="tl-axis"><i></i></div>` + D.map(([y, a, b], i) => `<div class="tl-it${y > 2020 ? ' late' : ''}" style="--p:${(i / (D.length - 1) * 100).toFixed(2)}%;--i:${i}"><span class="tl-dot"></span><b>${y}</b><em>${a}</em><p>${b}</p></div>`).join('');
+  el.appendChild(wrap);
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) wrap.classList.add('on'); }), { threshold: .2 }).observe(wrap);
+}
+
+/* ---------- FIG: four kinds of knowledge (Venn) ---------- */
+function venn(el) {
+  const box = $('.cv', el), cap = $('.vcap', el);
+  const C = [
+    ['Visual intelligence', 'form · perception', '#B0322A', 'Years of drawing and looking: a memory of how forms, rhythm, space and colour behave.'],
+    ['Computation', 'rules · systems', '#2E3A6B', 'The capacity to state a process precisely enough that it can run without you.'],
+    ['Concept', 'meaning · inquiry', '#D9A441', 'The question the work is asking — the reason it exists at all.'],
+    ['Material research', 'medium · process', '#2F7F7A', 'Inventing the brush, the paper, the physics: the instrument itself.']
+  ];
+  let hot = -1, hp = [0, 0, 0, 0], drag = -1;
+  const s = canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? .95 : 1.9,
+    draw(s, dt) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const R = Math.min(w, h) * .27, cxm = w / 2, cym = h / 2, off = R * .62;
+      cx.globalCompositeOperation = 'multiply';
+      for (let i = 0; i < 4; i++) {
+        if (drag !== i && C[i].ox) { C[i].ox *= .985; C[i].oy *= .985; }
+        hp[i] += ((hot === i ? 1 : 0) - hp[i]) * Math.min(1, dt * 6 || 1);
+        const a = i * TAU / 4 - Math.PI / 4 + Math.sin(t * .3 + i) * .05;
+        const r = R * (1 + hp[i] * .08) * (1 + .02 * Math.sin(t * .7 + i * 2));
+        const x = cxm + Math.cos(a) * off + (C[i].ox || 0), y = cym + Math.sin(a) * off + (C[i].oy || 0);
+        const g = cx.createRadialGradient(x, y, r * .1, x, y, r);
+        g.addColorStop(0, C[i][2] + (hot < 0 || hot === i ? '88' : '33')); g.addColorStop(1, C[i][2] + (hot < 0 || hot === i ? '55' : '22'));
+        cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.fill();
+        C[i].pos = [x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, x, y, r];
+      }
+      cx.globalCompositeOperation = 'source-over';
+      const fs = Math.max(13, Math.min(22, w / 34));
+      cx.textAlign = 'center';
+      for (let i = 0; i < 4; i++) {
+        const [x, y] = C[i].pos;
+        cx.fillStyle = INK; cx.font = `400 ${fs}px "Inter Tight", sans-serif`; cx.fillText(C[i][0], x, y);
+        cx.fillStyle = '#4B443D'; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.fillText(C[i][1].toUpperCase(), x, y + fs * .9);
+      }
+      const pulse = 1 + .06 * Math.sin(t * 1.6);
+      cx.fillStyle = PAPER; cx.beginPath(); cx.arc(cxm, cym, R * .2 * pulse, 0, TAU); cx.fill();
+      cx.strokeStyle = RED; cx.lineWidth = 1; cx.stroke();
+      cx.fillStyle = RED; cx.font = `500 ${fs * .5}px "IBM Plex Mono", monospace`;
+      cx.fillText('ARTISTIC', cxm, cym - 1); cx.fillText('DISCOVERY', cxm, cym + fs * .6);
+    }
+  });
+  function pick(e) {
+    const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 1e9;
+    C.forEach((c, i) => { if (!c.pos) return; const d = Math.hypot(x - c.pos[2], y - c.pos[3]); if (d < c.pos[4] && d < bd) { bd = d; best = i; } });
+    return best;
+  }
+  let lx = 0, ly = 0;
+  box.addEventListener('pointerdown', e => { drag = pick(e); lx = e.clientX; ly = e.clientY; if (drag >= 0) { hot = drag; cap.textContent = C[drag][3]; } });
+  addEventListener('pointermove', e => { if (drag < 0) return; const c = C[drag]; c.ox = (c.ox || 0) + e.clientX - lx; c.oy = (c.oy || 0) + e.clientY - ly; lx = e.clientX; ly = e.clientY; s.kick(); });
+  addEventListener('pointerup', () => { drag = -1; });
+  box.addEventListener('dblclick', () => { C.forEach(c => { c.ox = c.oy = 0; }); s.kick(); });
+  box.addEventListener('pointermove', e => { if (drag >= 0) return; const p = pick(e); if (p !== hot) { hot = p; cap.textContent = p < 0 ? cap.dataset.d : C[p][3]; s.kick(); } });
+  box.addEventListener('pointerleave', () => { hot = -1; cap.textContent = cap.dataset.d; s.kick(); });
+  box.addEventListener('click', e => { const p = pick(e); hot = p === hot ? -1 : p; cap.textContent = hot < 0 ? cap.dataset.d : C[hot][3]; s.kick(); });
+}
+
+/* ---------- FIG: algorithms before software (three instructions) ---------- */
+const PI_DIGITS = '14159265358979323846264338327950288419716939937510582097494459230781640628620899862803482534211706798214808651328230664709384460955058223172535940812848111745028410270193852110555964462294895493038196442881097566593344612847564823378678316527120190914564856692346034861045432664821339360726024914127372458700660631558817488152092096282925409171536436789259036001133053054882046652138414695194151160943305727036575959195309218611738193261179310511854807446237996274956735188575272489122793818301194912';
+function chanceFig(el) {
+  const box = $('.cv', el), btn = $('button', el); let off = 0, start = 0;
+  const s = canvasFig(box, {
+    loop: true, aspect: () => 1,
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const n = 18, m = w * .08, c = (w - 2 * m) / n, shown = RM ? n * n : Math.min(n * n, Math.floor((t - start) * 60));
+      cx.font = `${c * .42}px "IBM Plex Mono", monospace`; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+      for (let i = 0; i < n * n; i++) {
+        const d = +PI_DIGITS[(i + off) % PI_DIGITS.length], x = m + (i % n) * c, y = m + Math.floor(i / n) * c;
+        if (i < shown) { if (d % 2) { cx.fillStyle = d === 1 || d === 7 ? RED : INK; cx.fillRect(x + .5, y + .5, c - 1, c - 1); } }
+        else if (i < shown + 18) { cx.fillStyle = '#8A8076'; cx.fillText(d, x + c / 2, y + c / 2 + 1); }
+      }
+      cx.strokeStyle = '#1B191733'; cx.strokeRect(m, m, n * c, n * c);
+    }
+  });
+  btn.addEventListener('click', () => { off = (off + 324) % PI_DIGITS.length; start = s.t; s.kick(); });
+}
+function instructionFig(el) {
+  const box = $('.cv', el), btn = $('button', el); let seed = 3, paths = [], start = 0;
+  function plan(w, h) {
+    const R = rng(seed * 977), out = []; const n = 7;
+    for (let k = 0; k < n; k++) {
+      const pts = []; let x = w * (.1 + R() * .8), y = h * (.1 + R() * .8), a = R() * TAU;
+      const len = 160 + R() * 160;
+      for (let i = 0; i < len; i++) { a += (R() - .5) * .35 + Math.sin(i * .05 + k) * .04; x += Math.cos(a) * 2.2; y += Math.sin(a) * 2.2;
+        if (x < w * .06 || x > w * .94) a = Math.PI - a; if (y < h * .06 || y > h * .94) a = -a; pts.push([x, y]); }
+      out.push(pts);
+    }
+    return out;
+  }
+  const s = canvasFig(box, {
+    loop: true, aspect: () => 1,
+    resize(s) { paths = plan(s.w, s.h); },
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const p = RM ? 1e9 : (t - start) * 220; let used = 0;
+      cx.lineCap = 'round'; cx.lineJoin = 'round';
+      paths.forEach((P, k) => {
+        const upto = Math.max(0, Math.min(P.length, p - used)); used += P.length;
+        if (upto < 2) return;
+        cx.beginPath(); for (let i = 0; i < upto; i++) i ? cx.lineTo(P[i][0], P[i][1]) : cx.moveTo(P[i][0], P[i][1]);
+        cx.strokeStyle = k === 0 ? RED : INK; cx.lineWidth = k === 0 ? 1.6 : 1.1; cx.globalAlpha = .85; cx.stroke();
+        if (upto < P.length) { const q = P[Math.floor(upto) - 1]; cx.globalAlpha = 1; cx.fillStyle = RED; cx.beginPath(); cx.arc(q[0], q[1], 3, 0, TAU); cx.fill(); }
+      });
+      cx.globalAlpha = 1;
+    }
+  });
+  btn.addEventListener('click', () => { seed++; paths = plan(s.w, s.h); start = s.t; s.kick(); });
+  box.addEventListener('pointerdown', e => {
+    const r = box.getBoundingClientRect(); let x = e.clientX - r.left, y = e.clientY - r.top, a = Math.random() * TAU; const pts = [];
+    for (let i = 0; i < 260; i++) { a += (Math.random() - .5) * .35; x += Math.cos(a) * 2.2; y += Math.sin(a) * 2.2; if (x < s.w * .04 || x > s.w * .96) a = Math.PI - a; if (y < s.h * .04 || y > s.h * .96) a = -a; pts.push([x, y]); }
+    const done = paths.reduce((n, P) => n + P.length, 0); start = s.t - done / 220; paths.push(pts); s.kick();
+  });
+}
+function interruptFig(el) {
+  const box = $('.cv', el), rg = $('input', el); let amt = .35, seed = 11; const cuts = [];
+  const s = canvasFig(box, {
+    loop: false, aspect: () => 1,
+    draw(s) {
+      const { cx, w, h } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const R = rng(seed), nz = noise1(seed), n = 26, m = w * .08, c = (w - 2 * m) / n;
+      cx.lineCap = 'butt'; cx.strokeStyle = INK; cx.lineWidth = Math.max(1, c * .07);
+      for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) {
+        const hole = nz(q * .35 + r * .9) + nz(r * .3 - q * .7 + 40);
+        const a = Math.PI / 2 + (R() - .5) * Math.PI * amt * 1.6; const keep = hole < 1.2 - amt * 1.4;
+        R();
+        if (!keep) continue;
+        const x = m + (q + .5) * c, y = m + (r + .5) * c, L = c * .62;
+        if (cuts.some(([u, v]) => (u - x) ** 2 + (v - y) ** 2 < (c * 1.6) ** 2)) continue;
+        cx.beginPath(); cx.moveTo(x - Math.cos(a) * L, y - Math.sin(a) * L); cx.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); cx.stroke();
+      }
+    }
+  });
+  rg.addEventListener('input', () => { amt = rg.value / 100; s.redraw(); });
+  let dn = false; const at = e => { const r = box.getBoundingClientRect(); cuts.push([e.clientX - r.left, e.clientY - r.top]); s.redraw(); };
+  box.addEventListener('pointerdown', e => { dn = true; at(e); }); box.addEventListener('pointermove', e => { if (dn) at(e); }); addEventListener('pointerup', () => { dn = false; });
+  box.addEventListener('dblclick', () => { cuts.length = 0; s.redraw(); });
+}
+
+/* ---------- FIG: colour relativity ---------- */
+function colourFig(el) {
+  const box = $('.cv', el), hue = $('input', el), tog = $('button', el); let H = 28, reveal = 0, target = 0;
+  const s = canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? .75 : 1.9,
+    draw(s, dt) {
+      const { cx, w, h } = s; reveal += (target - reveal) * Math.min(1, (dt || 1) * 5);
+      const mid = `hsl(${H},38%,52%)`;
+      const L = `hsl(${(H + 180) % 360},55%,22%)`, Rr = `hsl(${(H + 20) % 360},70%,80%)`;
+      cx.fillStyle = L; cx.fillRect(0, 0, w / 2, h); cx.fillStyle = Rr; cx.fillRect(w / 2, 0, w / 2, h);
+      const sz = Math.min(w / 2, h) * .34;
+      const yy = h / 2 - sz / 2;
+      cx.fillStyle = mid; cx.fillRect(w / 4 - sz / 2, yy, sz, sz); cx.fillRect(3 * w / 4 - sz / 2, yy, sz, sz);
+      if (reveal > .01) {
+        const bw = sz * .26;
+        cx.globalAlpha = reveal; cx.fillStyle = mid; cx.fillRect(w / 4, h / 2 - bw / 2, w / 2 * reveal, bw); cx.globalAlpha = 1;
+      }
+    }
+  });
+  hue.addEventListener('input', () => { H = +hue.value; s.kick(); });
+  let hx = null; box.addEventListener('pointerdown', e => { hx = e.clientX; }); addEventListener('pointerup', () => { hx = null; });
+  box.addEventListener('pointermove', e => { if (hx === null) return; H = ((H + (e.clientX - hx) * .6) % 360 + 360) % 360; hx = e.clientX; hue.value = Math.round(H); s.kick(); });
+  tog.addEventListener('click', () => { target = target ? 0 : 1; tog.textContent = target ? 'Separate them' : 'Join the two squares'; s.kick(); if (RM) { reveal = target; s.redraw(); } });
+}
+
+/* ---------- FIG: hypercube ---------- */
+function hyperFig(el) {
+  const box = $('.cv', el), btns = el.querySelectorAll('button[data-m]'); let mode = 0;
+  const V = []; for (let i = 0; i < 16; i++) V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1, i & 8 ? 1 : -1]);
+  const E = []; for (let i = 0; i < 16; i++) for (let b = 0; b < 4; b++) { const j = i ^ (1 << b); if (j > i) E.push([i, j, b]); }
+  const R = rng(5), sub = E.map(() => R() < .55); const Q = ptr(box); let ua = 0, ub = 0;
+  const s = canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? 1 : 1.9,
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
+      ua += Q.dx * .01; ub += Q.dy * .01; Q.dx = Q.dy = 0; const a = t * .45 + ua, b = t * .31 + ub, c = t * .17;
+      const P = V.map(v => {
+        let [x, y, z, q] = v;
+        [x, q] = [x * Math.cos(a) - q * Math.sin(a), x * Math.sin(a) + q * Math.cos(a)];
+        [y, z] = [y * Math.cos(b) - z * Math.sin(b), y * Math.sin(b) + z * Math.cos(b)];
+        [z, q] = [z * Math.cos(c) - q * Math.sin(c), z * Math.sin(c) + q * Math.cos(c)];
+        const k4 = 2.6 / (3.2 - q); x *= k4; y *= k4; z *= k4;
+        const k3 = 3.4 / (4.6 - z); return [w / 2 + x * k3 * Math.min(w, h) * .25, h / 2 + y * k3 * Math.min(w, h) * .25, q];
+      });
+      cx.lineCap = 'round';
+      E.forEach(([i, j, bit], k) => {
+        if (mode === 1 && !sub[k]) return;
+        cx.strokeStyle = mode === 2 ? PAL[bit] === INK ? NINK : ['#E46A5E', '#D9A441', '#7C8BD6', '#56B3AC'][bit] : NINK;
+        cx.globalAlpha = mode === 0 ? .35 + .3 * ((P[i][2] + P[j][2]) / 4 + .5) : .9; cx.lineWidth = mode === 1 ? 2 : 1.2;
+        cx.beginPath(); cx.moveTo(P[i][0], P[i][1]); cx.lineTo(P[j][0], P[j][1]); cx.stroke();
+      });
+      cx.globalAlpha = 1;
+    }
+  });
+  btns.forEach(b => b.addEventListener('click', () => { mode = +b.dataset.m; btns.forEach(x => x.classList.toggle('on', x === b)); s.kick(); }));
+}
+
+/* ---------- FIG: one idea, four materials ---------- */
+function materialFig(el) {
+  const box = $('.cv', el), btns = el.querySelectorAll('button[data-m]'); let mode = 0, parts = [], ca = null, caRow = 0, seedAt = null, fx = null, fy = null; const P = ptr(box);
+  function reset(s) {
+    const R = rng(9); parts = []; for (let i = 0; i < 900; i++) { const a = R() * TAU, r = Math.sqrt(R()); parts.push({ x: s.w / 2 + Math.cos(a) * r * s.w * .6, y: s.h / 2 + Math.sin(a) * r * s.h * .6, vx: 0, vy: 0, a: R() * TAU, c: R() }); }
+    ca = null; caRow = 0;
+  }
+  const s = canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? 1 : 1.9,
+    resize: reset,
+    draw(s, dt) {
+      const { cx, w, h, t } = s, Rr = Math.min(w, h) * .33;
+      if (fx === null) { fx = w / 2; fy = h / 2; }
+      const tx = P.in && mode !== 1 ? P.x : w / 2, ty = P.in && mode !== 1 ? P.y : h / 2; fx += (tx - fx) * .06; fy += (ty - fy) * .06;
+      const X = fx, Y = fy;
+      if (mode === 0) { /* particles settle into the circle */
+        cx.fillStyle = 'rgba(14,13,12,.22)'; cx.fillRect(0, 0, w, h);
+        for (const p of parts) {
+          const dx = p.x - X, dy = p.y - Y, d = Math.hypot(dx, dy) || 1, f = (Rr - d) * .002;
+          p.vx += dx / d * f - dy / d * .03; p.vy += dy / d * f + dx / d * .03; p.vx *= .96; p.vy *= .96; p.x += p.vx * 60 * (dt || .016); p.y += p.vy * 60 * (dt || .016);
+          cx.fillStyle = p.c < .08 ? '#E46A5E' : NINK; cx.fillRect(p.x, p.y, 1.6, 1.6);
+        }
+      } else if (mode === 1) { /* recursion: circle of circles */
+        cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
+        const depth = 1 + Math.floor((t * .8) % 5);
+        cx.strokeStyle = NINK; cx.lineWidth = .9;
+        const X0 = w / 2, Y0 = h / 2; (function rec(x, y, r, d) {
+          cx.globalAlpha = .25 + .15 * d; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.stroke(); if (d >= depth || r < 3) return;
+          const n = P.in ? 3 + Math.round(P.x / w * 6) : 6, k = P.in ? .22 + P.y / h * .3 : .33;
+          for (let i = 0; i < n; i++) { const a = i * TAU / n + d * .3 + t * .05; rec(x + Math.cos(a) * r * (1 - k), y + Math.sin(a) * r * (1 - k), r * k, d + 1); }
+        })(X0, Y0, Rr, 0);
+        cx.globalAlpha = 1;
+      } else if (mode === 2) { /* cellular automaton grows a circle */
+        const n = w < 600 ? 90 : 150, c = Math.min(w, h * 1.9) / n, rows = Math.floor(h / c);
+        const ox0 = (w - n * c) / 2;
+        if (P.taps.length && mode === 2) { const [qx, qy] = P.taps.pop(); P.taps.length = 0; if (ca) { const gx = Math.floor((qx - ox0) / c), gy = Math.floor(qy / c); if (gx > 1 && gx < n - 2 && gy > 1 && gy < rows - 2) { ca[gy * n + gx] = 1; caRow = Math.min(caRow, 40); } } }
+        if (!ca) { ca = new Uint8Array(n * rows); ca[Math.floor(rows / 2) * n + Math.floor(n / 2)] = 1; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h); caRow = 0; }
+        if (caRow++ < 110) {
+          const nx = new Uint8Array(ca.length);
+          for (let y = 1; y < rows - 1; y++) for (let x = 1; x < n - 1; x++) { const i = y * n + x; let k = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (a || b) k += ca[i + a * n + b] ? 1 : 0;
+            nx[i] = ca[i] ? 1 : (k === 1 || k === 3) ? 1 : 0; }
+          const ox = (w - n * c) / 2;
+          for (let i = 0; i < ca.length; i++) if (nx[i] && !ca[i]) { cx.fillStyle = caRow % 9 === 0 ? '#E46A5E' : `rgba(237,231,221,${.35 + .6 * Math.max(0, 1 - caRow / 110)})`; cx.fillRect(ox + (i % n) * c, Math.floor(i / n) * c, c - .3, c - .3); }
+          ca = nx;
+        } else if (caRow > 190) ca = null;
+      } else { /* field: flow lines orbit the circle */
+        cx.fillStyle = 'rgba(14,13,12,.06)'; cx.fillRect(0, 0, w, h);
+        for (let i = 0; i < 240; i++) {
+          const p = parts[i]; const dx = p.x - X, dy = p.y - Y, d = Math.hypot(dx, dy) || 1, ang = Math.atan2(dy, dx) + Math.PI / 2 + (Rr - d) / Rr * .9;
+          const nx = p.x + Math.cos(ang) * 1.6, ny = p.y + Math.sin(ang) * 1.6;
+          cx.strokeStyle = p.c < .1 ? '#E46A5E' : '#EDE7DD'; cx.globalAlpha = .6; cx.lineWidth = .8; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(nx, ny); cx.stroke();
+          p.x = nx; p.y = ny; if (p.c > .97 || nx < 0 || nx > w || ny < 0 || ny > h) { const R2 = Math.random(); p.x = Math.random() * w; p.y = Math.random() * h; }
+        }
+        cx.globalAlpha = 1;
+      }
+    }
+  });
+  btns.forEach(b => b.addEventListener('click', () => { mode = +b.dataset.m; btns.forEach(x => x.classList.toggle('on', x === b)); s.cx.fillStyle = NIGHT; s.cx.fillRect(0, 0, s.w, s.h); reset(s); P.taps.length = 0; s.kick(); }));
+}
+
+/* ---------- FIG: process loop ---------- */
+function processFig(el) {
+  const box = $('.cv', el);
+  const S = [['Question', 'intention'], ['Invent', 'instrument'], ['Experiment', 'behaviour'], ['Evaluate', 'refinement'], ['Discover', 'new language']];
+  canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? .85 : 2.3,
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const narrow = w < 600, R = narrow ? Math.min(w, h) * .27 : h * .36, X = w / 2, Y = h / 2 + (narrow ? 0 : 4);
+      const sx = narrow ? 1 : Math.min(2.4, w / h * .9);
+      const pt = a => [X + Math.cos(a) * R * sx, Y + Math.sin(a) * R];
+      cx.strokeStyle = '#1B191744'; cx.lineWidth = 1; cx.setLineDash([2, 5]);
+      cx.beginPath(); for (let i = 0; i <= 200; i++) { const [x, y] = pt(i / 200 * TAU); i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.setLineDash([]);
+      const head = (t * .22) % 1;
+      for (let k = 0; k < 40; k++) { const u = head - k * .004, [x, y] = pt(u * TAU - Math.PI / 2); cx.fillStyle = RED; cx.globalAlpha = 1 - k / 40; cx.beginPath(); cx.arc(x, y, 3.2 * (1 - k / 50), 0, TAU); cx.fill(); }
+      cx.globalAlpha = 1;
+      const fs = Math.max(15, Math.min(24, w / 40));
+      S.forEach(([a, b], i) => {
+        const ang = i / S.length * TAU - Math.PI / 2, [x, y] = pt(ang), near = Math.abs(((head - i / S.length) % 1 + 1) % 1) < .12;
+        cx.fillStyle = PAPER; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill(); cx.strokeStyle = near ? RED : INK; cx.lineWidth = 1.2; cx.stroke();
+        const lx = x + (Math.cos(ang) > .3 ? 16 : Math.cos(ang) < -.3 ? -16 : 0), ly = y + (Math.sin(ang) < -.5 ? -18 : Math.sin(ang) > .5 ? 30 : 6);
+        cx.textAlign = Math.cos(ang) > .3 ? 'left' : Math.cos(ang) < -.3 ? 'right' : 'center';
+        cx.fillStyle = near ? RED : INK; cx.font = `400 ${fs}px "Inter Tight", sans-serif`; cx.fillText(a, lx, ly);
+        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .5}px "IBM Plex Mono", monospace`; cx.fillText(b.toUpperCase(), lx, ly + fs * .75);
+      });
+      cx.textAlign = 'center'; cx.fillStyle = '#4B443D'; cx.font = `500 ${fs * .7}px "Inter Tight", sans-serif`;
+      cx.fillText('each discovery opens a new question', X, Y + 5);
+    }
+  });
+}
+
+/* ---------- FIG: repetition, formula vs research ---------- */
+function repetitionFig(el) {
+  const box = $('.cv', el);
+  function tile(cx, x, y, s, k, research, R) {
+    cx.save(); cx.translate(x, y);
+    if (!research) {
+      const pal = [PAL[(k) % 4], PAL[(k + 1) % 4], PAL[(k + 2) % 4]];
+      cx.fillStyle = '#EFE8DC'; cx.fillRect(0, 0, s, s);
+      cx.fillStyle = pal[0]; cx.beginPath(); cx.arc(s * .5, s * .5, s * .32, 0, TAU); cx.fill();
+      cx.fillStyle = pal[1]; cx.fillRect(s * .18, s * .62, s * .64, s * .14);
+      cx.fillStyle = pal[2]; cx.beginPath(); cx.arc(s * .5, s * .5, s * .12, 0, TAU); cx.fill();
+    } else {
+      cx.fillStyle = '#EFE8DC'; cx.fillRect(0, 0, s, s); const st = k; cx.strokeStyle = INK; cx.fillStyle = INK; cx.lineWidth = 1;
+      if (st === 0) { cx.beginPath(); cx.arc(s * .5, s * .5, s * .32, 0, TAU); cx.stroke(); }
+      else if (st === 1) { for (let i = 0; i < 6; i++) { cx.beginPath(); cx.arc(s * .5, s * .5, s * (.08 + i * .05), 0, TAU); cx.stroke(); } }
+      else if (st === 2) { for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; cx.beginPath(); cx.arc(s * .5 + Math.cos(a) * s * .2, s * .5 + Math.sin(a) * s * .2, s * .12, 0, TAU); cx.stroke(); } }
+      else if (st === 3) { for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r1 = s * .1, r2 = s * (.2 + .15 * Math.sin(i * 1.7)); cx.beginPath(); cx.moveTo(s / 2 + Math.cos(a) * r1, s / 2 + Math.sin(a) * r1); cx.lineTo(s / 2 + Math.cos(a) * r2, s / 2 + Math.sin(a) * r2); cx.stroke(); } }
+      else if (st === 4) { cx.fillStyle = RED; for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const dx = i - 3, dy = j - 3; if (dx * dx + dy * dy <= 10) cx.fillRect(s * (.15 + i * .1), s * (.15 + j * .1), s * .08, s * .08); } }
+      else { cx.beginPath(); for (let i = 0; i < 400; i++) { const a = i * .23, r = s * .32 * Math.sqrt(i / 400); const xx = s / 2 + Math.cos(a) * r, yy = s / 2 + Math.sin(a) * r; i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); }
+    }
+    cx.restore();
+  }
+  canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? 1.25 : 3.4,
+    draw(s) {
+      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const n = 6, pad = w * .05, lab = w < 600 ? 0 : w * .16, gap = 8, sz = Math.min((w - 2 * pad - lab - gap * (n - 1)) / n, h * .34);
+      const fs = Math.max(11, Math.min(13, w / 70));
+      const rowY = w < 600 ? [h * .2, h * .62] : [h * .1, h * .52];
+      const prog = RM ? n : (t * .7) % (n + 2);
+      ['Formula → variation', 'Question → transformation'].forEach((L, r) => {
+        const y = rowY[r] - (w < 600 ? sz * .15 : 0);
+        cx.fillStyle = r ? RED : '#4B443D'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
+        if (lab) { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y + sz * .45); cx.fillStyle = '#8A8076'; cx.font = `italic ${fs * 1.3}px "Inter Tight", sans-serif`; cx.fillText(L, pad, y + sz * .45 + fs * 1.6); }
+        else { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y - 10); }
+        for (let k = 0; k < n; k++) {
+          const x = pad + lab + k * (sz + gap); if (k > prog) { cx.strokeStyle = '#1B191722'; cx.strokeRect(x, y, sz, sz); continue; }
+          tile(cx, x, y, sz, k, r === 1);
+        }
+        cx.fillStyle = '#8A8076'; cx.font = `400 ${fs * .85}px "IBM Plex Mono", monospace`; cx.textAlign = 'center';
+        if (r === 1) for (let k = 0; k < n; k++) cx.fillText('YEAR ' + (k + 1), pad + lab + k * (sz + gap) + sz / 2, y + sz + fs * 1.6);
+      });
+    }
+  });
+}
+
+/* ---------- FIG: market loop ---------- */
+function marketFig(el) {
+  const box = $('.cv', el);
+  const N = ['Recognizable aesthetic', 'Attention', 'Recognition', 'Incentive to repeat'];
+  const R = rng(3), P = []; for (let i = 0; i < 260; i++) P.push({ u: R(), sp: .05 + R() * .06, o: (R() - .5), red: R() < .07 });
+  canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? 1 : 2.1,
+    draw(s, dt) {
+      const { cx, w, h, t } = s; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
+      const X = w / 2, Y = h / 2, rx = w < 600 ? w * .26 : Math.min(w * .36, h * .62), ry = h * .32;
+      const tight = .5 + .5 * Math.sin(t * .25);
+      for (const p of P) {
+        p.u = (p.u + p.sp * (dt || 0)) % 1; const a = p.u * TAU - Math.PI / 2, spread = 26 * (1 - tight * .85);
+        const x = X + Math.cos(a) * (rx + p.o * spread), y = Y + Math.sin(a) * (ry + p.o * spread);
+        cx.fillStyle = p.red ? '#E46A5E' : NINK; cx.globalAlpha = p.red ? .95 : .55; cx.beginPath(); cx.arc(x, y, p.red ? 2.2 : 1.3, 0, TAU); cx.fill();
+      }
+      cx.globalAlpha = 1;
+      const fs = Math.max(12, Math.min(22, w / 40));
+      N.forEach((n, i) => {
+        const a = i / 4 * TAU - Math.PI / 2, x = X + Math.cos(a) * rx, y = Y + Math.sin(a) * ry;
+        cx.font = `400 ${fs}px "Inter Tight", sans-serif`; const tw = cx.measureText(n).width + 26;
+        cx.fillStyle = NIGHT; cx.fillRect(x - tw / 2, y - fs * .9, tw, fs * 1.6); cx.strokeStyle = '#EDE7DD55'; cx.strokeRect(x - tw / 2, y - fs * .9, tw, fs * 1.6);
+        cx.fillStyle = NINK; cx.textAlign = 'center'; cx.fillText(n, x, y + fs * .25);
+      });
+      if (w >= 600) { cx.fillStyle = MUTE; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.textAlign = 'center'; cx.fillText('THE LOOP TIGHTENS AS IT IS REWARDED', X, Y + 4); }
+    }
+  });
+}
+function shareFig(el) {
+  el.querySelectorAll('.dots').forEach(d => {
+    const pct = +d.dataset.p; let html = '';
+    for (let i = 0; i < 100; i++) html += `<i class="${i < pct ? 'on' : ''}" style="--k:${i}"></i>`;
+    d.innerHTML = html;
+  });
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('on'); }), { threshold: .3 }).observe(el);
+}
+
+/* ---------- FIG: seeds vs systems ---------- */
+function diversityFig(el) {
+  const box = $('.cv', el), bSeed = $('[data-a=seed]', el), bSys = $('[data-a=sys]', el); let base = 1, gen = 0;
+  const SYS = [
+    (cx, s, R) => { for (let i = 0; i < 5; i++) { cx.fillStyle = PAL[Math.floor(R() * 4)]; cx.beginPath(); cx.arc(s * (.25 + R() * .5), s * (.25 + R() * .5), s * (.08 + R() * .16), 0, TAU); cx.fill(); } },
+    (cx, s, R) => { cx.strokeStyle = INK; cx.lineWidth = 1; const n = 6 + Math.floor(R() * 10); for (let i = 0; i < n; i++) { const y = s * (.1 + .8 * i / n) + R() * 3; cx.beginPath(); for (let x = 0; x <= 30; x++) { const xx = s * (.1 + .8 * x / 30), yy = y + Math.sin(x * .5 + R() * 2) * s * .02 * R(); x ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); } },
+    (cx, s, R) => { const n = 4 + Math.floor(R() * 4), c = s * .8 / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (R() < .5) { cx.fillStyle = R() < .2 ? RED : INK; cx.fillRect(s * .1 + i * c, s * .1 + j * c, c - 1, c - 1); } },
+    (cx, s, R) => { cx.strokeStyle = PAL[2]; cx.lineWidth = 1.2; let x = s / 2, y = s / 2, a = R() * TAU; cx.beginPath(); cx.moveTo(x, y); for (let i = 0; i < 160; i++) { a += (R() - .5) * 1.2; x = Math.max(s * .1, Math.min(s * .9, x + Math.cos(a) * s * .03)); y = Math.max(s * .1, Math.min(s * .9, y + Math.sin(a) * s * .03)); cx.lineTo(x, y); } cx.stroke(); },
+    (cx, s, R) => { for (let i = 0; i < 6; i++) { cx.fillStyle = PAL[i % 4] + '99'; cx.save(); cx.translate(s / 2, s / 2); cx.rotate(R() * TAU); cx.fillRect(-s * .3 * R(), -s * .05, s * .6, s * .1); cx.restore(); } },
+    (cx, s, R) => { cx.fillStyle = PAL[3]; for (let i = 0; i < 300; i++) { const a = R() * TAU, r = s * .35 * Math.pow(R(), .5 + R()); cx.fillRect(s / 2 + Math.cos(a) * r, s / 2 + Math.sin(a) * r, 1.5, 1.5); } },
+    (cx, s, R) => { cx.strokeStyle = RED; cx.lineWidth = 1; for (let i = 0; i < 12; i++) { cx.beginPath(); cx.arc(s * .5, s * (.95 + i * .02), s * (.15 + i * .06 + R() * .02), Math.PI * 1.1, Math.PI * 1.9); cx.stroke(); } },
+    (cx, s, R) => { cx.fillStyle = INK; const n = 3 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { cx.beginPath(); const x = s * (.2 + R() * .6), y = s * (.2 + R() * .6), r = s * (.05 + R() * .1); cx.moveTo(x, y - r); cx.lineTo(x + r, y + r); cx.lineTo(x - r, y + r); cx.fill(); } }
+  ];
+  const s = canvasFig(box, {
+    loop: false, aspect: w => w < 600 ? .62 : 2.05,
+    draw(s) {
+      const { cx, w, h } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const narrow = w < 600, cols = 4, rows = 3, gap = narrow ? 6 : 8, half = narrow ? w : (w - 40) / 2;
+      const sz = Math.min((half - gap * (cols - 1)) / cols, narrow ? (h / 2 - 50 - gap * (rows - 1)) / rows : (h - 60 - gap * (rows - 1)) / rows);
+      const fs = Math.max(11, Math.min(13, w / 70));
+      [0, 1].forEach(side => {
+        const ox = narrow ? (w - (cols * sz + gap * (cols - 1))) / 2 : side * (half + 40) + (half - (cols * sz + gap * (cols - 1))) / 2;
+        const oy = narrow ? side * h / 2 + 34 : 40;
+        cx.fillStyle = side ? RED : '#4B443D'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
+        cx.fillText(side ? 'DIFFERENT SYSTEMS · DIFFERENT QUESTIONS' : 'MANY OUTPUTS · ONE SYSTEM', ox, oy - 14);
+        for (let k = 0; k < cols * rows; k++) {
+          const x = ox + (k % cols) * (sz + gap), y = oy + Math.floor(k / cols) * (sz + gap);
+          cx.save(); cx.translate(x, y); cx.fillStyle = '#EFE8DC'; cx.fillRect(0, 0, sz, sz);
+          const R = rng(gen * 131 + k * 7 + 1 + side * 999); const f = side ? SYS[(k + base + gen) % SYS.length] : SYS[base % SYS.length];
+          f(cx, sz, R); cx.restore();
+        }
+      });
+    }
+  });
+  bSeed.addEventListener('click', () => { gen++; s.redraw(); });
+  box.addEventListener('click', () => { gen++; s.redraw(); });
+  bSys.addEventListener('click', () => { base++; s.redraw(); });
+}
+
+/* ---------- boot ---------- */
+const MAP = { hero, order: orderFig, timeline, venn, chance: chanceFig, instruction: instructionFig, interrupt: interruptFig, colour: colourFig, hyper: hyperFig, material: materialFig, process: processFig, repetition: repetitionFig, market: marketFig, share: shareFig, diversity: diversityFig };
+function boot() { document.querySelectorAll('[data-fig]').forEach(el => { try { MAP[el.dataset.fig](el); } catch (e) { console.error(el.dataset.fig, e); } }); }
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);
+
+/* reading progress */
+const bar = document.getElementById('progress');
+if (bar) addEventListener('scroll', () => { const h = document.documentElement; bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)})`; }, { passive: true });
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+})();
+</script>
+</body></html>

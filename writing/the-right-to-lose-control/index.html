@@ -20,7 +20,7 @@ img{max-width:100%}
 .top nav a{text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent}
 .top nav a.on,.top nav a:hover{border-color:currentColor}
 
-/* masthead:the title on the left, a half-cut block on the right */
+
 .mast{width:var(--wide);margin:0 auto;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;padding:110px 0 48px}
 .mast .t{grid-column:1 / span 7;align-self:end;padding-bottom:8px}
 .mast h1{font-family:var(--sans);font-weight:600;font-size:clamp(52px,7.4vw,118px);line-height:.92;letter-spacing:-.045em;margin:0 0 .32em}
@@ -31,7 +31,7 @@ img{max-width:100%}
 .mast .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .mast .im figcaption{position:absolute;right:0;bottom:-30px;font-family:var(--sans);font-size:13px;color:var(--mute)}
 
-/* contents */
+
 .toc{width:var(--wide);margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:24px 0 0;border-top:1.5px solid var(--ink)}
 .toc h2{grid-column:1 / span 4;font-family:var(--sans);font-size:15px;font-weight:600;margin:0}
 .toc ol{grid-column:5 / span 8;margin:0;padding:0;list-style:none;columns:2;column-gap:var(--gut)}
@@ -39,7 +39,7 @@ img{max-width:100%}
 .toc a span{color:var(--mute);min-width:1.2em;font-variant-numeric:tabular-nums}
 .toc a:hover{color:var(--red)}
 
-/* sections:heading in the margin, text in a reading column */
+
 .sec{width:var(--wide);margin:0 auto;padding:13vh 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .sec>*{grid-column:5 / span 6}
 .sec>.sh{grid-column:1 / span 4;grid-row:1 / span 2;align-self:start;padding-right:var(--gut)}
@@ -54,7 +54,7 @@ sup a{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--red);t
 .pull{grid-column:5 / span 7!important;margin:.7em 0 1.1em;padding:0 0 0 22px;border-left:3px solid var(--ink);font-style:italic;font-size:clamp(25px,2.3vw,34px);line-height:1.22;letter-spacing:-.005em}
 .coda .final{font-style:italic;font-size:clamp(25px,2.3vw,33px);line-height:1.25;margin:1.2em 0 0}
 
-/* images */
+
 .wk{grid-column:1 / -1!important;margin:48px 0 64px}
 .wk-row{display:grid;gap:var(--gut);align-items:start}
 .wi{display:block;text-decoration:none;color:var(--ink);margin:0}
@@ -76,7 +76,7 @@ a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim 
 .edition .wk-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .wk>.cap{margin-left:calc((100% + var(--gut)) * 4/12)}
 
-/* studies */
+
 .study{grid-column:1 / -1!important;margin:56px 0 72px}
 .sthd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:baseline;border-top:1.5px solid var(--ink);padding:12px 0 14px}
 .sthd .k{grid-column:1 / span 4;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mute)}
@@ -99,7 +99,7 @@ a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim 
 .pop .bt{text-align:left;width:100%;font-size:13.5px;padding:7px 10px}
 .pop .x{border-color:transparent;color:var(--mute)}
 
-/* back matter */
+
 .sign{width:var(--wide);margin:12vh auto 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .sign div{grid-column:5 / span 6;display:flex;align-items:flex-end;gap:14px}
 .sign img.s{height:68px}.sign img.k{width:38px;margin-bottom:6px}
@@ -229,7 +229,7 @@ function rng(s) { s = (s >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^
 function hash(a, b = 0) { let h = (a * 374761393 + b * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
 function pick(w, u) { const t = w.reduce((a, b) => a + b, 0); let s = 0; for (let i = 0; i < w.length; i++) { s += w[i] / t; if (u < s) return i; } return w.length - 1; }
 
-/* ---------- scaffolding ---------- */
+ 
 function canvasFig(el, o) {
   const cv = document.createElement('canvas'); el.appendChild(cv); el.style.aspectRatio = 'auto';
   const cx = cv.getContext('2d');
@@ -263,8 +263,8 @@ function pointer(el, h) {
 function txt(cx, s, x, y, o = {}) { cx.globalAlpha = o.a == null ? 1 : o.a; cx.fillStyle = o.c || SOFT; const sz = o.f ? (o.s || 13) : Math.round((o.s || 10.5) * 1.24); cx.font = `${o.w || 500} ${sz}px ${o.f || DISP}`; cx.textAlign = o.al || 'left'; cx.textBaseline = o.bl || 'alphabetic'; let t = String(s); if (!o.f && o.up !== true && o.keep !== true) t = t.charAt(0).toUpperCase() + t.slice(1); cx.fillText(t, x, y); cx.globalAlpha = 1; }
 const fmt = n => n.toLocaleString('en-US');
 
-/* ---------- the small composition used by figures 2, 4 and 5 ----------
-   A square field of horizontal lines with interruptions, a ground colour and one form. */
+
+
 const PALS = [
   { n: 'Ink', bg: '#EEEBE4', ink: '#0D0D0C', a: '#C8302A' },
   { n: 'Tide', bg: '#D6DEE0', ink: '#163242', a: '#E2A23A' },
@@ -298,7 +298,7 @@ function comp(cx, x, y, s, g) {
   else if (g.form === 2) { cx.fillRect(fx - fr * .28, y + m * .6, fr * .56, s - m * 1.2); }
 }
 
-/* ---------- HERO: lines that stop where they like ---------- */
+ 
 function hero(el) {
   let L = [], px = -1e3, py = -1e3;
   pointer(el, { move: (x, y) => { px = x; py = y; }, leave: () => { px = py = -1e3; } });
@@ -324,7 +324,7 @@ function hero(el) {
   });
 }
 
-/* ---------- FIG 1: still in the stone ---------- */
+ 
 function carveFig(el) {
   const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bAuto, bReset] = el.querySelectorAll('button'), base = el.dataset.src;
   const fig = new Image(), stone = new Image(); let ok = 0; fig.onload = stone.onload = () => { if (++ok === 2) { reset(); s.dirty = true; } };
@@ -334,7 +334,7 @@ function carveFig(el) {
   function layout(s) { const ar = 900 / 1200, h = s.h - 24, w = h * ar; geo = { x: (s.w - w) / 2, y: 12, w, h }; M.width = L.width = Math.round(w); M.height = L.height = Math.round(h); }
   function reset() {
     if (!geo || ok < 2) return; mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, M.width, M.height); mx.drawImage(stone, 0, 0, M.width, M.height);
-    // the top of the block is already opened, as in an unfinished figure
+    
     const r = rng(3); mx.globalCompositeOperation = 'destination-out'; mx.fillRect(0, 0, M.width, M.height * .2); for (let i = 0; i < 260; i++) cut(r() * M.width, (.2 + Math.pow(r(), 1.8) * .1) * M.height, M.width * .05, false, r);
     const t = document.createElement('canvas'); t.width = 60; t.height = 80; const tx = t.getContext('2d'); tx.drawImage(fig, 0, 0, 60, 80); const d = tx.getImageData(0, 0, 60, 80).data; figMask = []; for (let i = 0; i < 4800; i++) if (d[i * 4 + 3] > 128) figMask.push(i);
     chips = []; s.dirty = true;
@@ -362,7 +362,7 @@ function carveFig(el) {
       const { cx, w, h } = s, { x, y, w: gw, h: gh } = geo;
       cx.fillStyle = '#121211'; cx.fillRect(0, 0, w, h);
       cx.drawImage(fig, x, y, gw, gh);
-      // stone: the block where it has not been cut, with a soft shadow cast onto what lies beneath
+      
       lx.globalCompositeOperation = 'source-over'; lx.clearRect(0, 0, L.width, L.height); lx.drawImage(stone, 0, 0, L.width, L.height); lx.globalCompositeOperation = 'destination-in'; lx.drawImage(M, 0, 0);
       cx.save(); cx.globalAlpha = .55; cx.filter = 'blur(7px) brightness(0)'; cx.drawImage(L, x + 5, y + 9); cx.restore(); cx.filter = 'none';
       cx.drawImage(L, x, y);
@@ -377,7 +377,7 @@ function carveFig(el) {
   });
 }
 
-/* ---------- FIG 2: one correction, many unseen images ---------- */
+ 
 function familyFig(el) {
   const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bReset] = el.querySelectorAll('button'), pop = el.querySelector('.pop');
   const N = 1000, ALL = []; for (let i = 0; i < N; i++) ALL.push(genes(i + 1));
@@ -410,7 +410,7 @@ function familyFig(el) {
         comp(cx, x + 3, y + 3, cs - 6, g);
         if (f > .01) { cx.globalAlpha = f * .86; cx.fillStyle = STAGE; cx.fillRect(x + 3, y + 3, cs - 6, cs - 6); cx.globalAlpha = f; cx.strokeStyle = RED; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x + 6, y + cs - 6); cx.lineTo(x + 6 + (cs - 12) * f, y + cs - 6 - (cs - 12) * f); cx.stroke(); cx.globalAlpha = 1; }
       }
-      // the whole possibility space
+      
       const sy = oy + rows * cs + 18, sc = narrow ? 50 : 100, sr = N / sc, dot = (w - pad * 2) / sc;
       txt(cx, `the ${fmt(N)} outputs the system can make`, pad, sy + 14, { c: INK }); cx.fillStyle = INK; cx.fillRect(pad, sy - 4, w - pad * 2, 1);
       let gone = 0, goneSeen = 0;
@@ -429,7 +429,7 @@ function familyFig(el) {
   });
 }
 
-/* ---------- FIG 3: what a drawing passes on (Deep Garden families) ---------- */
+ 
 function breedFig(el) {
   const box = el.querySelector('.cv'), out = el.querySelector('.val'), bs = el.querySelectorAll('button'), base = el.dataset.src;
   let MAN = null, fam = 'f1', path = [], A = null, B = null, kids = null, born = 0, pick = -1, look = null, hover = -1, geo = null, msg = '', cache = {};
@@ -477,7 +477,7 @@ function breedFig(el) {
   });
 }
 
-/* ---------- FIG 4: writing the odds ---------- */
+ 
 function oddsFig(el) {
   const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bReset] = el.querySelectorAll('button');
   const V = [{ n: 'Common field', c: '#6F7BA6' }, { n: 'Dense', c: INK }, { n: 'Saturated', c: '#2F2F86' }, { n: 'Nearly empty', c: RED }];
@@ -499,7 +499,7 @@ function oddsFig(el) {
       if (!mv) return;
       const { cx, w, h } = s, narrow = w < 600, pad = 16;
       cx.fillStyle = STAGE; cx.fillRect(0, 0, w, h);
-      // left: the weights you write
+      
       const lw = narrow ? w - pad * 2 : w * .34, y0 = 64, y1 = narrow ? y0 + 150 : h - 34, bw = (lw - 18 * 3) / 4;
       geo = { y0, y1, bars: [] };
       txt(cx, 'the weights · drag the bars', pad, 24, { c: INK });
@@ -511,7 +511,7 @@ function oddsFig(el) {
         txt(cx, Math.round(p * 100) + '%', x, y0 - 10, { c: k === 3 ? RED : INK, f: DISP, w: 600, s: narrow ? 17 : 22, up: false });
         txt(cx, v.n, x, y1 + 16, { c: SOFT, s: narrow ? 8.5 : 9.5 });
       });
-      // right: the series that results
+      
       const rx = narrow ? pad : pad + lw + 40, ry = narrow ? y1 + 44 : 40, rw = narrow ? w - pad * 2 : w - rx - pad;
       const cols = narrow ? 12 : 15, rows = N / cols, cs = rw / cols;
       txt(cx, 'one edition of 120', rx, ry - 12, { c: INK });
@@ -525,7 +525,7 @@ function oddsFig(el) {
   });
 }
 
-/* ---------- FIG 5: the artist in the audience ---------- */
+ 
 function mintFig(el) {
   const box = el.querySelector('.cv'), out = el.querySelector('.val'), [bOne, bAll, bNew, bRank] = el.querySelectorAll('button');
   const N = 200; let ed = 1, G = [], minted = 0, run = false, acc = 0, mode = 0, top = -1, changes = 0, hist = [], hl = 0;
@@ -558,7 +558,7 @@ function mintFig(el) {
         if (i < minted) comp(cx, x + 1, y + 1, cs - 2, G[i]); else { cx.fillStyle = 'rgba(241,233,214,.06)'; cx.fillRect(x + 1, y + 1, cs - 2, cs - 2); }
         if (i === top) { cx.strokeStyle = RED; cx.lineWidth = 2 + hl * 3; cx.strokeRect(x - hl * 3, y - hl * 3, cs + hl * 6, cs + hl * 6); }
       }
-      // the current rarest, enlarged
+      
       const px = narrow ? pad : pad + gw + 32, py = narrow ? gy + rows * cs + 26 : gy, pw = narrow ? w * .42 : w - px - pad;
       const big = Math.min(pw, narrow ? h - py - 20 : h - py - 110);
       txt(cx, 'ranked rarest so far', px, py - 12 + (narrow ? 0 : 0), { c: RED });
@@ -568,7 +568,7 @@ function mintFig(el) {
         const lines = [`no. ${top + 1}`, g.empty ? 'nearly empty' : `${PALS[g.pal].n} · ${DENS[g.dens]}`, g.empty ? PALS[g.pal].n + ' ground' : `${FORMS[g.form]} · ${INTR[g.intr]}`, `changed ${changes}×`];
         lines.forEach((l, i) => txt(cx, l, tx, ty + i * 16, { c: i ? SOFT : INK, w: i ? 500 : 500 }));
       } else { cx.fillStyle = 'rgba(241,233,214,.06)'; cx.fillRect(px, py, big, big); txt(cx, 'nothing minted yet', px + 10, py + 22, { c: MUTE }); }
-      // history of the "rarest" title
+      
       if (!narrow && hist.length > 1) {
         const hx = pad, hy = h - 14, hw = gw; cx.fillStyle = LINE; cx.fillRect(hx, hy, hw, 1);
         for (let i = 1; i < hist.length; i++) if (hist[i] !== hist[i - 1]) { cx.fillStyle = RED; cx.fillRect(hx + hw * i / N - 1, hy - 7, 2, 7); }
@@ -579,7 +579,7 @@ function mintFig(el) {
   });
 }
 
-/* ---------- boot ---------- */
+ 
 const MAP = { carve: carveFig, family: familyFig, breed: breedFig, odds: oddsFig, mint: mintFig };
 function boot() { document.querySelectorAll('[data-fig]').forEach(el => { try { MAP[el.dataset.fig](el); } catch (e) { console.error(el.dataset.fig, e); } }); }
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(boot);

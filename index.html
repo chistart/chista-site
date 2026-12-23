@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 img,video{display:block}
 .serif{font-family:var(--disp);font-weight:400}
-/* header */
+
 header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,3.2vw,44px);pointer-events:none}
 header>*{pointer-events:auto}
 .logo{display:flex;align-items:center;gap:12px}
@@ -39,7 +39,7 @@ body.dark nav a.mint{color:#C9A24B}
 .sealimg{width:34px;height:auto}
 .sigimg{height:40px;width:auto;margin-top:12px}
 body.dark .sigimg{filter:invert(1)}
-/* intro */
+
 #intro{position:fixed;inset:0;z-index:90;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:transform 1.2s var(--ease)}
 #intro.up{transform:translateY(-100%)}
 #intro .sigbox{position:relative;height:100%;aspect-ratio:1285/1400;overflow:hidden;-webkit-mask-image:url(sig.png);mask-image:url(sig.png);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:100% 100%;mask-size:100% 100%}
@@ -66,13 +66,13 @@ body.dark .sigimg{filter:invert(1)}
 @keyframes stamp{from{opacity:0;transform:scale(1.6) rotate(-8deg)}to{opacity:1;transform:none}}
 #intro p{position:absolute;bottom:28px;margin:0;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fadein 1s ease 2.6s forwards}
 @keyframes fadein{to{opacity:1}}
-/* reveal helpers */
+
 .mask{display:block;overflow:hidden}
 .mask>span{display:inline-block;transform:translateY(125%);transition:transform 1.1s var(--out)}
 .in .mask>span{transform:none}
 .rise{opacity:0;transform:translateY(28px);transition:opacity 1s var(--out),transform 1.1s var(--out)}
 .in .rise{opacity:1;transform:none}
-/* ===== showcase ===== */
+
 #show{position:fixed;inset:0;overflow:hidden;touch-action:pinch-zoom;overscroll-behavior:none;background:var(--paper)}
 #show .bg{position:absolute;inset:0;transition:background 1.4s var(--ease)}
 .slide{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(20px,4vw,70px);padding:96px clamp(18px,4vw,64px) 84px;pointer-events:none}
@@ -103,7 +103,7 @@ body.dark .sigimg{filter:invert(1)}
 .hint{position:fixed;z-index:40;right:clamp(18px,4vw,64px);top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 #deck{position:absolute;inset:0;--a:34px;--b:72px;--c:72px;--d:46px;-webkit-mask-image:linear-gradient(transparent var(--a),#000 var(--b),#000 calc(100% - var(--c)),transparent calc(100% - var(--d)));mask-image:linear-gradient(transparent var(--a),#000 var(--b),#000 calc(100% - var(--c)),transparent calc(100% - var(--d)))}
 @media (orientation:landscape) and (max-height:560px){#deck{--a:28px;--b:58px;--c:54px;--d:34px}}
-/* ===== transition ===== */
+
 #wipe{display:none;position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0}
 #wipe.in{opacity:1;transition:opacity .42s cubic-bezier(.4,0,.2,1)}
 #wipe.out{opacity:0;transition:opacity .65s ease}
@@ -112,7 +112,7 @@ body.dark .sigimg{filter:invert(1)}
 .fly{position:fixed;z-index:47;object-fit:contain;pointer-events:none;transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease),height 1s var(--ease),box-shadow 1s ease;box-shadow:0 40px 90px -30px rgba(241,233,214,.45)}
 #proj{transition:opacity .55s ease}
 #proj.leaving{opacity:0}
-/* ===== project ===== */
+
 #proj{position:relative;min-height:100vh;padding:96px clamp(18px,4vw,64px) 60px;display:none}
 body.dark #proj{display:block}
 .pgrid>*{min-width:0}
@@ -155,7 +155,7 @@ body.dark header nav{display:none}
 .nextp small{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--nightMute)}
 .nextp b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(40px,6vw,96px);line-height:1.05;transition:transform .8s var(--out)}
 .nextp:hover b{transform:translateX(18px)}
-/* ===== index ===== */
+
 #index{display:none;padding:120px clamp(18px,4vw,64px) 0}
 body.idx #index{display:block}
 body.idx #show,body.idx .ctl,body.idx .hint,body.dark #show,body.dark .ctl,body.dark .hint{display:none}
@@ -190,7 +190,7 @@ body.idx #show,body.idx .ctl,body.idx .hint,body.dark #show,body.dark .ctl,body.
 .about .tx p.s{font-family:var(--ui);font-size:15px;color:var(--mute)}
 footer{margin-top:120px;padding:34px 0 40px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 footer .lk{display:flex;gap:26px;flex-wrap:wrap}
-/* ===== lightbox / slideshow ===== */
+
 #lb{position:fixed;inset:0;z-index:100;background:#141D3D;display:none}
 #lb.open{display:block}
 #lb .lbf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:28px 28px 72px;opacity:0;transition:opacity 1s ease}
@@ -205,7 +205,7 @@ footer .lk{display:flex;gap:26px;flex-wrap:wrap}
 #lb .b{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(29,42,82,.1);color:#F1E9D6;font-size:26px;display:flex;align-items:center;justify-content:center}
 #lb .x{top:16px;right:16px}#lb .p{left:16px;top:50%;margin-top:-26px}#lb .nx{right:16px;top:50%;margin-top:-26px}
 #lb.auto .b{opacity:0;pointer-events:none}
-/* ===== responsive ===== */
+
 @media (max-width:900px),(orientation:portrait){
  .slide{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:84px 20px 80px;gap:18px}
  .slide .art{order:1}
@@ -269,7 +269,7 @@ const byId = id => DATA.find(d => d.id === id);
 const pad = n => String(n).padStart(2, '0');
 const words = t => esc(t).split(' ').map(w => `<span class="mask" style="display:inline-block"><span>${w}</span></span>`).join(' ');
 function playVid(v) { if (!v) return; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); const p = v.play(); if (p && p.catch) p.catch(() => {}); }
-// a paragraph that starts with '## ' is a small heading; works with a `tr` field can be read in other languages
+
 const paras = t => t.map((x, k) => x.startsWith('## ') ? `<h3 class="rise" style="transition-delay:${.35 + k * .05}s">${esc(x.slice(3))}</h3>` : `<p class="rise" style="transition-delay:${.35 + k * .05}s">${esc(x)}</p>`).join('');
 const LANGS = { en: 'English', fr: 'Français' };
 function setLang(p, l) {
@@ -278,7 +278,7 @@ function setLang(p, l) {
   document.querySelectorAll('#proj .lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   cur.lang = l; document.querySelectorAll('#proj .sets button').forEach((b, k) => { b.firstChild.data = p.sets[k].t[l] + ' '; }); caption();
 }
-// works with `sets` keep their images in named groups, each image with its own caption (captions are our own markup)
+
 const setOf = (p, n) => { let a = 0; for (let k = 0; k < p.sets.length; k++) { a += p.sets[k].n; if (n < a) return k; } return 0; };
 function caption() {
   const p = cur.p; if (!p.caps) return; const l = cur.lang || 'en', c = p.caps[cur.n][l], g = setOf(p, cur.n), el = $('#proj .capt');
@@ -294,7 +294,7 @@ function media(p, n, loop) {
   return `<img src="${p.imgs[n]}" alt="${esc(p.title)}, output ${n + 1}">`;
 }
 
-/* ===================== SHOWCASE ===================== */
+ 
 const show = $('#show'); let si = 0, sT = null, paused = false, sBusy = false, barAnim = null;
 DATA.forEach((d, i) => {
   const s = document.createElement('div'); s.className = 'slide'; s.dataset.i = i;
@@ -309,7 +309,7 @@ ${d.sale ? `<p class="rise">${esc(d.sale.details)}<br>Mint opens ${esc(d.sale.da
   $('#deck').appendChild(s);
 });
 const slides = [...show.querySelectorAll('.slide')];
-// one slide is in view; a change moves the old one out and the new one in as whole pieces, in the direction of the swipe
+
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), near = k => slides[(k + slides.length) % slides.length];
 let moves = [];
 function settle() {
@@ -345,7 +345,7 @@ function step(d, wait = 450) { if (sBusy) return; sBusy = true; setTimeout(() =>
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
 $('#pause').onclick = () => { paused = !paused; $('#pause').textContent = paused ? 'Play' : 'Pause'; runBar(); };
 show.addEventListener('wheel', e => { if (Math.abs(e.deltaY) > 18) step(e.deltaY > 0 ? 1 : -1, 1100); }, { passive: true });
-// touch: the slide follows the finger, then goes on to the next one or falls back
+
 let tch = null;
 show.addEventListener('touchstart', e => { if (e.touches.length > 1) { if (tch && tch.on) back(); tch = null; return; } const t = e.touches[0]; tch = { x: t.clientX, y: t.clientY, t: e.timeStamp, on: false, dy: 0, dx: 0 }; }, { passive: true });
 show.addEventListener('touchmove', e => {
@@ -369,12 +369,12 @@ document.addEventListener('keydown', e => { if ($('#lb').classList.contains('ope
   if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); step(-1); }
   if (e.key === 'Enter') location.hash = 'p/' + DATA[si].id; });
 
-/* ===================== FLY ===================== */
+ 
 let flyFrom = null;
 function markFly(el) { if (!el) return; const r = el.getBoundingClientRect(); if (r.width < 4) return;
   flyFrom = { src: el.tagName === 'VIDEO' ? (el.poster || '') : el.currentSrc || el.src, r, cover: el.closest('.irow') ? 1 : 0 }; }
 function fitRect(box, w, h) { const k = Math.min(box.width / w, box.height / h); const tw = w * k, th = h * k; return { left: box.left + (box.width - tw) / 2, top: box.top + (box.height - th) / 2, width: tw, height: th }; }
-/* ===================== PROJECT ===================== */
+ 
 let cur = null;
 function renderProject(p) {
   const i = DATA.indexOf(p), nx = DATA[(i + 1) % DATA.length];
@@ -420,7 +420,7 @@ function showOut(n, first) {
 function stepOut(d) { const k = cur.items.indexOf(cur.n); showOut(cur.items[(k + d + cur.items.length) % cur.items.length]); }
 $('#close').onclick = () => { location.hash = ''; };
 
-/* ===================== LIGHTBOX / SLIDESHOW ===================== */
+ 
 const lb = $('#lb'); let lbAuto = false, lbT = null;
 function lbRender() {
   clearTimeout(lbT);
@@ -454,7 +454,7 @@ lb.addEventListener('touchend', e => { if (lx === null) return; const dx = e.cha
 document.addEventListener('keydown', e => { if (!lb.classList.contains('open')) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') lbStep(1); if (e.key === 'ArrowLeft') lbStep(-1); });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && lbAuto && lb.classList.contains('open')) closeLb(); });
 
-/* ===================== INDEX ===================== */
+ 
 function renderIndex() {
   $('#index').innerHTML = `<div class="ih"><h1>Index</h1><p>Every series begins with my own drawings and paintings, and each one has its own engine, written for that work alone.</p></div>
 ${DATA.map((d, i) => `<a class="irow reveal" href="#p/${d.id}"><span class="n">${pad(i + 1)}</span><img loading="lazy" src="${(d.thumbs && d.thumbs[0]) || d.imgs[0]}" alt=""><span class="t">${esc(d.title)}${d.sale ? '<span>On Verse</span>' : d.released ? '<span>Minting now</span>' : d.isNew ? '<span style="color:var(--mute)">New</span>' : ''}</span><span class="y">${d.released ? d.year : 'Unreleased'}</span><span class="l">${esc(d.line)}</span></a>`).join('')}
@@ -476,13 +476,13 @@ ${EARLIER.map(e => `<a class="erow reveal" href="${e.url}"><span class="t">${esc
   document.querySelectorAll('#index .reveal').forEach((el, k) => { el.style.transitionDelay = Math.min(k % 8, 7) * 0.05 + 's'; io.observe(el); });
 }
 
-/* ===================== INK BLOOM ===================== */
+ 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function tween(dur, fn, done, e = ease) { const t0 = performance.now(); const f = now => { const k = Math.min(1, (now - t0) / dur); fn(e(k)); if (k < 1) requestAnimationFrame(f); else if (done) done(); }; requestAnimationFrame(f); }
 function wipeBloom(x, y, color, dur, done) { const w = $('#wipe'); w.style.background = color; w.style.display = 'block'; w.className = ''; void w.offsetWidth; w.className = 'in'; setTimeout(() => done && done(), 420); }
 function wipeOff() { const w = $('#wipe'); w.className = 'out'; setTimeout(() => { w.style.display = 'none'; w.className = ''; }, 700); }
 
-/* ===================== INTRO ===================== */
+ 
 let introOn = false;
 function intro() {
   const el = $('#intro'); let seen = false; try { seen = sessionStorage.getItem('ci') === '1'; } catch (e) {}
@@ -500,7 +500,7 @@ function intro() {
 }
 document.querySelector('.logo').addEventListener('click', e => { e.preventDefault();
   if (location.hash.slice(1)) location.hash = ''; else { window.scrollTo({ top: 0, behavior: 'smooth' }); if (mode !== 'show') route(); else { paused = false; goSlide(0); } } });
-/* ===================== ROUTER ===================== */
+ 
 let mode = null;
 function route() {
   const h = location.hash.slice(1), B = document.body, wipe = $('#wipe');

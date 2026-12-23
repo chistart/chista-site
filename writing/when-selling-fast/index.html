@@ -20,7 +20,7 @@ img{max-width:100%}
 .top nav a{text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent}
 .top nav a.on,.top nav a:hover{border-color:currentColor}
 
-/* masthead:the title on the left, a half-cut block on the right */
+
 .mast{width:var(--wide);margin:0 auto;min-height:100svh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;padding:110px 0 48px}
 .mast .t{grid-column:1 / span 7;align-self:end;padding-bottom:8px}
 .mast h1{font-family:var(--sans);font-weight:600;font-size:clamp(52px,7.4vw,118px);line-height:.92;letter-spacing:-.045em;margin:0 0 .32em}
@@ -31,7 +31,7 @@ img{max-width:100%}
 .mast .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .mast .im figcaption{position:absolute;right:0;bottom:-30px;font-family:var(--sans);font-size:13px;color:var(--mute)}
 
-/* contents */
+
 .toc{width:var(--wide);margin:0 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:24px 0 0;border-top:1.5px solid var(--ink)}
 .toc h2{grid-column:1 / span 4;font-family:var(--sans);font-size:15px;font-weight:600;margin:0}
 .toc ol{grid-column:5 / span 8;margin:0;padding:0;list-style:none;columns:2;column-gap:var(--gut)}
@@ -39,7 +39,7 @@ img{max-width:100%}
 .toc a span{color:var(--mute);min-width:1.2em;font-variant-numeric:tabular-nums}
 .toc a:hover{color:var(--red)}
 
-/* sections:heading in the margin, text in a reading column */
+
 .sec{width:var(--wide);margin:0 auto;padding:13vh 0 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .sec>*{grid-column:5 / span 6}
 .sec>.sh{grid-column:1 / span 4;grid-row:1 / span 2;align-self:start;padding-right:var(--gut)}
@@ -54,7 +54,7 @@ sup a{font-family:var(--sans);font-size:.62em;font-weight:600;color:var(--red);t
 .pull{grid-column:5 / span 7!important;margin:.7em 0 1.1em;padding:0 0 0 22px;border-left:3px solid var(--ink);font-style:italic;font-size:clamp(25px,2.3vw,34px);line-height:1.22;letter-spacing:-.005em}
 .coda .final{font-style:italic;font-size:clamp(25px,2.3vw,33px);line-height:1.25;margin:1.2em 0 0}
 
-/* images */
+
 .wk{grid-column:1 / -1!important;margin:48px 0 64px}
 .wk-row{display:grid;gap:var(--gut);align-items:start}
 .wi{display:block;text-decoration:none;color:var(--ink);margin:0}
@@ -76,7 +76,7 @@ a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim 
 .edition .wk-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .wk>.cap{margin-left:calc((100% + var(--gut)) * 4/12)}
 
-/* studies */
+
 .study{grid-column:1 / -1!important;margin:56px 0 72px}
 .sthd{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:baseline;border-top:1.5px solid var(--ink);padding:12px 0 14px}
 .sthd .k{grid-column:1 / span 4;font-family:var(--sans);font-size:15px;font-weight:500;color:var(--mute)}
@@ -99,7 +99,7 @@ a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim 
 .pop .bt{text-align:left;width:100%;font-size:13.5px;padding:7px 10px}
 .pop .x{border-color:transparent;color:var(--mute)}
 
-/* feed */
+
 .feedwrap{padding:18px;min-height:520px}
 .feed{list-style:none;margin:0 auto;padding:0;max-width:560px;display:flex;flex-direction:column;gap:10px}
 .post{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:start;background:#1D2A52;border:1px solid var(--rule);padding:12px;animation:pin .5s cubic-bezier(.2,.7,.2,1)}
@@ -111,7 +111,7 @@ a.wi .wim img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}a.wi:hover .wim 
 .post.note p{font-family:var(--serif);font-size:16.5px;line-height:1.45}
 @keyframes pin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 .back .s2{grid-column:7 / -1;margin-top:40px}
-/* back matter */
+
 .sign{width:var(--wide);margin:12vh auto 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
 .sign div{grid-column:5 / span 6;display:flex;align-items:flex-end;gap:14px}
 .sign img.s{height:68px}.sign img.k{width:38px;margin-bottom:6px}

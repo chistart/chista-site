@@ -1,0 +1,55 @@
+/* Shared by every page: colour, type, header, buttons, footer. */
+:root{
+  --paper:#1D2A52;--plate:#24346A;--night:#141D3D;
+  --ink:#F1E9D6;--soft:#CFC6B2;--mute:#A3ABC6;--gold:#D3AC55;
+  --rule:rgba(241,233,214,.18);
+  --sans:'Inter Tight','Shippori Mincho','Helvetica Neue',Arial,sans-serif;
+  --serif:'Newsreader','Shippori Mincho',Georgia,'Times New Roman',serif;
+  --wide:min(1320px,calc(100vw - 40px));--gut:clamp(16px,2vw,28px);
+  --out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper);-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:clamp(18px,.35vw + 16px,20.5px);line-height:1.6;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:var(--gold);color:var(--night)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:24px;height:64px;padding:0 max(20px,calc((100vw - 1320px)/2));background:var(--paper);font-family:var(--sans)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .seal{width:30px;height:auto}.logo .sig{height:34px;width:auto;margin-top:8px}
+.top nav{display:flex;gap:clamp(16px,2.2vw,32px);font-size:15px;font-weight:500;line-height:1}
+.top nav a{text-decoration:none;padding:8px 0;border-bottom:1.5px solid transparent;white-space:nowrap;transition:border-color .2s}
+.top nav a.on{border-color:currentColor}
+.menu{display:none;font-size:16px;font-weight:500;height:44px;padding:0 4px}
+#progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;z-index:60}
+@media (hover:hover){.top nav a:hover{border-color:currentColor}}
+@media (max-width:860px){
+  .top{height:60px}
+  .menu{display:block}
+  .top nav{position:fixed;inset:60px 0 0;flex-direction:column;gap:0;padding:16px 20px 32px;background:var(--paper);font-size:30px;font-weight:600;letter-spacing:-.02em;overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s var(--out),transform .25s var(--out),visibility 0s .25s}
+  .top nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .top nav a.on{color:var(--gold);border-color:var(--rule)}
+  .menu-open{overflow:hidden}
+  .menu-open .top nav{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+}
+
+/* buttons */
+.pill,.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.2;letter-spacing:0;text-decoration:none;color:var(--ink);border:1.5px solid rgba(241,233,214,.5);border-radius:0;background:none;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s,transform .14s var(--out)}
+.pill:active,.bt:active{transform:scale(.97)}
+.pill.main,.bt.on{background:var(--ink);color:var(--night);border-color:var(--ink)}
+@media (hover:hover){.pill:hover,.bt:hover{background:var(--ink);color:var(--night);border-color:var(--ink)}.pill.main:hover{background:var(--gold);border-color:var(--gold)}}
+
+/* headings used across pages */
+h1,h2,h3,h4{font-family:var(--sans);font-weight:600;text-wrap:balance}
+.big{font-size:clamp(56px,9vw,144px);line-height:.92;letter-spacing:-.04em;margin:0}
+
+footer{width:var(--wide);margin:0 auto;padding:24px 0 48px;border-top:1.5px solid var(--ink);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font-family:var(--sans);font-size:15px;color:var(--soft)}
+footer div{display:flex;gap:12px 24px;flex-wrap:wrap}
+footer a{text-decoration:none}
+@media (hover:hover){footer a:hover{color:var(--gold)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}

@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const PAPER = '#1D2A52', PAPER2 = '#24346A', NIGHT = '#141D3D', INK = '#F1E9D6', SOFT = '#CFC6B2', MUTE = '#9AA3C0', GOLD = '#C9A24B', SEAL = '#B0322A';
+const PAPER = '#1D2A52', PAPER2 = '#24346A', NIGHT = '#141D3D', INK = '#F1E9D6', SOFT = '#CFC6B2', MUTE = '#A3ABC6', GOLD = '#D3AC55', SEAL = '#B0322A';
 const PAL = ['#B0322A', '#D9A441', '#2F7F7A', '#E3A9A0', '#6E8B5E', '#C96A2B', '#3F5BA9', '#F1E9D6'];
 const TAU = Math.PI * 2;
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,7 +49,7 @@ function hollow(x, cx, cy, s, p) {
 function clock(el) {
   const stops = ['1 day', '1 week', '1 month', '3 months', '6 months', '1 year', '2 years', '3 years'];
   const inp = el.querySelector('input'), val = el.querySelector('.val');
-  let t = 0;
+  let t = 0, goal = 0, raf = 0;
   const st = mount(el, w => w < 640 ? 1.25 : 0.5);
   function tree(x, ox, oy, len, ang, depth, P, r, out) {
     const ex = ox + Math.cos(ang) * len, ey = oy + Math.sin(ang) * len;
@@ -93,22 +93,24 @@ function clock(el) {
     const A = narrow ? [w / 2, h * 0.25] : [w * 0.27, h * 0.48], B = narrow ? [w / 2, h * 0.73] : [w * 0.73, h * 0.48];
     drawOrganism(x, A[0], A[1], S, ORIG, { flat: 0, own: 1 });
     const e = t * t * (3 - 2 * t);
-    const COPY = { seed: 11 + Math.round(e * 6) * 13, depth: 6, kids: 2, spread: 0.5 + e * 0.35, jit: 0.25 + e * 0.5, shrink: 0.76 - e * 0.08, lean: e * 0.22, pal: ['#2F7F7A', '#3F5BA9', '#D9A441', '#E3A9A0'] };
+    const COPY = { seed: 24, depth: 6, kids: 2, spread: 0.5 + e * 0.35, jit: 0.25 + e * 0.5, shrink: 0.76 - e * 0.08, lean: e * 0.22, pal: ['#2F7F7A', '#3F5BA9', '#D9A441', '#E3A9A0'] };
     const flatCol = '#8B93B5';
     if (e < 0.98) drawOrganism(x, B[0], B[1], S, { ...ORIG, depth: 4 }, { flat: 1 - e, flatCol, own: 0 });
     if (e > 0.02) drawOrganism(x, B[0], B[1], S, COPY, { flat: 0, own: e });
-    const fs = narrow ? 13 : 15;
+    const fs = narrow ? 14 : 16;
     label(x, 'The idea that came first', A[0], narrow ? h * 0.47 + 8 : h * 0.95, fs, MUTE, 'center');
     label(x, e < 0.35 ? 'A copy: the outline, nothing inside' : e < 0.75 ? 'Something is being digested' : 'A new form that remembers its source', B[0], narrow ? h * 0.98 : h * 0.95, fs, e < 0.35 ? MUTE : GOLD, 'center');
     val.textContent = 'Time with the idea: ' + stops[Math.round(t * (stops.length - 1))];
   };
-  inp.addEventListener('input', () => { t = inp.value / 100; st.draw(); });
+  // the picture follows the slider with a little weight, so growth reads as growth
+  const follow = () => { t += (goal - t) * 0.16; if (Math.abs(goal - t) < 0.002) t = goal; st.draw(); raf = t === goal ? 0 : requestAnimationFrame(follow); };
+  inp.addEventListener('input', () => { goal = inp.value / 100; inp.setAttribute('aria-valuetext', stops[Math.round(goal * (stops.length - 1))]); if (RM) { t = goal; st.draw(); } else if (!raf) raf = requestAnimationFrame(follow); });
 }
 
 /* Study 2: four parameters */
 function knobs(el) {
   const ins = [...el.querySelectorAll('input')], val = el.querySelector('.val');
-  const p = { hue: 200, count: 8, size: 1, rot: 0 };
+  const p = { hue: 200, count: 8, size: 1, rot: 0 }; let run = 0;
   const st = mount(el, w => w < 640 ? 1.05 : 0.42);
   const read = () => { p.hue = +ins[0].value; p.count = +ins[1].value; p.size = ins[2].value / 100; p.rot = ins[3].value / 100 * TAU; };
   st.draw = () => {
@@ -124,10 +126,12 @@ function knobs(el) {
     }
     val.textContent = `${cols * rows} outputs, one picture`;
   };
-  ins.forEach(i => i.addEventListener('input', () => { read(); st.draw(); }));
+  ins.forEach(i => i.addEventListener('input', () => { cancelAnimationFrame(run); read(); st.draw(); }));
   el.querySelector('.bt').addEventListener('click', () => {
-    ins[0].value = Math.random() * 360 | 0; ins[1].value = 4 + Math.random() * 12 | 0; ins[2].value = 70 + Math.random() * 60 | 0; ins[3].value = Math.random() * 100 | 0;
-    read(); st.draw();
+    const from = ins.map(i => +i.value), to = [Math.random() * 360, 4 + Math.random() * 12, 70 + Math.random() * 60, Math.random() * 100], t0 = performance.now();
+    cancelAnimationFrame(run);
+    const go = now => { const k = RM ? 1 : Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - k, 3); ins.forEach((i, n) => { i.value = from[n] + (to[n] - from[n]) * e; }); read(); st.draw(); if (k < 1) run = requestAnimationFrame(go); };
+    run = requestAnimationFrame(go);
   });
   read();
 }
@@ -190,7 +194,7 @@ function chain(el) {
   const blocks = [];
   let shake = 0, msg = '', msgT = 0, raf = 0, made = 0;
   const st = mount(el, w => w < 640 ? 0.9 : 0.34);
-  const start = new Date(2026, 11, 22);
+  const start = new Date(2026, 8, 22);
   const mint = () => {
     const d = new Date(start.getTime() + made * 86400000 * 37);
     blocks.push({ seed: 13 + made * 7, date: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), born: performance.now() });
@@ -211,14 +215,14 @@ function chain(el) {
     const oy = Math.max(24, (h - rows * (bh + gap) - 40) / 2);
     const vis = blocks.slice(-cols * Math.max(1, Math.floor((h - 60) / (bh + gap))));
     vis.forEach((b, i) => {
-      const cx = (w - (cols * bw + (cols - 1) * gap)) / 2 + (i % cols) * (bw + gap), cy = oy + Math.floor(i / cols) * (bh + gap);
+      const row = Math.min(cols, vis.length), cx = (w - (row * bw + (row - 1) * gap)) / 2 + (i % cols) * (bw + gap), cy = oy + Math.floor(i / cols) * (bh + gap);
       const k = RM ? 1 : Math.min(1, (now - b.born) / 600), ease = 1 - Math.pow(1 - k, 3);
       const sx = now < shake && b === blocks[blocks.length - 1] ? Math.sin(now / 28) * 6 * (shake - now) / 500 : 0;
       x.save(); x.globalAlpha = ease; x.translate(cx + sx, cy + (1 - ease) * -24);
       x.strokeStyle = 'rgba(241,233,214,.35)'; x.lineWidth = 1; x.strokeRect(0, 0, bw, bh);
       hollow(x, bw / 2, bw / 2 + 6, bw - 12, { hue: b.seed * 41 % 360, count: 6 + b.seed % 6, size: 1, rot: b.seed });
-      label(x, b.date, 6, bh - 22, 11.5, SOFT);
-      label(x, 'Chista', 6, bh - 8, 11.5, GOLD, 'left', 600);
+      label(x, b.date, 6, bh - 22, 13, SOFT);
+      label(x, 'Chista', 6, bh - 6, 13, GOLD, 'left', 600);
       x.restore();
       if (i % cols) { x.strokeStyle = 'rgba(201,162,75,.6)'; x.beginPath(); x.moveTo(cx - gap, cy + bh / 2); x.lineTo(cx, cy + bh / 2); x.stroke(); }
     });

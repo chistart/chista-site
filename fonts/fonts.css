@@ -1,8 +1,8 @@
-@font-face{font-family:'Inter Tight';font-weight:400;font-display:swap;src:url(inter-tight-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter Tight';font-weight:500;font-display:swap;src:url(inter-tight-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter Tight';font-weight:600;font-display:swap;src:url(inter-tight-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2')}
-@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(ibm-plex-mono-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url(ibm-plex-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(inter-tight.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(inter-tight-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+@font-face{font-family:'Inter Tight';font-weight:100 900;font-display:swap;src:url(inter-tight-arrows.woff2) format('woff2');unicode-range:U+2190,U+2192,U+2197,U+25B6}
+@font-face{font-family:'Newsreader';font-weight:200 800;font-display:swap;src:url(newsreader.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Newsreader';font-weight:200 800;font-display:swap;src:url(newsreader-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(newsreader-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;font-display:swap;src:url(newsreader-italic-ext.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-017F}
+@font-face{font-family:'Shippori Mincho';font-weight:500;font-display:swap;src:url(shippori-mincho-jp.woff2) format('woff2');unicode-range:U+3000-9FFF}

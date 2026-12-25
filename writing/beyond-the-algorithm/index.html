@@ -23,7 +23,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .mast h1 em{font-style:italic;color:var(--red)}
 .mast .sub{margin:28px 0 0;font-size:clamp(20px,2vw,30px);line-height:1.3;max-width:760px;font-style:italic;color:var(--soft)}
 .mast .sub span{background:var(--paper);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em}
-.meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 36px;font-family:var(--ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-top:1px solid #1B191733;padding-top:16px;background:var(--paper)}
+.meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 36px;font-family:var(--ui);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-top:1px solid rgba(241,233,214,.2);padding-top:16px;background:var(--paper)}
 .meta b{color:var(--ink);font-weight:500}
 .toc{list-style:none;padding:0;margin:0 auto;width:var(--col);padding:70px 0 20px;columns:2;column-gap:40px;font-size:17px}
 .toc li{break-inside:avoid;margin:0 0 8px}.toc a{text-decoration:none;display:flex;gap:12px}.toc a span{font-family:var(--ui);font-size:11px;letter-spacing:.12em;color:var(--red);width:30px;flex:none;padding-top:5px}
@@ -36,7 +36,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .sec p{margin:0 0 1.05em;hyphens:auto;-webkit-hyphens:auto}
 .lede::first-letter{float:left;font-size:5.6em;line-height:.78;padding:.06em .1em 0 0;color:var(--red)}
 .srcs{font-family:var(--ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:24px!important}
-.srcs a{display:inline-block;min-width:22px;text-align:center;text-decoration:none;border:1px solid #1B191726;border-radius:20px;padding:1px 6px;margin:2px;letter-spacing:.04em;color:var(--soft)}
+.srcs a{display:inline-block;min-width:22px;text-align:center;text-decoration:none;border:1px solid rgba(241,233,214,.2);border-radius:20px;padding:1px 6px;margin:2px;letter-spacing:.04em;color:var(--soft)}
 .srcs a:hover{border-color:var(--red);color:var(--red)}
 .pull{margin:1.6em -6vw;padding:0;font-size:clamp(30px,3.6vw,50px);line-height:1.1;font-style:italic;letter-spacing:-.01em;color:var(--ink);border:0;position:relative}
 .pull::before{content:'';display:block;width:56px;height:2px;background:var(--red);margin:0 0 22px}
@@ -44,7 +44,7 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
 .fig{margin:56px 0 64px;width:var(--wide);position:relative;left:50%;transform:translateX(-50%)}
 .fig .fwrap{position:relative;overflow:hidden;border-radius:2px}
 .fig.night .fwrap{background:var(--night)}
-.fig.paper .fwrap{background:var(--paper);box-shadow:inset 0 0 0 1px #1B19171a}
+.fig.paper .fwrap{background:var(--paper);box-shadow:inset 0 0 0 1px rgba(241,233,214,.2)}
 .fig .cv{width:100%;aspect-ratio:1.9;position:relative}
 .fig .cv.sq{aspect-ratio:1}
 .fig canvas{display:block}
@@ -52,24 +52,24 @@ figcaption{display:grid;grid-template-columns:72px 1fr;gap:14px;font-family:var(
 figcaption>span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);padding-top:2px}
 figcaption em{font-style:normal;color:var(--ink)}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;margin:14px 0 0;font-family:var(--ui)}
-.bt{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #1B191740;border-radius:30px;padding:9px 16px;transition:all .3s}
+.bt{font-family:var(--ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(241,233,214,.45);border-radius:30px;padding:9px 16px;transition:all .3s}
 .bt:hover,.bt.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .sl{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
-.sl input{-webkit-appearance:none;appearance:none;width:min(260px,50vw);height:2px;background:#1B191740;outline:0}
+.sl input{-webkit-appearance:none;appearance:none;width:min(260px,50vw);height:2px;background:rgba(241,233,214,.45);outline:0}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--red)}
 .sl input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}
 .val{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);min-width:64px}
 
 .trip .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vw,32px)}
 .trip .tri>div{display:flex;flex-direction:column}
-.trip .cv{box-shadow:inset 0 0 0 1px #1B19171a;background:var(--paper)}
+.trip .cv{box-shadow:inset 0 0 0 1px rgba(241,233,214,.2);background:var(--paper)}
 .trip h4{font-weight:400;font-size:24px;margin:16px 0 4px;font-style:italic}
 .trip p{font-family:var(--ui);font-size:13px;line-height:1.55;color:var(--soft);margin:0 0 14px;flex:1}
 .trip .bt,.trip .sl{align-self:flex-start}
 .trip .fwrap,.fig.trip .fwrap{background:none}
 
 .tl{position:relative;height:440px;margin:0 5%}
-.tl-axis{position:absolute;left:0;right:0;top:50%;height:1px;background:#1B191733}
+.tl-axis{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(241,233,214,.2)}
 .tl-axis i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform 2.6s var(--out)}
 .tl.on .tl-axis i{transform:scaleX(1)}
 .tl-it{position:absolute;left:var(--p);top:50%;width:0;opacity:0;transition:opacity .6s calc(var(--i)*.14s)}
@@ -85,12 +85,12 @@ figcaption em{font-style:normal;color:var(--ink)}
 
 .share{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,80px);padding:clamp(22px,4vw,56px)}
 .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:18px}
-.dots i{aspect-ratio:1;background:#1B191714;transition:background .5s calc(var(--k)*12ms)}
+.dots i{aspect-ratio:1;background:rgba(241,233,214,.08);transition:background .5s calc(var(--k)*12ms)}
 [data-fig=share].on .dots i.on{background:var(--red)}
 .share b{display:block;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;letter-spacing:-.02em}
 .share p{font-family:var(--ui);font-size:14px;color:var(--soft);margin:6px 0 0}
 
-.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#1B191726;width:var(--wide);position:relative;left:50%;transform:translateX(-50%);margin:50px 0;border:1px solid #1B191726}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(241,233,214,.2);width:var(--wide);position:relative;left:50%;transform:translateX(-50%);margin:50px 0;border:1px solid rgba(241,233,214,.2)}
 .qs .q{background:var(--paper);padding:26px 22px 30px;transition:background .4s}
 .qs .q:hover{background:#1D2A52}
 .qs i{font-family:var(--ui);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--red)}
@@ -101,15 +101,15 @@ figcaption em{font-style:normal;color:var(--ink)}
 .sign{width:var(--col);margin:60px auto 0;display:flex;align-items:flex-end;gap:16px}
 .sign img.s{height:92px}.sign img.k{width:44px;margin-bottom:8px}
 
-.back{width:var(--wide);margin:16vh auto 0;padding:56px 0 80px;border-top:1px solid #1B191733;display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,90px)}
+.back{width:var(--wide);margin:16vh auto 0;padding:56px 0 80px;border-top:1px solid rgba(241,233,214,.2);display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(30px,6vw,90px)}
 .back h3{font-family:var(--ui);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin:0 0 20px}
 .works{list-style:none;margin:0;padding:0}
-.works a{display:grid;grid-template-columns:1fr auto;column-gap:12px;text-decoration:none;padding:9px 0;border-bottom:1px solid #1B19171c;font-size:17px;line-height:1.25}
+.works a{display:grid;grid-template-columns:1fr auto;column-gap:12px;text-decoration:none;padding:9px 0;border-bottom:1px solid rgba(241,233,214,.2);font-size:17px;line-height:1.25}
 .works a:hover{color:var(--red)}
 .works b{font-weight:500;grid-column:1}.works em{grid-column:1}.works span{grid-row:1/3;grid-column:2;font-family:var(--ui);font-size:12px;color:var(--mute);align-self:center}
 .refs{list-style:none;margin:0;padding:0;font-family:var(--ui);font-size:13px;line-height:1.5}
-.refs li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid #1B19171c;scroll-margin-top:90px}
-.refs li:target{background:#B0322A12}
+.refs li{display:grid;grid-template-columns:34px 1fr;padding:7px 0;border-bottom:1px solid rgba(241,233,214,.2);scroll-margin-top:90px}
+.refs li:target{background:rgba(201,162,75,.16)}
 .refs span{color:var(--red);font-size:11px;letter-spacing:.1em;padding-top:2px}
 .refs a{text-decoration:none}.refs a:hover{color:var(--red)}
 .note{font-family:var(--ui);font-size:12px;line-height:1.6;color:var(--mute);margin-top:26px}
@@ -156,7 +156,7 @@ footer a{text-decoration:none}
  .qs{grid-template-columns:1fr 1fr}
  .trip .tri{grid-template-columns:1fr;gap:36px}
  .back{grid-template-columns:1fr}
- .pull,.coda .final{margin-left:0;margin-right:0}
+ .pull,.coda .final{margin-left:0;margin-right:0;hyphens:none;-webkit-hyphens:none}
  .tl{height:auto;margin:0;padding:24px 18px 24px 34px}
  .tl-axis{left:18px;right:auto;top:24px;bottom:24px;width:1px;height:auto}.tl-axis i{transform:scaleY(0);transform-origin:50% 0}.tl.on .tl-axis i{transform:scaleY(1)}
  .tl-it{position:relative;left:auto;top:auto;width:auto;padding:0 0 20px 16px}
@@ -171,7 +171,7 @@ footer a{text-decoration:none}
  .fig{margin:40px 0 48px}
 }
 
-:root{--disp:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#1D2A52;--ink:#F1E9D6;--soft:#CFC6B2;--mute:#9AA3C0;--line:#1E1B1824;--col:min(660px,calc(100vw - 44px));--wide:min(1240px,calc(100vw - 32px))}
+:root{--disp:'Instrument Serif',Georgia,serif;--body:'Newsreader',Georgia,serif;--ui:'IBM Plex Mono',ui-monospace,monospace;--paper:#1D2A52;--ink:#F1E9D6;--soft:#CFC6B2;--mute:#9AA3C0;--line:rgba(241,233,214,.18);--col:min(660px,calc(100vw - 44px));--wide:min(1240px,calc(100vw - 32px))}
 body{font-family:var(--body);font-size:clamp(18px,.55vw + 15px,21px);line-height:1.68;font-optical-sizing:auto;font-weight:380;color:var(--ink)}
 .top nav{font-size:11px;letter-spacing:.14em}
 .kick,.meta,.srcs,.back h3,footer{font-size:11px;letter-spacing:.16em}
@@ -303,11 +303,35 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
  .toc{columns:1}
 }
 
-</style><style>@media (max-width:600px){.top .sig{display:none}.top nav{gap:12px;font-size:10px;letter-spacing:.04em}.top nav a{white-space:nowrap}}@media (max-width:376px){.top nav{gap:9px;font-size:9.5px;letter-spacing:.02em}}</style></head>
+/* closing line keeps to the column, the hero square ends the title */
+.coda .final{margin-left:0;margin-right:0;hyphens:none;-webkit-hyphens:none}
+.mast h1 em{white-space:nowrap}
+.mast .sub{margin-top:.9em}.mast .meta{margin-top:20px}
+.trip .tri{grid-template-columns:repeat(3,minmax(0,1fr))}.trip .sl{max-width:100%}.trip .sl input{flex:1;min-width:0}
+.works a{grid-template-columns:minmax(0,1fr) auto}
+@media (max-width:860px){.trip .tri{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+/* figures and small print, 2026-12 */
+.bt{font-family:var(--disp);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;border:1.5px solid var(--ink);padding:9px 15px;min-height:44px;color:var(--ink);background:none;cursor:pointer;transition:background .2s,color .2s,transform .16s;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.bt:active{transform:scale(.97)}
+@media (hover:none){.bt:not(.on):hover{background:none;color:var(--ink)}}
+.sl,.val{font-family:var(--disp);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}.val::first-letter{text-transform:uppercase}
+.sl input{height:44px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat}
+.ctl{justify-content:flex-start;margin-top:16px}
+figcaption,.trip p,.pl p,.pc,.tl-it p,.share p,.qs p,.note,.refs,.sp-text dl div{font-family:var(--body)!important;letter-spacing:0}
+figcaption{font-size:14.5px;line-height:1.5}figcaption>span{font-family:var(--disp);font-size:14.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:0}
+.trip p{font-size:14.5px}.pl p{font-size:13px}.pl p span{font-size:12.5px}.pc{font-size:14px!important}.tl-it p{font-size:12.5px;line-height:1.4}.tl-it b{font-family:var(--disp);font-size:15px;font-weight:600;letter-spacing:0}.share p{font-size:15px}
+.trip .cv,.fig.paper .fwrap{box-shadow:none}
+.fig .cv{-webkit-user-select:none;user-select:none}
+.fig.paper .fwrap{overflow:visible}
+.dots.threads{display:block;margin-bottom:22px}
+.share{padding:0}
+@media (min-width:861px){.tl{margin:0 6%}.tl-it b,.tl-it em,.tl-it p{width:min(148px,13.4vw)}}
+</style><link rel="stylesheet" href="/assets/nav.css"></head>
 <body>
 <div id="progress"></div>
-<div class="top"><a class="logo" href="../../" aria-label="Chista — home"><img class="seal" src="../../seal.png" alt=""><img class="sig" src="../../sig.png" alt="Chista"></a>
-<nav><a href="../../">Works</a><a href="../../#index">Index</a><a href="/open-projects/">Open Projects</a><a class="on" href="../">Writing</a><a href="/cv/">CV</a></nav></div>
+<div class="top"><a class="logo nvl" href="/" aria-label="Chista, home"><img class="k" src="/seal.png" alt="" width="32" height="32"><img class="s sigimg" src="/sig.png" alt="" width="33" height="36"></a>
+<nav class="sn" id="nav" aria-label="Main"><a href="/">Works</a><a href="/#index">Index</a><a href="/open-projects/">Open Projects</a><a href="/writing/" class="on" aria-current="true">Writing</a><a href="/#index/about">About</a><a href="/cv/">CV</a><a href="/#index/collect">Collect</a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <header class="mast"><div class="hero" data-fig="hero"></div>
 <div class="t"><p class="kick">Essay</p><h1>Beyond the <em>Algorithm</em></h1>
 <p class="sub"><span>Generative art between artistic discovery, visual intelligence and market repetition</span></p></div>
@@ -329,7 +353,7 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 <figure class="plate rv n2 "><div class="pls"><a class="pl" href="https://archive.studiointernational.com/SICS1968/StudioInternationalCyberneticSerendipity-1968.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/cyber.jpg" alt="Jasia Reichardt (ed.), Cybernetic Serendipity: The Computer and the Arts"></div><p><b>Jasia Reichardt (ed.)</b>, <em>Cybernetic Serendipity: The Computer and the Arts</em>, 1968<span>Studio International, London</span></p></a><a class="pl" href="https://www.lacma.org/art/exhibition/coded-art-enters-computer-age-1952-1982" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/coded.jpg" alt="Leslie Jones (ed.), Coded: Art Enters the Computer Age, 1952–1982"></div><p><b>Leslie Jones (ed.)</b>, <em>Coded: Art Enters the Computer Age, 1952–1982</em>, 2023<span>LACMA / DelMonico Books</span></p></a></div></figure>
 <p>More recent exhibitions — Coded at LACMA (2023), Harold Cohen: AARON at the Whitney (2024), Vera Molnár at Centre Pompidou (2024), and Infinite Images at Toledo (2025) — situate computer-generated art within a much longer cultural history than digital collectibles.</p>
 <figure class="plate rv n2 "><div class="pls"><a class="pl" href="https://whitney.org/exhibitions/harold-cohen-aaron" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/aaron-work.jpg" alt="Harold Cohen, AARON"></div><p><b>Harold Cohen</b>, <em>AARON</em><span>Whitney Museum of American Art</span></p></a><a class="pl" href="https://infiniteimages.toledomuseum.org/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/toledo.jpg" alt="Toledo Museum of Art, Infinite Images: The Art of Algorithms, installation"></div><p><b>Toledo Museum of Art</b>, <em>Infinite Images: The Art of Algorithms, installation</em>, 2025<span></span></p></a></div></figure>
-<figure class="fig paper wide rv" data-fig="timeline"><div class="fwrap"></div><figcaption><span>Fig. 2</span>A longer history. Procedural thinking in art, a century before blockchain.</figcaption></figure>
+<figure class="fig paper wide rv" data-fig="timeline"><div class="fwrap"></div><figcaption><span>Fig. 2</span><div>A longer history. Procedural thinking in art, a century before blockchain.</div></figcaption></figure>
 <p class="srcs">Sources <a href="#R04">4</a> <a href="#R05">5</a> <a href="#R09">9</a> <a href="#R06">6</a> <a href="#R07">7</a> <a href="#R08">8</a> <a href="#R25">25</a> <a href="#R26">26</a></p>
 </section>
 <section class="sec" id="s3"><header class="sh rv"><span class="num">03<i>/ 12</i></span><h2>Generating images versus thinking visually</h2></header>
@@ -339,7 +363,7 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 <p>This does not mean that a programmer without formal artistic training cannot become an exceptional artist. Mathematics and computation can themselves lead to visual discoveries that an academically trained painter might never have imagined. Nor does a traditional artistic education guarantee originality. The distinction is not between two professions, but between different forms of knowledge and the depth with which they interact.</p>
 <p>Paul Klee’s investigations at the Bauhaus are particularly relevant here. His teaching approached visual elements as dynamic relationships rather than merely decorative components. His 1925 Pedagogical Sketchbook demonstrates how artistic practice can emerge from a systematic understanding of visual phenomena.</p>
 <p>Visual knowledge becomes a framework through which the artist can discover possibilities. A technically sophisticated algorithm may generate millions of different compositions while remaining confined to a narrow conceptual universe. Conversely, an extremely simple algorithm may open a profound artistic territory. Technical complexity and artistic complexity are not interchangeable.</p>
-<figure class="fig paper wide rv" data-fig="venn"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 3</span><div><span class="vcap" data-d="Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.">Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it.</span></div></figcaption></figure>
+<figure class="fig paper wide rv" data-fig="venn"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 3</span><div><span class="vcap" data-d="Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it away and watch what grows in the middle.">Four forms of knowledge. Discovery happens where they overlap — rarely in any one of them alone. Touch a circle, or drag it away and watch what grows in the middle.</span></div></figcaption></figure>
 <p class="srcs">Sources <a href="#R10">10</a> <a href="#R28">28</a> <a href="#R29">29</a></p>
 </section>
 <section class="sec" id="s4"><header class="sh rv"><span class="num">04<i>/ 12</i></span><h2>The algorithm existed before the software</h2></header>
@@ -350,7 +374,7 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 <div data-fig="chance"><div class="cv sq"></div><h4>i. Chance, read from a list</h4><p>Odd digit: fill the square. Even digit: leave it empty. The digits of π stand in for a telephone directory.</p><button class="bt">Read the next page</button></div>
 <div data-fig="instruction"><div class="cv sq"></div><h4>ii. An instruction, delegated</h4><p>“Lines, none of them short, none of them straight, each one touching another.” Every hand that follows it draws a different work. Tap the paper to add a hand.</p><button class="bt">Give it to another hand</button></div>
 <div data-fig="interrupt"><div class="cv sq"></div><h4>iii. Order, interrupted</h4><p>A strict grid of strokes; then rotation and absence are allowed in, a little at a time. Drag across it to cut your own interruptions.</p><label class="sl"><span>Calm</span><input type="range" min="0" max="100" value="35" aria-label="Disorder"><span>Restless</span></label></div>
-</div><figcaption><span>Fig. 4</span>Three algorithms that need no computer. Studies of principles described in the text, written for this essay — not reproductions of the works discussed.</figcaption></figure>
+</div><figcaption><span>Fig. 4</span><div>Three algorithms that need no computer. Studies of principles described in the text, written for this essay — not reproductions of the works discussed.</div></figcaption></figure>
 <p>These practices reveal that algorithmic thinking is not dependent on programming. The essential principle is the formulation of a system through which an artwork can emerge. Philip Galanter’s 2003 essay situates the autonomous system, rather than a specific technology, at the centre of generative art. Boden and Edmonds explore related distinctions in their 2009 study.</p>
 <figure class="plate rv n2 pair"><div class="pls"><a class="pl" href="https://massmoca.org/event/walldrawing85/" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/lewitt85.jpg" alt="Sol LeWitt, Wall Drawing 85"></div><p><b>Sol LeWitt</b>, <em>Wall Drawing 85</em>, 1971<span>Installation, MASS MoCA</span></p></a><a class="pl" href="https://artport.whitney.org/commissions/softwarestructures2016/_85/comments.html" target="_blank" rel="noopener"><div class="pi"><img loading="lazy" src="img/reas85.jpg" alt="Casey Reas, Wall Drawing #85, implemented as software"></div><p><b>Casey Reas</b>, <em>Wall Drawing #85, implemented as software</em>, 2004<span>{Software} Structures, Whitney Artport</span></p></a></div><figcaption class=pc>One instruction, two materials. LeWitt’s Wall Drawing 85 in coloured pencil on a wall, and the same text run as software by Casey Reas in 2004, with LeWitt’s permission.</figcaption></figure>
 <p>An algorithm is not inherently digital. It can be an instruction, a sequence of gestures, a mathematical relationship or an arrangement of physical materials. What computation changes is the scale, speed, complexity and potential autonomy with which such systems can operate.</p>
@@ -389,7 +413,7 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 <p>But being the first to introduce an aesthetic into a particular market is not the same as inventing it. A visual language may appear new within a community simply because that community is unfamiliar with its historical precedents. Geometric abstraction, optical interference, colour-field relationships, systematic repetition, controlled randomness and combinatorial structures were already subjects of extensive artistic research decades before NFTs existed.</p>
 <p>What matters is not simply whether an artist can reproduce these principles computationally, but whether their intervention contributes something meaningful to the investigation. A signature style should ideally be the consequence of an artistic journey, rather than a commercial decision made at its beginning.</p>
 <p>Today, I sometimes feel that the opposite is happening. The market discovers a recognizable formula, rewards it and consequently discourages the artist from moving beyond it. The result is a peculiar form of artistic imprisonment: the artist becomes commercially dependent on the very language they once discovered. Their most successful aesthetic becomes the boundary of their future imagination.</p>
-<figure class="fig paper wide rv" data-fig="repetition"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 9</span><div>Two kinds of repetition over six years. Above, a formula is re-coloured. Below, a single question keeps changing its form.</div></figcaption></figure>
+<figure class="fig paper wide rv" data-fig="repetition"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 9</span><div>Two kinds of repetition over six years. Above, a formula is re-coloured. Below, a single question keeps changing its form. <em>Tap to watch the six years again.</em></div></figcaption></figure>
 <p class="srcs">Sources <a href="#R09">9</a> <a href="#R26">26</a> <a href="#R20">20</a> <a href="#R23">23</a></p>
 </section>
 <section class="sec" id="s8"><header class="sh rv"><span class="num">08<i>/ 12</i></span><h2>Repetition as research versus repetition as production</h2></header>
@@ -410,10 +434,10 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 <figure class="fig paper wide rv" data-fig="share"><div class="share">
 <div><div class="dots" data-p="86"></div><b>86%</b><p>of monetary sales volume went to the top 10% of sellers.</p></div>
 <div><div class="dots" data-p="92"></div><b>92%</b><p>of volume came from the top 10% of buyers.</p></div>
-</div><figcaption><span>Fig. 10</span>Six NFT art marketplaces, transactions through August 2022 (R23). Each square is one percent of total volume. Historical figures, not a current estimate.</figcaption></figure>
+</div><figcaption><span>Fig. 10</span><div>Six NFT art marketplaces, transactions through August 2022 (R23). Each thread is one percent of total volume. Historical figures, not a current estimate.</div></figcaption></figure>
 <p>These figures do not demonstrate that successful artists lack artistic merit, nor do they establish that concentrated collecting is necessarily fraudulent. They do challenge the assumption that decentralized infrastructure automatically produces a decentralized cultural or economic environment.</p>
 <p>When the market rewards a particular aesthetic, artists may be encouraged to reproduce it. Collectors become familiar with that aesthetic. Platforms recognize its commercial potential and provide further visibility. A feedback loop emerges. Instead of generating new artistic possibilities, the market may generate increasingly recognizable commodities.</p>
-<figure class="fig night wide rv" data-fig="market"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 11</span><div>The market as an invisible algorithm: a loop that rewards what it already recognises.</div></figcaption></figure>
+<figure class="fig night wide rv" data-fig="market"><div class="fwrap"><div class="cv"></div></div><figcaption><span>Fig. 11</span><div>The market as an invisible algorithm: a loop that rewards what it already recognises. Forty-odd different works go round; at every station each one becomes a little more like the rest. <em>Tap to send in something new.</em></div></figcaption></figure>
 <p>The paradox is that one of the most experimental artistic mediums in history can become commercially dependent on predictability.</p>
 <p class="srcs">Sources <a href="#R22">22</a> <a href="#R23">23</a> <a href="#R24">24</a></p>
 </section>
@@ -597,57 +621,69 @@ function timeline(el) {
 function venn(el) {
   const box = $('.cv', el), cap = $('.vcap', el);
   const C = [
-    ['Visual intelligence', 'form · perception', '#B0322A', 'Years of drawing and looking: a memory of how forms, rhythm, space and colour behave.'],
-    ['Computation', 'rules · systems', '#2E3A6B', 'The capacity to state a process precisely enough that it can run without you.'],
-    ['Concept', 'meaning · inquiry', '#D9A441', 'The question the work is asking — the reason it exists at all.'],
-    ['Material research', 'medium · process', '#2F7F7A', 'Inventing the brush, the paper, the physics: the instrument itself.']
-  ];
-  let hot = -1, hp = [0, 0, 0, 0], drag = -1;
+    { n: 'Visual intelligence', s: 'Form and perception', c: '#EE7462', d: 'Years of drawing and looking: a memory of how forms, rhythm, space and colour behave.' },
+    { n: 'Computation', s: 'Rules and systems', c: '#93A6F5', d: 'The capacity to state a process precisely enough that it can run without you.' },
+    { n: 'Concept', s: 'Meaning and inquiry', c: '#EDBB55', d: 'The question the work is asking — the reason it exists at all.' },
+    { n: 'Material research', s: 'Medium and process', c: '#5CC2B4', d: 'Inventing the brush, the paper, the physics: the instrument itself.' }
+  ].map(c => ({ ...c, ox: 0, oy: 0, vx: 0, vy: 0, hot: 0, x: 0, y: 0 }));
+  let hot = -1, drag = -1, R = 0, grow = 0;
+  /* every kind of knowledge has its own way of filling a circle */
+  function texture(i, r, d) {
+    const cv = document.createElement('canvas'), S = Math.ceil(r * 2 + 4); cv.width = cv.height = S * d;
+    const x = cv.getContext('2d'), rnd = rng(31 + i * 17), nz = noise1(5 + i); x.scale(d, d); x.translate(S / 2, S / 2);
+    x.beginPath(); x.arc(0, 0, r, 0, TAU); x.clip(); x.strokeStyle = x.fillStyle = C[i].c; x.globalAlpha = .13; x.fillRect(-r, -r, 2 * r, 2 * r);
+    x.globalAlpha = .85; x.lineWidth = 1.15; x.lineCap = 'round'; const g = r / 15;
+    if (i === 0) for (let y = -r - 30; y < r + 30; y += g * .95) { x.beginPath(); for (let u = -r; u <= r; u += 5) { const yy = y + nz(u / r * 1.9 + y / r * 1.3 + 9) * r * .3 + nz(u / r * 5 + y * .05 + 40) * 2; u === -r ? x.moveTo(u, yy) : x.lineTo(u, yy); } x.stroke(); }
+    else if (i === 1) for (let a = -15; a <= 15; a++) for (let b = -15; b <= 15; b++) { const X = a * g, Y = b * g, q = (a * a + b * b * 3 + a * b) % 7; x.strokeRect(X - g * .3, Y - g * .3, g * .6, g * .6); if (q === 0) x.fillRect(X - g * .3, Y - g * .3, g * .6, g * .6); }
+    else if (i === 2) for (let k = 0; k < 110; k++) { const a = k / 110 * TAU, r0 = r * (.12 + (k % 5) * .11), r1 = r * (k % 2 ? .97 : .8); x.beginPath(); x.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); x.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); x.stroke(); }
+    else for (let k = 0; k < 2600; k++) { const a = rnd() * TAU, q = Math.pow(rnd(), .42) * r; x.globalAlpha = .35 + rnd() * .65; x.beginPath(); x.arc(Math.cos(a) * q, Math.sin(a) * q, .5 + rnd() * rnd() * 2.4, 0, TAU); x.fill(); }
+    x.globalAlpha = 1; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, r - 1, 0, TAU); x.stroke();
+    return cv;
+  }
   const s = canvasFig(box, {
-    loop: true, aspect: w => w < 600 ? .95 : 1.9,
+    loop: true, aspect: w => w < 600 ? .78 : 1.75,
+    resize(s) { R = s.w < 600 ? Math.min(s.w * .29, s.h * .24) : s.h * .29; const d = Math.min(2, devicePixelRatio || 1); C.forEach((c, i) => { c.tex = texture(i, R, d); }); },
     draw(s, dt) {
-      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
-      const R = Math.min(w, h) * .27, cxm = w / 2, cym = h / 2, off = R * .62;
-      cx.globalCompositeOperation = 'multiply';
-      for (let i = 0; i < 4; i++) {
-        if (drag !== i && C[i].ox) { C[i].ox *= .985; C[i].oy *= .985; }
-        hp[i] += ((hot === i ? 1 : 0) - hp[i]) * Math.min(1, dt * 6 || 1);
-        const a = i * TAU / 4 - Math.PI / 4 + Math.sin(t * .3 + i) * .05;
-        const r = R * (1 + hp[i] * .08) * (1 + .02 * Math.sin(t * .7 + i * 2));
-        const x = cxm + Math.cos(a) * off + (C[i].ox || 0), y = cym + Math.sin(a) * off + (C[i].oy || 0);
-        const g = cx.createRadialGradient(x, y, r * .1, x, y, r);
-        g.addColorStop(0, C[i][2] + (hot < 0 || hot === i ? '88' : '33')); g.addColorStop(1, C[i][2] + (hot < 0 || hot === i ? '55' : '22'));
-        cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.fill();
-        C[i].pos = [x + Math.cos(a) * r * .5, y + Math.sin(a) * r * .5, x, y, r];
+      const { cx, w, h, t } = s, narrow = w < 600; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const X = w / 2, Y = h / 2, off = R * .74, S = Math.ceil(R * 2 + 4); let far = 0;
+      C.forEach((c, i) => {
+        if (drag !== i) { c.vx += (-c.ox * 34 - c.vx * 9) * dt; c.vy += (-c.oy * 34 - c.vy * 9) * dt; c.ox += c.vx * dt; c.oy += c.vy * dt; }
+        c.hot += ((hot === i ? 1 : 0) - c.hot) * Math.min(1, dt * 9 || 1);
+        const a = [-.75, -.25, .25, .75][i] * Math.PI;
+        c.x = X + Math.cos(a) * off + c.ox; c.y = Y + Math.sin(a) * off + c.oy; far = Math.max(far, Math.hypot(c.x - X, c.y - Y));
+        cx.save(); cx.translate(c.x, c.y); cx.rotate((RM ? 0 : t * [.02, 0, .035, -.015][i])); cx.scale(1 + c.hot * .05, 1 + c.hot * .05);
+        cx.globalAlpha = hot < 0 || hot === i ? .95 : .4; cx.globalCompositeOperation = 'lighter'; cx.drawImage(c.tex, -S / 2, -S / 2, S, S); cx.restore();
+      });
+      cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
+      /* discovery: it only grows where all four meet, and grows with the overlap */
+      const meet = Math.max(0, R - far) / R; grow += (meet - grow) * Math.min(1, dt * 7 || 1); const G = R * (grow * 1.35 + .02);
+      if (G > 5) {
+        cx.save(); cx.translate(X, Y); cx.fillStyle = PAPER; cx.beginPath(); cx.arc(0, 0, G * 1.1, 0, TAU); cx.fill();
+        for (let k = 0; k < 4; k++) { const n = 9 + k * 4, r = G * (1 - k * .2); cx.strokeStyle = C[k].c; cx.lineWidth = 1.6; cx.save(); cx.rotate((RM ? 0 : t * (k % 2 ? -.16 : .16)) + k);
+          for (let q = 0; q < n; q++) { cx.rotate(TAU / n); cx.beginPath(); cx.moveTo(0, r * .16); cx.bezierCurveTo(r * .3, r * .45, r * .16, r * .85, 0, r); cx.bezierCurveTo(-r * .16, r * .85, -r * .3, r * .45, 0, r * .16); cx.stroke(); } cx.restore(); }
+        cx.fillStyle = INK; cx.beginPath(); cx.arc(0, 0, G * .1, 0, TAU); cx.fill(); cx.restore();
       }
-      cx.globalCompositeOperation = 'source-over';
-      const fs = Math.max(13, Math.min(22, w / 34));
-      cx.textAlign = 'center';
-      for (let i = 0; i < 4; i++) {
-        const [x, y] = C[i].pos;
-        cx.fillStyle = INK; cx.font = `400 ${fs}px "Inter Tight", sans-serif`; cx.fillText(C[i][0], x, y);
-        cx.fillStyle = '#CFC6B2'; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.fillText(C[i][1].toUpperCase(), x, y + fs * .9);
-      }
-      const pulse = 1 + .06 * Math.sin(t * 1.6);
-      cx.fillStyle = PAPER; cx.beginPath(); cx.arc(cxm, cym, R * .2 * pulse, 0, TAU); cx.fill();
-      cx.strokeStyle = RED; cx.lineWidth = 1; cx.stroke();
-      cx.fillStyle = RED; cx.font = `500 ${fs * .5}px "IBM Plex Mono", monospace`;
-      cx.fillText('ARTISTIC', cxm, cym - 1); cx.fillText('DISCOVERY', cxm, cym + fs * .6);
+      const fs = narrow ? 16 : Math.max(17, Math.min(25, w / 48)), ss = Math.max(12.5, fs * .6);
+      C.forEach((c, i) => {
+        const L = i === 0 || i === 3, up = i < 2; let x, y;
+        if (narrow) { cx.textAlign = L ? 'left' : 'right'; x = L ? 4 : w - 4; y = up ? fs + 4 : h - ss - 10; }
+        else { cx.textAlign = L ? 'right' : 'left'; x = X + (L ? -1 : 1) * (off * .71 + R + 34); y = Y + (up ? -1 : 1) * off * .74; }
+        cx.globalAlpha = hot < 0 || hot === i ? 1 : .45; cx.fillStyle = c.c; cx.font = `600 ${fs}px "Inter Tight", sans-serif`; cx.fillText(c.n, x, y);
+        cx.fillStyle = '#CFC6B2'; cx.font = `500 ${ss}px "Inter Tight", sans-serif`; cx.fillText(c.s, x, y + ss * 1.45);
+      });
+      cx.globalAlpha = 1;
     }
   });
-  function pick(e) {
-    const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; let best = -1, bd = 1e9;
-    C.forEach((c, i) => { if (!c.pos) return; const d = Math.hypot(x - c.pos[2], y - c.pos[3]); if (d < c.pos[4] && d < bd) { bd = d; best = i; } });
-    return best;
-  }
+  const at = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const pick = e => { const [x, y] = at(e); let b = -1, bd = R; C.forEach((c, i) => { const d = Math.hypot(x - c.x, y - c.y); if (d < bd) { bd = d; b = i; } }); return b; };
+  const say = i => { hot = i; cap.textContent = i < 0 ? cap.dataset.d : C[i].d; box.style.cursor = i < 0 ? '' : 'grab'; s.kick(); };
   let lx = 0, ly = 0;
-  box.addEventListener('pointerdown', e => { drag = pick(e); lx = e.clientX; ly = e.clientY; if (drag >= 0) { hot = drag; cap.textContent = C[drag][3]; } });
-  addEventListener('pointermove', e => { if (drag < 0) return; const c = C[drag]; c.ox = (c.ox || 0) + e.clientX - lx; c.oy = (c.oy || 0) + e.clientY - ly; lx = e.clientX; ly = e.clientY; s.kick(); });
-  addEventListener('pointerup', () => { drag = -1; });
-  box.addEventListener('dblclick', () => { C.forEach(c => { c.ox = c.oy = 0; }); s.kick(); });
-  box.addEventListener('pointermove', e => { if (drag >= 0) return; const p = pick(e); if (p !== hot) { hot = p; cap.textContent = p < 0 ? cap.dataset.d : C[p][3]; s.kick(); } });
-  box.addEventListener('pointerleave', () => { hot = -1; cap.textContent = cap.dataset.d; s.kick(); });
-  box.addEventListener('click', e => { const p = pick(e); hot = p === hot ? -1 : p; cap.textContent = hot < 0 ? cap.dataset.d : C[hot][3]; s.kick(); });
+  box.addEventListener('pointerdown', e => { drag = pick(e); lx = e.clientX; ly = e.clientY; say(drag); if (drag >= 0 && e.pointerType === 'mouse') box.setPointerCapture(e.pointerId); });
+  box.addEventListener('pointermove', e => { if (drag < 0) { if (e.pointerType === 'mouse') { const p = pick(e); if (p !== hot) say(p); } return; }
+    const c = C[drag]; c.ox += e.clientX - lx; c.oy += e.clientY - ly; c.vx = c.vy = 0; lx = e.clientX; ly = e.clientY; s.kick(); });
+  const up = () => { drag = -1; if (RM) C.forEach(c => { c.ox = c.oy = 0; }); s.kick(); };
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
+  box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && drag < 0) say(-1); });
 }
 
  
@@ -665,7 +701,7 @@ function chanceFig(el) {
         if (i < shown) { if (d % 2) { cx.fillStyle = d === 1 || d === 7 ? RED : INK; cx.fillRect(x + .5, y + .5, c - 1, c - 1); } }
         else if (i < shown + 18) { cx.fillStyle = '#9AA3C0'; cx.fillText(d, x + c / 2, y + c / 2 + 1); }
       }
-      cx.strokeStyle = '#1B191733'; cx.strokeRect(m, m, n * c, n * c);
+      cx.strokeStyle = 'rgba(241,233,214,.3)'; cx.strokeRect(m, m, n * c, n * c);
     }
   });
   btn.addEventListener('click', () => { off = (off + 324) % PI_DIGITS.length; start = s.t; s.kick(); });
@@ -791,193 +827,216 @@ function hyperFig(el) {
 
  
 function materialFig(el) {
-  const box = $('.cv', el), btns = el.querySelectorAll('button[data-m]'); let mode = 0, parts = [], ca = null, caRow = 0, seedAt = null, fx = null, fy = null; const P = ptr(box);
+  const box = $('.cv', el), btns = el.querySelectorAll('button[data-m]'), P = ptr(box);
+  const COL = [NINK, '#EDBB55', '#EE7462', '#5CC2B4', '#93A6F5'];
+  let mode = 0, parts = [], ca = null, gen = 0, hold = 0, acc = 0, fx = null, fy = null;
+  const clear = s => { s.cx.globalAlpha = 1; s.cx.fillStyle = NIGHT; s.cx.fillRect(0, 0, s.w, s.h); };
   function reset(s) {
-    const R = rng(9); parts = []; for (let i = 0; i < 900; i++) { const a = R() * TAU, r = Math.sqrt(R()); parts.push({ x: s.w / 2 + Math.cos(a) * r * s.w * .6, y: s.h / 2 + Math.sin(a) * r * s.h * .6, vx: 0, vy: 0, a: R() * TAU, c: R() }); }
-    ca = null; caRow = 0;
+    const R = rng(9), n = s.w < 600 ? 900 : 1900; parts = [];
+    for (let i = 0; i < n; i++) { const a = R() * TAU, r = Math.sqrt(R()); parts.push({ x: s.w / 2 + Math.cos(a) * r * s.w * .5, y: s.h / 2 + Math.sin(a) * r * s.h * .5, vx: 0, vy: 0, c: R(), k: .62 + R() * .46, l: R() * 4 }); }
+    ca = null; gen = hold = acc = 0; clear(s);
   }
+  const hue = c => c < .56 ? COL[0] : c < .76 ? COL[1] : c < .88 ? COL[2] : c < .95 ? COL[3] : COL[4];
   const s = canvasFig(box, {
-    loop: true, aspect: w => w < 600 ? 1 : 1.9,
-    resize: reset,
+    loop: true, aspect: w => w < 600 ? 1 : 1.9, resize: reset,
     draw(s, dt) {
-      const { cx, w, h, t } = s, Rr = Math.min(w, h) * .33;
+      const { cx, w, h, t } = s, Rr = Math.min(w, h) * .34, step = dt || .016;
       if (fx === null) { fx = w / 2; fy = h / 2; }
-      const tx = P.in && mode !== 1 ? P.x : w / 2, ty = P.in && mode !== 1 ? P.y : h / 2; fx += (tx - fx) * .06; fy += (ty - fy) * .06;
-      const X = fx, Y = fy;
-      if (mode === 0) {  
-        cx.fillStyle = 'rgba(241,233,214,.22)'; cx.fillRect(0, 0, w, h);
-        for (const p of parts) {
-          const dx = p.x - X, dy = p.y - Y, d = Math.hypot(dx, dy) || 1, f = (Rr - d) * .002;
-          p.vx += dx / d * f - dy / d * .03; p.vy += dy / d * f + dx / d * .03; p.vx *= .96; p.vy *= .96; p.x += p.vx * 60 * (dt || .016); p.y += p.vy * 60 * (dt || .016);
-          cx.fillStyle = p.c < .08 ? '#E46A5E' : NINK; cx.fillRect(p.x, p.y, 1.6, 1.6);
+      const free = P.in && mode !== 1 && mode !== 2; fx += ((free ? P.x : w / 2) - fx) * Math.min(1, step * 4); fy += ((free ? P.y : h / 2) - fy) * Math.min(1, step * 4);
+      const loops = RM ? 260 : 1;
+      if (mode === 0 || mode === 3) for (let q = 0; q < loops; q++) {
+        cx.globalAlpha = 1; cx.fillStyle = mode ? 'rgba(20,29,61,.035)' : 'rgba(20,29,61,.13)'; cx.fillRect(0, 0, w, h);
+        cx.lineCap = 'round'; const f = step * 60, N = mode ? Math.min(parts.length, 620) : parts.length;
+        for (let i = 0; i < N; i++) {
+          const p = parts[i], dx = p.x - fx, dy = p.y - fy, d = Math.hypot(dx, dy) || 1, ox = p.x, oy = p.y;
+          if (mode === 0) { /* matter: pulled to a ring, stirred by its neighbours */
+            const g = (Rr * p.k - d) * .0016, sw = .045 * (p.c < .5 ? 1 : 1.5); p.vx = (p.vx + (dx / d * g - dy / d * sw) * f) * Math.pow(.965, f); p.vy = (p.vy + (dy / d * g + dx / d * sw) * f) * Math.pow(.965, f);
+            p.x += p.vx * f; p.y += p.vy * f; cx.globalAlpha = .75; cx.lineWidth = p.c > .76 ? 1.9 : 1.1;
+          } else { /* a field: no particle knows the circle, every one obeys a direction */
+            const a = Math.atan2(dy, dx) + Math.PI / 2 + (Rr * p.k - d) / Rr * -1.15 + Math.sin(d * .035 + t * .4) * .3; p.x += Math.cos(a) * 1.9 * f; p.y += Math.sin(a) * 1.9 * f; p.l -= step;
+            cx.globalAlpha = .55; cx.lineWidth = 1; if (p.l < 0 || p.x < -9 || p.x > w + 9 || p.y < -9 || p.y > h + 9) { const b = Math.random() * TAU, r = Rr * (.1 + Math.random() * 1.9); p.x = fx + Math.cos(b) * r; p.y = fy + Math.sin(b) * r; p.l = 2 + Math.random() * 4; continue; }
+          }
+          cx.strokeStyle = hue(p.c); cx.beginPath(); cx.moveTo(ox, oy); cx.lineTo(p.x + .01, p.y); cx.stroke();
         }
-      } else if (mode === 1) {  
-        cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
-        const depth = 1 + Math.floor((t * .8) % 5);
-        cx.strokeStyle = NINK; cx.lineWidth = .9;
-        const X0 = w / 2, Y0 = h / 2; (function rec(x, y, r, d) {
-          cx.globalAlpha = .25 + .15 * d; cx.beginPath(); cx.arc(x, y, r, 0, TAU); cx.stroke(); if (d >= depth || r < 3) return;
-          const n = P.in ? 3 + Math.round(P.x / w * 6) : 6, k = P.in ? .22 + P.y / h * .3 : .33;
-          for (let i = 0; i < n; i++) { const a = i * TAU / n + d * .3 + t * .05; rec(x + Math.cos(a) * r * (1 - k), y + Math.sin(a) * r * (1 - k), r * k, d + 1); }
-        })(X0, Y0, Rr, 0);
-        cx.globalAlpha = 1;
-      } else if (mode === 2) {  
-        const n = w < 600 ? 90 : 150, c = Math.min(w, h * 1.9) / n, rows = Math.floor(h / c);
-        const ox0 = (w - n * c) / 2;
-        if (P.taps.length && mode === 2) { const [qx, qy] = P.taps.pop(); P.taps.length = 0; if (ca) { const gx = Math.floor((qx - ox0) / c), gy = Math.floor(qy / c); if (gx > 1 && gx < n - 2 && gy > 1 && gy < rows - 2) { ca[gy * n + gx] = 1; caRow = Math.min(caRow, 40); } } }
-        if (!ca) { ca = new Uint8Array(n * rows); ca[Math.floor(rows / 2) * n + Math.floor(n / 2)] = 1; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h); caRow = 0; }
-        if (caRow++ < 110) {
-          const nx = new Uint8Array(ca.length);
-          for (let y = 1; y < rows - 1; y++) for (let x = 1; x < n - 1; x++) { const i = y * n + x; let k = 0; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (a || b) k += ca[i + a * n + b] ? 1 : 0;
-            nx[i] = ca[i] ? 1 : (k === 1 || k === 3) ? 1 : 0; }
-          const ox = (w - n * c) / 2;
-          for (let i = 0; i < ca.length; i++) if (nx[i] && !ca[i]) { cx.fillStyle = caRow % 9 === 0 ? '#E46A5E' : `rgba(237,231,221,${.35 + .6 * Math.max(0, 1 - caRow / 110)})`; cx.fillRect(ox + (i % n) * c, Math.floor(i / n) * c, c - .3, c - .3); }
-          ca = nx;
-        } else if (caRow > 190) ca = null;
-      } else {  
-        cx.fillStyle = 'rgba(241,233,214,.06)'; cx.fillRect(0, 0, w, h);
-        for (let i = 0; i < 240; i++) {
-          const p = parts[i]; const dx = p.x - X, dy = p.y - Y, d = Math.hypot(dx, dy) || 1, ang = Math.atan2(dy, dx) + Math.PI / 2 + (Rr - d) / Rr * .9;
-          const nx = p.x + Math.cos(ang) * 1.6, ny = p.y + Math.sin(ang) * 1.6;
-          cx.strokeStyle = p.c < .1 ? '#E46A5E' : '#EDE7DD'; cx.globalAlpha = .6; cx.lineWidth = .8; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(nx, ny); cx.stroke();
-          p.x = nx; p.y = ny; if (p.c > .97 || nx < 0 || nx > w || ny < 0 || ny > h) { const R2 = Math.random(); p.x = Math.random() * w; p.y = Math.random() * h; }
-        }
-        cx.globalAlpha = 1;
+      } else if (mode === 1) { /* recursion: a circle made of circles, breathing one level deeper and back */
+        clear(s); const deep = RM ? 4 : 2.6 + 1.5 * Math.sin(t * .4 - 1), n = P.in ? 3 + Math.round(P.x / w * 6) : 6, k = P.in ? .22 + P.y / h * .24 : .333;
+        (function rec(x, y, r, d) {
+          const a = Math.min(1, deep - d); if (a <= 0 || r < 1.4) return;
+          cx.globalAlpha = a * (d ? .9 : .6); cx.strokeStyle = COL[d % 5]; cx.lineWidth = Math.max(.7, 2 - d * .35); cx.beginPath(); cx.arc(x, y, r * (d ? .4 + .6 * a : 1), 0, TAU); cx.stroke();
+          for (let i = 0; i < n; i++) { const b = i * TAU / n + d * .3 + t * (d % 2 ? -.09 : .07); rec(x + Math.cos(b) * r * (1 - k), y + Math.sin(b) * r * (1 - k), r * k, d + 1); }
+          if (n * k < 2.4) rec(x, y, r * (1 - 2 * k), d + 1.5 | 0);
+        })(w / 2, h / 2, Math.min(w, h) * .44, 0);
+      } else { /* a cellular automaton that has never heard of a circle, and draws one */
+        const c = w < 600 ? 4 : 5, n = Math.ceil(w / c), m = Math.ceil(h / c);
+        if (!ca) { clear(s); ca = new Uint8Array(n * m); ca[(m >> 1) * n + (n >> 1)] = 1; gen = 0; hold = 0; }
+        if (P.taps.length) { const [qx, qy] = P.taps.pop(); P.taps.length = 0; const i = Math.floor(qy / c) * n + Math.floor(qx / c); if (ca[i] === 0) { ca[i] = 1; hold = 0; gen = Math.min(gen, 30); cx.fillStyle = COL[2]; cx.fillRect((i % n) * c, Math.floor(i / n) * c, c - .8, c - .8); } }
+        const lim = Math.floor(m * .47); acc += step; const go = RM ? lim : acc > .05 ? 1 : 0; if (go) acc = 0;
+        for (let q = 0; q < go && gen < lim; q++) { gen++; const nx = ca.slice(), rad = Math.floor(gen / 6) % 5; cx.fillStyle = COL[[0, 1, 0, 2, 3][rad]]; cx.globalAlpha = .55 + .45 * ((gen % 6) / 5);
+          for (let y = 1; y < m - 1; y++) for (let x = 1; x < n - 1; x++) { const i = y * n + x; if (ca[i]) continue; const o = ca[i - n] + ca[i + n] + ca[i - 1] + ca[i + 1], g = ca[i - n - 1] + ca[i - n + 1] + ca[i + n - 1] + ca[i + n + 1];
+            if ((x - n / 2) ** 2 + (y - m / 2) ** 2 > (lim + 1) ** 2 && o + g === 0) continue; if (o === 1 || (o === 0 && g === 1 && gen % 3 === 0)) { nx[i] = 1; cx.fillRect(x * c, y * c, c - .8, c - .8); } } ca = nx; }
+        if (gen >= lim && !RM && (hold += step) > 5) ca = null;
       }
+      cx.globalAlpha = 1;
     }
   });
-  btns.forEach(b => b.addEventListener('click', () => { mode = +b.dataset.m; btns.forEach(x => x.classList.toggle('on', x === b)); s.cx.fillStyle = NIGHT; s.cx.fillRect(0, 0, s.w, s.h); reset(s); P.taps.length = 0; s.kick(); }));
+  btns.forEach(b => b.addEventListener('click', () => { mode = +b.dataset.m; btns.forEach(x => x.classList.toggle('on', x === b)); P.taps.length = 0; reset(s); s.kick(); }));
 }
 
  
 function processFig(el) {
   const box = $('.cv', el);
-  const S = [['Question', 'intention'], ['Invent', 'instrument'], ['Experiment', 'behaviour'], ['Evaluate', 'refinement'], ['Discover', 'new language']];
+  const S = [['Question', 'Intention'], ['Invent', 'Instrument'], ['Experiment', 'Behaviour'], ['Evaluate', 'Refinement'], ['Discover', 'New language']];
+  const COL = [INK, '#EDBB55', '#EE7462', '#5CC2B4', '#93A6F5'];
+  /* one form per turn of the loop; each is grown out of the last one, never restarted */
+  const F = [[0, .02, 3, 0, 1], [3, .22, 6, .04, 2], [5, .3, 10, .1, 3], [4, .16, 16, .16, 4], [7, .34, 14, .07, 2], [2, .3, 9, .2, 5]];
   canvasFig(box, {
-    loop: true, aspect: w => w < 600 ? .85 : 2.3,
+    loop: true, aspect: w => w < 600 ? .8 : 1.9,
     draw(s) {
-      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
-      const narrow = w < 600, R = narrow ? Math.min(w, h) * .27 : h * .36, X = w / 2, Y = h / 2 + (narrow ? 0 : 4);
-      const sx = narrow ? 1 : Math.min(2.4, w / h * .9);
-      const pt = a => [X + Math.cos(a) * R * sx, Y + Math.sin(a) * R];
-      cx.strokeStyle = '#1B191744'; cx.lineWidth = 1; cx.setLineDash([2, 5]);
-      cx.beginPath(); for (let i = 0; i <= 200; i++) { const [x, y] = pt(i / 200 * TAU); i ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); cx.setLineDash([]);
-      const head = (t * .22) % 1;
-      for (let k = 0; k < 40; k++) { const u = head - k * .004, [x, y] = pt(u * TAU - Math.PI / 2); cx.fillStyle = RED; cx.globalAlpha = 1 - k / 40; cx.beginPath(); cx.arc(x, y, 3.2 * (1 - k / 50), 0, TAU); cx.fill(); }
-      cx.globalAlpha = 1;
-      const fs = Math.max(15, Math.min(24, w / 40));
+      const { cx, w, h, t } = s, narrow = w < 600; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const X = w / 2, Y = h / 2, Ry = narrow ? h * .36 : h * .37, Rx = narrow ? w * .265 : Math.min(w * .29, Ry * 1.55), at = a => [X + Math.cos(a) * Rx, Y + Math.sin(a) * Ry];
+      const lap = RM ? 2.55 : t * .1, u = lap % 1, g = Math.floor(lap), A = F[g % F.length], B = F[(g + 1) % F.length];
+      const e = Math.max(0, Math.min(1, (u - .2) / .7)), k = e * e * (3 - 2 * e);
+      cx.strokeStyle = 'rgba(241,233,214,.28)'; cx.lineWidth = 1.5; cx.beginPath(); cx.ellipse(X, Y, Rx, Ry, 0, 0, TAU); cx.stroke();
+      cx.strokeStyle = RED; cx.lineWidth = 3.5; cx.lineCap = 'round'; cx.beginPath(); cx.ellipse(X, Y, Rx, Ry, 0, -Math.PI / 2, -Math.PI / 2 + u * TAU); cx.stroke();
+      const [hx, hy] = at(u * TAU - Math.PI / 2); cx.fillStyle = RED; cx.beginPath(); cx.arc(hx, hy, 7, 0, TAU); cx.fill();
+      const M = Math.min(Rx, Ry) * .66, amp = A[1] + (B[1] - A[1]) * k, tw = A[3] + (B[3] - A[3]) * k, L = 15;
+      for (let q = 0; q < L; q++) {
+        const f = (q + 1) / L; cx.strokeStyle = COL[(q + Math.floor(q / 5) + (q / L < k ? g + 1 : g)) % 5]; cx.globalAlpha = .45 + .55 * f; cx.lineWidth = 1.5; cx.beginPath();
+        for (let j = 0; j <= 150; j++) { const a = j / 150 * TAU, w1 = Math.cos(a * A[0] + q * tw * 2.2) * (1 - k) + Math.cos(a * B[0] + q * tw * 2.2) * k, w2 = Math.sin(a * A[2] - q * tw) * (1 - k) + Math.sin(a * B[2] - q * tw) * k;
+          const r = M * f * (1 + amp * w1 * f + amp * .35 * w2 * f) / (1 + amp * .8), b = a + (RM ? 0 : t * .05) + q * tw * .6; j ? cx.lineTo(X + Math.cos(b) * r, Y + Math.sin(b) * r) : cx.moveTo(X + Math.cos(b) * r, Y + Math.sin(b) * r); }
+        cx.stroke();
+      }
+      cx.globalAlpha = 1; const fs = narrow ? 17 : Math.max(18, Math.min(28, w / 42)), ss = Math.max(12.5, fs * .58);
       S.forEach(([a, b], i) => {
-        const ang = i / S.length * TAU - Math.PI / 2, [x, y] = pt(ang), near = Math.abs(((head - i / S.length) % 1 + 1) % 1) < .12;
-        cx.fillStyle = PAPER; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill(); cx.strokeStyle = near ? RED : INK; cx.lineWidth = 1.2; cx.stroke();
-        const lx = x + (Math.cos(ang) > .3 ? 16 : Math.cos(ang) < -.3 ? -16 : 0), ly = y + (Math.sin(ang) < -.5 ? -18 : Math.sin(ang) > .5 ? 30 : 6);
-        cx.textAlign = Math.cos(ang) > .3 ? 'left' : Math.cos(ang) < -.3 ? 'right' : 'center';
-        cx.fillStyle = near ? RED : INK; cx.font = `400 ${fs}px "Inter Tight", sans-serif`; cx.fillText(a, lx, ly);
-        cx.fillStyle = '#9AA3C0'; cx.font = `400 ${fs * .5}px "IBM Plex Mono", monospace`; cx.fillText(b.toUpperCase(), lx, ly + fs * .75);
+        const ang = i / 5 * TAU - Math.PI / 2, [x, y] = at(ang), d = ((u - i / 5) % 1 + 1) % 1, on = d < .2, c = Math.cos(ang), z = Math.sin(ang);
+        cx.fillStyle = on ? RED : PAPER; cx.strokeStyle = on ? RED : INK; cx.lineWidth = 2; cx.beginPath(); cx.arc(x, y, 7, 0, TAU); cx.fill(); cx.stroke();
+        const below = z > .5, side = !narrow && Math.abs(c) > .3; let lx = x, ly;
+        if (i === 0) { cx.textAlign = 'center'; ly = y - ss - 20; } else if (narrow) { cx.textAlign = c > 0 ? 'right' : 'left'; lx = c > 0 ? w - 2 : 2; ly = below ? y + fs + 16 : y - ss - 22; } else { cx.textAlign = c > 0 ? 'left' : 'right'; lx = x + (c > 0 ? 24 : -24); ly = y + 2; }
+        cx.fillStyle = on ? RED : INK; cx.font = `600 ${fs}px "Inter Tight", sans-serif`; cx.fillText(a, lx, ly);
+        cx.fillStyle = '#CFC6B2'; cx.font = `500 ${ss}px "Inter Tight", sans-serif`; cx.fillText(b, lx, ly + ss * 1.4);
       });
-      cx.textAlign = 'center'; cx.fillStyle = '#CFC6B2'; cx.font = `500 ${fs * .7}px "Inter Tight", sans-serif`;
-      cx.fillText('each discovery opens a new question', X, Y + 5);
     }
   });
 }
 
  
 function repetitionFig(el) {
-  const box = $('.cv', el);
-  function tile(cx, x, y, s, k, research, R) {
-    cx.save(); cx.translate(x, y);
-    if (!research) {
-      const pal = [PAL[(k) % 4], PAL[(k + 1) % 4], PAL[(k + 2) % 4]];
-      cx.fillStyle = '#24346A'; cx.fillRect(0, 0, s, s);
-      cx.fillStyle = pal[0]; cx.beginPath(); cx.arc(s * .5, s * .5, s * .32, 0, TAU); cx.fill();
-      cx.fillStyle = pal[1]; cx.fillRect(s * .18, s * .62, s * .64, s * .14);
-      cx.fillStyle = pal[2]; cx.beginPath(); cx.arc(s * .5, s * .5, s * .12, 0, TAU); cx.fill();
-    } else {
-      cx.fillStyle = '#24346A'; cx.fillRect(0, 0, s, s); const st = k; cx.strokeStyle = INK; cx.fillStyle = INK; cx.lineWidth = 1;
-      if (st === 0) { cx.beginPath(); cx.arc(s * .5, s * .5, s * .32, 0, TAU); cx.stroke(); }
-      else if (st === 1) { for (let i = 0; i < 6; i++) { cx.beginPath(); cx.arc(s * .5, s * .5, s * (.08 + i * .05), 0, TAU); cx.stroke(); } }
-      else if (st === 2) { for (let i = 0; i < 9; i++) { const a = i / 9 * TAU; cx.beginPath(); cx.arc(s * .5 + Math.cos(a) * s * .2, s * .5 + Math.sin(a) * s * .2, s * .12, 0, TAU); cx.stroke(); } }
-      else if (st === 3) { for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r1 = s * .1, r2 = s * (.2 + .15 * Math.sin(i * 1.7)); cx.beginPath(); cx.moveTo(s / 2 + Math.cos(a) * r1, s / 2 + Math.sin(a) * r1); cx.lineTo(s / 2 + Math.cos(a) * r2, s / 2 + Math.sin(a) * r2); cx.stroke(); } }
-      else if (st === 4) { cx.fillStyle = RED; for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) { const dx = i - 3, dy = j - 3; if (dx * dx + dy * dy <= 10) cx.fillRect(s * (.15 + i * .1), s * (.15 + j * .1), s * .08, s * .08); } }
-      else { cx.beginPath(); for (let i = 0; i < 400; i++) { const a = i * .23, r = s * .32 * Math.sqrt(i / 400); const xx = s / 2 + Math.cos(a) * r, yy = s / 2 + Math.sin(a) * r; i ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); }
-    }
-    cx.restore();
-  }
-  canvasFig(box, {
-    loop: true, aspect: w => w < 600 ? 1.25 : 3.4,
+  const box = $('.cv', el), PB = '#F4EEDF', NV = '#1D2A52'; let start = 0;
+  const CW = [['#B0322A', '#D9A441', '#1D2A52'], ['#2F7F7A', '#E3A9A0', '#B0322A'], ['#D9A441', '#3F5BA9', '#F4EEDF'], ['#6E8B5E', '#C96A2B', '#1D2A52'], ['#3F5BA9', '#D9A441', '#B0322A'], ['#C96A2B', '#2F7F7A', '#F4EEDF']];
+  const nz = noise1(23);
+  const formula = (x, s, k) => { const [a, b, c] = CW[k]; x.fillStyle = a; x.beginPath(); x.arc(s / 2, s / 2, s * .33, 0, TAU); x.fill(); x.fillStyle = b; x.fillRect(s * .1, s * .6, s * .8, s * .15); x.fillStyle = c; x.beginPath(); x.arc(s / 2, s * .42, s * .11, 0, TAU); x.fill(); };
+  /* one question, asked six times: how can a circle open? */
+  const research = (x, s, k, p) => {
+    x.strokeStyle = x.fillStyle = NV; x.lineWidth = Math.max(1, s * .009); x.lineCap = 'round'; x.translate(s / 2, s / 2);
+    const wob = (r, q, a0, a1, am) => { x.beginPath(); for (let j = 0; j <= 80; j++) { const a = a0 + (a1 - a0) * j / 80, rr = r + nz(a * 1.4 + q * .4) * am; j ? x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : x.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.stroke(); };
+    if (k === 0) { x.lineWidth *= 2.4; wob(s * .34, 0, -1.3, -1.3 + 5.7 * p, s * .012); }
+    else if (k === 1) for (let i = 0; i < 13; i++) { const q = Math.max(0, Math.min(1, p * 2.4 - i * .1)); if (q) { x.strokeStyle = i === 7 ? '#B0322A' : NV; wob(s * (.04 + i * .026), i, i * .37, i * .37 + TAU * .86 * q, s * .05 * i / 13); } }
+    else if (k === 2) for (let i = 0; i < 24 * p; i++) { const a = i / 24 * TAU; x.strokeStyle = i % 6 === 0 ? '#2F7F7A' : NV; x.beginPath(); x.arc(Math.cos(a) * s * .19, Math.sin(a) * s * .19, s * .17, 0, TAU); x.stroke(); }
+    else if (k === 3) for (let i = 0; i < 120 * p; i++) { const a = i / 120 * TAU, r1 = s * (.13 + .04 * Math.sin(a * 5)), r2 = s * (.28 + .12 * Math.abs(nz(i * .21 + 3)) + .03 * Math.sin(i * 1.7)); x.strokeStyle = i % 9 === 0 ? '#C96A2B' : NV; x.beginPath(); x.moveTo(Math.cos(a) * r1, Math.sin(a) * r1); x.quadraticCurveTo(Math.cos(a + .2) * r2 * .7, Math.sin(a + .2) * r2 * .7, Math.cos(a + .32) * r2, Math.sin(a + .32) * r2); x.stroke(); }
+    else if (k === 4) { const n = 15, c = s * .78 / n; let q = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const u = i - 7, v = j - 7, d = Math.hypot(u, v); if (d > 7.3 || (d < 2.1)) continue; if (q++ > 170 * p) return; const over = (i + j) % 2; x.fillStyle = over ? (d > 5.6 ? '#D9A441' : NV) : (d > 5.6 ? NV : '#B0322A'); over ? x.fillRect(u * c - c * .56, v * c - c * .33, c * 1.12, c * .66) : x.fillRect(u * c - c * .33, v * c - c * .56, c * .66, c * 1.12); } }
+    else for (let i = 0; i < 230 * p; i++) { const a = i * 2.39996, f = i / 230, r = s * .385 * Math.sqrt(f); x.fillStyle = ['#B0322A', '#D9A441', '#2F7F7A', NV, '#E3A9A0'][(i % 13) % 5]; x.save(); x.translate(Math.cos(a) * r, Math.sin(a) * r); x.rotate(a); x.beginPath(); x.ellipse(0, 0, s * (.007 + f * .019), s * (.005 + f * .008), 0, 0, TAU); x.fill(); x.restore(); }
+  };
+  const s = canvasFig(box, {
+    loop: true, aspect: w => { if (w < 600) { const z = (w - 16) / 3; return w / (4 * z + 24 + 4 * 24 + 80); } const z = (w - 70) / 6; return w / (2 * z + 150); },
     draw(s) {
-      const { cx, w, h, t } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
-      const n = 6, pad = w * .05, lab = w < 600 ? 0 : w * .16, gap = 8, sz = Math.min((w - 2 * pad - lab - gap * (n - 1)) / n, h * .34);
-      const fs = Math.max(11, Math.min(13, w / 70));
-      const rowY = w < 600 ? [h * .2, h * .62] : [h * .1, h * .52];
-      const prog = RM ? n : (t * .7) % (n + 2);
-      ['Formula → variation', 'Question → transformation'].forEach((L, r) => {
-        const y = rowY[r] - (w < 600 ? sz * .15 : 0);
-        cx.fillStyle = r ? RED : '#CFC6B2'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
-        if (lab) { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y + sz * .45); cx.fillStyle = '#9AA3C0'; cx.font = `italic ${fs * 1.3}px "Inter Tight", sans-serif`; cx.fillText(L, pad, y + sz * .45 + fs * 1.6); }
-        else { cx.fillText((r ? 'REPETITION AS RESEARCH' : 'REPETITION AS FORMULA'), pad, y - 10); }
-        for (let k = 0; k < n; k++) {
-          const x = pad + lab + k * (sz + gap); if (k > prog) { cx.strokeStyle = '#1B191722'; cx.strokeRect(x, y, sz, sz); continue; }
-          tile(cx, x, y, sz, k, r === 1);
+      const { cx, w, h, t } = s, narrow = w < 600; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
+      const cols = narrow ? 3 : 6, gap = narrow ? 8 : 14, z = (w - gap * (cols - 1)) / cols, prog = RM ? 9 : (t - start) / 1.05, rowH = z + (narrow ? 24 : 0), blk = narrow ? 2 * rowH + 48 : z + 62;
+      [['A formula, recoloured', false], ['A question, transformed', true]].forEach(([L, res], r) => {
+        const y0 = r * blk + 28 + (r && !narrow ? 12 : 0);
+        cx.textAlign = 'left'; cx.fillStyle = res ? RED : INK; cx.font = `600 ${narrow ? 17 : 20}px "Inter Tight", sans-serif`; cx.fillText(L, 0, y0 - 10);
+        for (let k = 0; k < 6; k++) {
+          const x = (k % cols) * (z + gap), y = y0 + 4 + Math.floor(k / cols) * rowH, p = Math.max(0, Math.min(1, prog - k));
+          cx.fillStyle = '#24346A'; cx.fillRect(x, y, z, z);
+          if (p > 0) { cx.save(); cx.beginPath(); cx.rect(x, y, z, z); cx.clip(); cx.translate(x, y); cx.globalAlpha = Math.min(1, p * 5); cx.fillStyle = PB; cx.fillRect(0, 0, z, z); res ? research(cx, z, k, 1 - Math.pow(1 - p, 2)) : formula(cx, z, k); cx.restore(); }
+          if (narrow || res) { cx.fillStyle = '#CFC6B2'; cx.font = `500 ${narrow ? 12.5 : 14}px "Inter Tight", sans-serif`; cx.fillText('Year ' + (k + 1), x, y + z + (narrow ? 15 : 22)); }
         }
-        cx.fillStyle = '#9AA3C0'; cx.font = `400 ${fs * .85}px "IBM Plex Mono", monospace`; cx.textAlign = 'center';
-        if (r === 1) for (let k = 0; k < n; k++) cx.fillText('YEAR ' + (k + 1), pad + lab + k * (sz + gap) + sz / 2, y + sz + fs * 1.6);
       });
     }
   });
+  box.addEventListener('click', () => { start = s.t; s.kick(); });
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { start = s.t; o.disconnect(); } }), { threshold: .45 }).observe(box);
 }
 
  
 function marketFig(el) {
-  const box = $('.cv', el);
-  const N = ['Recognizable aesthetic', 'Attention', 'Recognition', 'Incentive to repeat'];
-  const R = rng(3), P = []; for (let i = 0; i < 260; i++) P.push({ u: R(), sp: .05 + R() * .06, o: (R() - .5), red: R() < .07 });
-  canvasFig(box, {
-    loop: true, aspect: w => w < 600 ? 1 : 2.1,
+  const box = $('.cv', el), ST = ['Recognizable aesthetic', 'Attention', 'Recognition', 'Incentive to repeat'];
+  const COL = [NINK, '#EE7462', '#5CC2B4', '#93A6F5', '#F0B7AC', '#A9C48C'], P = []; let seed = 1, rest = 0;
+  const born = (u, k = 1) => { const R = rng(seed++ * 911 + 7); for (let i = 0; i < 4; i++) R(); return { u, own: k, sh: Math.floor(R() * 7), c: COL[Math.floor(R() * 6)], a: R() * TAU, z: .8 + R() * .5, sp: (R() - .5) * 1.2, n: 3 + Math.floor(R() * 5), in: 0 }; };
+  /* seven ways of being different */
+  const own = (x, p, r) => { x.strokeStyle = x.fillStyle = p.c; x.lineWidth = Math.max(1.4, r * .16); x.beginPath();
+    if (p.sh === 0) { for (let i = 0; i < p.n; i++) { const a = i / p.n * TAU; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); }
+    else if (p.sh === 1) { for (let i = 0; i <= 40; i++) { const a = i * .36, q = r * i / 40; x.lineTo(Math.cos(a) * q, Math.sin(a) * q); } x.stroke(); }
+    else if (p.sh === 2) { for (let i = 0; i < p.n + 4; i++) { const a = i / (p.n + 4) * TAU; x.moveTo(Math.cos(a) * r * .25, Math.sin(a) * r * .25); x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.stroke(); }
+    else if (p.sh === 3) { for (let i = -1; i < 2; i++) { x.moveTo(-r, i * r * .55); x.bezierCurveTo(-r * .3, i * r * .55 - r * .6, r * .3, i * r * .55 + r * .6, r, i * r * .55); } x.stroke(); }
+    else if (p.sh === 4) { for (let i = 0; i < 9; i++) if ((p.n * 37 + i * 5) % 3) x.rect((i % 3 - 1.5) * r * .66, (Math.floor(i / 3) - 1.5) * r * .66, r * .54, r * .54); x.fill(); }
+    else if (p.sh === 5) { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; x.moveTo(0, 0); x.quadraticCurveTo(Math.cos(a - .5) * r, Math.sin(a - .5) * r, Math.cos(a) * r, Math.sin(a) * r); x.quadraticCurveTo(Math.cos(a + .5) * r, Math.sin(a + .5) * r, 0, 0); } x.fill(); }
+    else { x.arc(0, 0, r * .95, .4, 5.2); x.moveTo(r * .5, 0); x.arc(0, 0, r * .5, 0, 4); x.stroke(); } };
+  const same = (x, r) => { x.fillStyle = RED; x.beginPath(); x.arc(0, 0, r, 0, TAU); x.fill(); x.fillStyle = NIGHT; x.fillRect(-r * .62, -r * .16, r * 1.24, r * .32); };
+  const s = canvasFig(box, {
+    loop: true, aspect: w => w < 600 ? .8 : 1.9,
+    resize(s) { const n = s.w < 600 ? 26 : 44; P.length = 0; seed = 1; for (let i = 0; i < n; i++) P.push(born(i / n)); if (RM) P.forEach((p, i) => { p.own = Math.max(0, 1 - i / n * 1.5); }); },
     draw(s, dt) {
-      const { cx, w, h, t } = s; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
-      const X = w / 2, Y = h / 2, rx = w < 600 ? w * .26 : Math.min(w * .36, h * .62), ry = h * .32;
-      const tight = .5 + .5 * Math.sin(t * .25);
+      const { cx, w, h } = s, narrow = w < 600; cx.fillStyle = NIGHT; cx.fillRect(0, 0, w, h);
+      const X = w / 2, Y = h / 2, rx = narrow ? w * .37 : Math.min(w * .34, h * .72), ry = narrow ? h * .34 : h * .33, rr = narrow ? 12 : Math.min(21, rx * .05);
+      let left = 0;
       for (const p of P) {
-        p.u = (p.u + p.sp * (dt || 0)) % 1; const a = p.u * TAU - Math.PI / 2, spread = 26 * (1 - tight * .85);
-        const x = X + Math.cos(a) * (rx + p.o * spread), y = Y + Math.sin(a) * (ry + p.o * spread);
-        cx.fillStyle = p.red ? '#E46A5E' : NINK; cx.globalAlpha = p.red ? .95 : .55; cx.beginPath(); cx.arc(x, y, p.red ? 2.2 : 1.3, 0, TAU); cx.fill();
+        const o = p.u; p.u += dt * .055; for (let q = 0; q < 4; q++) if (Math.floor(o * 4 - q) !== Math.floor(p.u * 4 - q)) { p.hit = 1; break; } if (p.hit) { p.to = (p.to == null ? p.own : p.to) * (narrow ? .7 : .72); if (p.to < .12) p.to = 0; p.hit = 0; }
+        if (p.to != null) p.own += (p.to - p.own) * Math.min(1, dt * 3); p.in = Math.min(1, p.in + dt * 2.5); if (RM) p.in = 1; p.a += p.sp * dt * p.own; if (p.own > .3) left++;
+        const a = p.u * TAU - Math.PI / 2, off = p.own * (p.z - 1) * rr * 2.4, k = 1 - Math.pow(1 - p.in, 3);
+        cx.save(); cx.translate(X + Math.cos(a) * (rx + off), Y + Math.sin(a) * (ry + off)); cx.scale(k, k);
+        const o2 = Math.pow(p.own, .6); if (p.own < .97) same(cx, rr * .95 * (1 - o2)); if (p.own > .02) { cx.rotate(p.a); const q = rr * p.z * (.3 + .7 * o2); if (p.own < .97) { cx.fillStyle = NIGHT; cx.beginPath(); cx.arc(0, 0, q * .2, 0, TAU); cx.fill(); } cx.globalAlpha = Math.min(1, p.own * 4); own(cx, p, q); }
+        cx.restore();
       }
-      cx.globalAlpha = 1;
-      const fs = Math.max(12, Math.min(22, w / 40));
-      N.forEach((n, i) => {
-        const a = i / 4 * TAU - Math.PI / 2, x = X + Math.cos(a) * rx, y = Y + Math.sin(a) * ry;
-        cx.font = `400 ${fs}px "Inter Tight", sans-serif`; const tw = cx.measureText(n).width + 26;
-        cx.fillStyle = NIGHT; cx.fillRect(x - tw / 2, y - fs * .9, tw, fs * 1.6); cx.strokeStyle = '#EDE7DD55'; cx.strokeRect(x - tw / 2, y - fs * .9, tw, fs * 1.6);
-        cx.fillStyle = NINK; cx.textAlign = 'center'; cx.fillText(n, x, y + fs * .25);
-      });
-      if (w >= 600) { cx.fillStyle = MUTE; cx.font = `400 ${fs * .55}px "IBM Plex Mono", monospace`; cx.textAlign = 'center'; cx.fillText('THE LOOP TIGHTENS AS IT IS REWARDED', X, Y + 4); }
+      if (left === 0 && !RM) { rest += dt; if (rest > 4.5) { rest = 0; P.forEach((p, i) => { Object.assign(p, born(p.u), { to: null, in: -(i / P.length) * 2 }); }); } }
+      P.forEach(p => { if (p.in < 0) p.in = Math.min(0, p.in + dt * .2); });
+      const fs = narrow ? 14 : Math.max(16, Math.min(22, w / 54)); cx.textAlign = 'center';
+      ST.forEach((n, i) => { const a = i / 4 * TAU - Math.PI / 2, sd = i % 2; cx.font = `600 ${fs}px "Inter Tight", sans-serif`; cx.fillStyle = NINK;
+        if (!sd) cx.fillText(n, X, Y + Math.sin(a) * ry + (i ? rr * 2 + fs + 8 : -rr * 2 - 12)); else if (narrow) { const [m, ...o] = n.split(' to '); cx.textAlign = i === 1 ? 'right' : 'left'; const lx = X + Math.cos(a) * (rx - rr * 2 - 8); cx.fillText(m, lx, Y + (o.length ? -4 : 4)); if (o.length) cx.fillText('to ' + o[0], lx, Y + fs); cx.textAlign = 'center'; }
+        else { cx.textAlign = i === 1 ? 'left' : 'right'; const lx = X + Math.cos(a) * (rx + rr * 2 + 20), [m, o] = n.split(' to '); cx.fillText(m, lx, Y + (o ? -4 : fs * .34)); if (o) cx.fillText('to ' + o, lx, Y + fs * 1.05); cx.textAlign = 'center'; } });
+      cx.fillStyle = left ? NINK : RED; cx.font = `600 ${narrow ? 52 : Math.min(104, h * .17)}px "Inter Tight", sans-serif`; cx.fillText(left, X, Y + (narrow ? 46 : 14) - (narrow ? 0 : 0) + (narrow ? 20 : 12));
+      cx.fillStyle = '#CFC6B2'; cx.font = `500 ${narrow ? 13.5 : 17}px "Inter Tight", sans-serif`; (narrow ? (left ? [`of ${P.length} still look`, 'like themselves'] : ['The loop has what', 'it recognises']) : [left ? `of ${P.length} still look like themselves` : 'The loop has what it recognises']).forEach((l, i) => cx.fillText(l, X, Y + (narrow ? 90 + i * 18 : 56)));
     }
   });
+  box.addEventListener('click', () => { let b = 0; P.forEach((p, i) => { if (p.own < P[b].own) b = i; }); for (let q = 0; q < 3; q++) { const p = P[(b + q * 7) % P.length]; Object.assign(p, born(p.u), { to: null, in: 0 }); } rest = 0; s.kick(); });
 }
 function shareFig(el) {
-  el.querySelectorAll('.dots').forEach(d => {
-    const pct = +d.dataset.p; let html = '';
-    for (let i = 0; i < 100; i++) html += `<i class="${i < pct ? 'on' : ''}" style="--k:${i}"></i>`;
-    d.innerHTML = html;
+  el.querySelectorAll('.dots').forEach((d, di) => {
+    const pct = +d.dataset.p, who = di ? 'buyers' : 'sellers'; d.classList.add('threads'); let go = 0, seen = false;
+    /* a hundred people above, a hundred parts of the volume below, one thread for each part */
+    const T = [], R = rng(41 + di); for (let i = 0; i < 100; i++) { const top = i < pct; T.push({ b: i, a: top ? (i + .5) / pct * 10 - .5 : 10 + (i - pct + .5) / (100 - pct) * 90 - .5, top, d: R() * .35 }); }
+    canvasFig(d, {
+      loop: true, aspect: w => w < 420 ? 1 : 1.12,
+      draw(s, dt) {
+        const { cx, w, h } = s; if (seen) go = Math.min(1.4, go + dt * .55); if (RM) go = 1.4;
+        if (s.done === w && go >= 1.4) return; if (go >= 1.4) s.done = w;
+        cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h); const u = w / 100, y0 = 40, y1 = h - 40, H = y1 - y0;
+        cx.lineCap = 'butt';
+        for (const t of T.slice().reverse()) { const k = Math.max(0, Math.min(1, go - t.d)), e = 1 - Math.pow(1 - k, 3); if (!e) continue; const xa = (t.a + .5) * u, xb = (t.b + .5) * u;
+          cx.save(); cx.beginPath(); cx.rect(0, y0, w, H * e); cx.clip(); cx.strokeStyle = t.top ? (t.b % 3 ? RED : '#EBCB85') : '#93A6F5'; cx.globalAlpha = t.top ? .85 : .8; cx.lineWidth = Math.max(1, u * (t.top ? .5 : .42)); cx.beginPath(); cx.moveTo(xa, y0); cx.bezierCurveTo(xa, y0 + H * .55, xb, y1 - H * .55, xb, y1); cx.stroke(); cx.restore(); }
+        for (let i = 0; i < 100; i++) { cx.fillStyle = i < 10 ? RED : '#93A6F5'; cx.globalAlpha = i < 10 ? 1 : .75; cx.fillRect(i * u + u * .15, y0 - 12, u * .7, 10); cx.fillStyle = i < pct ? RED : '#93A6F5'; cx.globalAlpha = go > .7 ? 1 : .25; cx.fillRect(i * u + .2, y1 + 2, u - .4, 10); }
+        cx.globalAlpha = 1; const f = w < 420 ? 13.5 : 15; cx.font = `600 ${f}px "Inter Tight", sans-serif`; cx.textBaseline = 'alphabetic';
+        cx.textAlign = 'left'; cx.fillStyle = RED; cx.fillText('10 ' + who, 0, y0 - 20); cx.fillText(pct + ' parts of the volume', 0, y1 + 32); cx.textAlign = 'right'; cx.fillStyle = '#B4C1F8'; cx.fillText('90 ' + who, w, y0 - 20); cx.fillText(100 - pct, w, y1 + 32);
+      }
+    });
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) seen = true; }), { threshold: .35 }).observe(d);
   });
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) el.classList.add('on'); }), { threshold: .3 }).observe(el);
 }
 
  
 function diversityFig(el) {
-  const box = $('.cv', el), bSeed = $('[data-a=seed]', el), bSys = $('[data-a=sys]', el); let base = 1, gen = 0;
+  const box = $('.cv', el), bSeed = $('[data-a=seed]', el), bSys = $('[data-a=sys]', el); let base = 0, gen = 2;
   const SYS = [
     (cx, s, R) => { for (let i = 0; i < 5; i++) { cx.fillStyle = PAL[Math.floor(R() * 4)]; cx.beginPath(); cx.arc(s * (.25 + R() * .5), s * (.25 + R() * .5), s * (.08 + R() * .16), 0, TAU); cx.fill(); } },
-    (cx, s, R) => { cx.strokeStyle = INK; cx.lineWidth = 1; const n = 6 + Math.floor(R() * 10); for (let i = 0; i < n; i++) { const y = s * (.1 + .8 * i / n) + R() * 3; cx.beginPath(); for (let x = 0; x <= 30; x++) { const xx = s * (.1 + .8 * x / 30), yy = y + Math.sin(x * .5 + R() * 2) * s * .02 * R(); x ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); } },
-    (cx, s, R) => { const n = 4 + Math.floor(R() * 4), c = s * .8 / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (R() < .5) { cx.fillStyle = R() < .2 ? RED : INK; cx.fillRect(s * .1 + i * c, s * .1 + j * c, c - 1, c - 1); } },
-    (cx, s, R) => { cx.strokeStyle = PAL[2]; cx.lineWidth = 1.2; let x = s / 2, y = s / 2, a = R() * TAU; cx.beginPath(); cx.moveTo(x, y); for (let i = 0; i < 160; i++) { a += (R() - .5) * 1.2; x = Math.max(s * .1, Math.min(s * .9, x + Math.cos(a) * s * .03)); y = Math.max(s * .1, Math.min(s * .9, y + Math.sin(a) * s * .03)); cx.lineTo(x, y); } cx.stroke(); },
+    (cx, s, R) => { cx.strokeStyle = PAPER; cx.lineWidth = 1; const n = 6 + Math.floor(R() * 10); for (let i = 0; i < n; i++) { const y = s * (.1 + .8 * i / n) + R() * 3; cx.beginPath(); for (let x = 0; x <= 30; x++) { const xx = s * (.1 + .8 * x / 30), yy = y + Math.sin(x * .5 + R() * 2) * s * .02 * R(); x ? cx.lineTo(xx, yy) : cx.moveTo(xx, yy); } cx.stroke(); } },
+    (cx, s, R) => { const n = 4 + Math.floor(R() * 4), c = s * .8 / n; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (R() < .5) { cx.fillStyle = R() < .2 ? PAL[0] : PAPER; cx.fillRect(s * .1 + i * c, s * .1 + j * c, c - 1, c - 1); } },
+    (cx, s, R) => { cx.strokeStyle = PAL[2]; cx.lineWidth = 1.2; let x = s / 2, y = s / 2, a = R() * TAU; cx.beginPath(); cx.moveTo(x, y); for (let i = 0; i < 160; i++) { a += (R() - .5) * 1.5; if (Math.hypot(x + Math.cos(a) * s * .09 - s / 2, y + Math.sin(a) * s * .09 - s / 2) > s * .36) a += 1.1; x += Math.cos(a) * s * .03; y += Math.sin(a) * s * .03; cx.lineTo(x, y); } cx.stroke(); },
     (cx, s, R) => { for (let i = 0; i < 6; i++) { cx.fillStyle = PAL[i % 4] + '99'; cx.save(); cx.translate(s / 2, s / 2); cx.rotate(R() * TAU); cx.fillRect(-s * .3 * R(), -s * .05, s * .6, s * .1); cx.restore(); } },
     (cx, s, R) => { cx.fillStyle = PAL[3]; for (let i = 0; i < 300; i++) { const a = R() * TAU, r = s * .35 * Math.pow(R(), .5 + R()); cx.fillRect(s / 2 + Math.cos(a) * r, s / 2 + Math.sin(a) * r, 1.5, 1.5); } },
-    (cx, s, R) => { cx.strokeStyle = RED; cx.lineWidth = 1; for (let i = 0; i < 12; i++) { cx.beginPath(); cx.arc(s * .5, s * (.95 + i * .02), s * (.15 + i * .06 + R() * .02), Math.PI * 1.1, Math.PI * 1.9); cx.stroke(); } },
-    (cx, s, R) => { cx.fillStyle = INK; const n = 3 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { cx.beginPath(); const x = s * (.2 + R() * .6), y = s * (.2 + R() * .6), r = s * (.05 + R() * .1); cx.moveTo(x, y - r); cx.lineTo(x + r, y + r); cx.lineTo(x - r, y + r); cx.fill(); } }
+    (cx, s, R) => { cx.strokeStyle = PAL[7]; cx.lineWidth = 1; for (let i = 0; i < 12; i++) { cx.beginPath(); cx.arc(s * .5, s * (.95 + i * .02), s * (.15 + i * .06 + R() * .02), Math.PI * 1.1, Math.PI * 1.9); cx.stroke(); } },
+    (cx, s, R) => { cx.fillStyle = PAPER; const n = 3 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { cx.beginPath(); const x = s * (.2 + R() * .6), y = s * (.2 + R() * .6), r = s * (.05 + R() * .1); cx.moveTo(x, y - r); cx.lineTo(x + r, y + r); cx.lineTo(x - r, y + r); cx.fill(); } }
   ];
   const s = canvasFig(box, {
-    loop: false, aspect: w => w < 600 ? .62 : 2.05,
+    loop: false, aspect: w => w < 600 ? .62 : w / (3 * ((w - 40) / 2 - 24) / 4 + 78),
     draw(s) {
       const { cx, w, h } = s; cx.fillStyle = PAPER; cx.fillRect(0, 0, w, h);
       const narrow = w < 600, cols = 4, rows = 3, gap = narrow ? 6 : 8, half = narrow ? w : (w - 40) / 2;
@@ -986,11 +1045,11 @@ function diversityFig(el) {
       [0, 1].forEach(side => {
         const ox = narrow ? (w - (cols * sz + gap * (cols - 1))) / 2 : side * (half + 40) + (half - (cols * sz + gap * (cols - 1))) / 2;
         const oy = narrow ? side * h / 2 + 34 : 40;
-        cx.fillStyle = side ? RED : '#CFC6B2'; cx.font = `500 ${fs}px "IBM Plex Mono", monospace`; cx.textAlign = 'left';
-        cx.fillText(side ? 'DIFFERENT SYSTEMS · DIFFERENT QUESTIONS' : 'MANY OUTPUTS · ONE SYSTEM', ox, oy - 14);
+        cx.fillStyle = side ? RED : INK; cx.font = `600 ${narrow ? 15 : 18}px "Inter Tight", sans-serif`; cx.textAlign = 'left';
+        cx.fillText(side ? 'Different systems, different questions' : 'Many outputs, one system', ox, oy - 14);
         for (let k = 0; k < cols * rows; k++) {
           const x = ox + (k % cols) * (sz + gap), y = oy + Math.floor(k / cols) * (sz + gap);
-          cx.save(); cx.translate(x, y); cx.fillStyle = '#24346A'; cx.fillRect(0, 0, sz, sz);
+          cx.save(); cx.beginPath(); cx.rect(x, y, sz, sz); cx.clip(); cx.translate(x, y); cx.fillStyle = '#F4EEDF'; cx.fillRect(0, 0, sz, sz);
           const R = rng(gen * 131 + k * 7 + 1 + side * 999); const f = side ? SYS[(k + base + gen) % SYS.length] : SYS[base % SYS.length];
           f(cx, sz, R); cx.restore();
         }
@@ -1015,4 +1074,5 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 })();
 </script>
+<script src="/assets/nav.js" defer></script>
 </body></html>

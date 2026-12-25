@@ -45,91 +45,106 @@ function hollow(x, cx, cy, s, p) {
   x.restore();
 }
 
+/* runs step(dt, t) only while the study is on screen */
+function live(el, step) {
+  let raf = 0, last = 0, t = 0;
+  const loop = ts => { const dt = last ? Math.min(0.05, (ts - last) / 1000) : 0; last = ts; t += dt; step(dt, t); raf = requestAnimationFrame(loop); };
+  if (RM) { step(0, 0); return () => step(1, 0); }
+  new IntersectionObserver(es => es.forEach(e => { cancelAnimationFrame(raf); raf = 0; if (e.isIntersecting) { last = 0; raf = requestAnimationFrame(loop); } }), { rootMargin: '80px' }).observe(el);
+  return () => {};
+}
+const lerp = (a, b, k) => a + (b - a) * k, clamp01 = v => Math.max(0, Math.min(1, v)), smooth = v => v * v * (3 - 2 * v);
+
 /* Study 1: the copy and the clock */
 function clock(el) {
   const stops = ['1 day', '1 week', '1 month', '3 months', '6 months', '1 year', '2 years', '3 years'];
   const inp = el.querySelector('input'), val = el.querySelector('.val');
-  let t = 0;
-  const st = mount(el, w => w < 640 ? 1.25 : 0.5);
-  function tree(x, ox, oy, len, ang, depth, P, r, out) {
-    const ex = ox + Math.cos(ang) * len, ey = oy + Math.sin(ang) * len;
-    out.push([ox, oy, ex, ey, depth]);
-    if (depth >= P.depth) return;
-    const k = P.kids;
-    for (let i = 0; i < k; i++) {
-      const sp = (i - (k - 1) / 2) * P.spread + (r() - 0.5) * P.jit;
-      tree(x, ex, ey, len * (P.shrink + (r() - 0.5) * 0.08), ang + sp + P.lean, depth + 1, P, r, out);
-    }
-  }
-  function drawOrganism(x, cx, cy, S, P, mode) {
-    const r = rng(P.seed), segs = [];
-    tree(x, cx, cy + S * 0.42, S * 0.24, -Math.PI / 2, 0, P, r, segs);
+  const SHEET = '#F4EEDF', NAVY = '#1D2A52', FLAT = '#B9B6B4', D = 7;
+  let goal = 0, t = 0, touched = false, demo = 0;
+  const st = mount(el, w => w < 640 ? 2.05 : 0.62);
+  /* one skeleton for both sheets: the copy starts from the same bones */
+  const nodes = [], r = rng(11);
+  (function grow(parent, depth, side) { const i = nodes.length; nodes.push({ parent, depth, side, a: r() - 0.5, b: r() - 0.5, c: r(), d: r() }); if (depth < D) { grow(i, depth + 1, -1); grow(i, depth + 1, 1); } })(-1, 0, 0);
+  const ORIG = { spread: 0.36, jit: 0.34, shrink: 0.78, lean: 0, bend: 0.12 }, OWN = { spread: 0.58, jit: 0.62, shrink: 0.735, lean: 0.15, bend: -0.4 };
+  const pos = nodes.map(() => [0, 0, 0, 0, 0, 0]);
+  function tree(x, S, P, o) {
+    nodes.forEach((n, i) => {
+      const p = n.parent < 0 ? [0, S * 0.45, 0, S * 0.45, -Math.PI / 2, S * 0.225] : pos[n.parent];
+      const ang = p[4] + (n.parent < 0 ? 0 : n.side * P.spread * (0.75 + n.c * 0.5) + n.a * P.jit + P.lean * (n.depth / D)) + Math.sin(o.time * 0.9 + n.depth * 0.7 + n.c * 2) * 0.012 * n.depth * o.sway;
+      const len = n.parent < 0 ? S * 0.225 : p[5] * (P.shrink + n.b * 0.12), k = clamp01(o.reach - n.depth);
+      const q = pos[i]; q[0] = p[2]; q[1] = p[3]; q[2] = p[2] + Math.cos(ang) * len * k; q[3] = p[3] + Math.sin(ang) * len * k; q[4] = ang; q[5] = len;
+    });
+    const wd = d => S * 0.052 * Math.pow(0.6, d);
     x.lineCap = 'round';
-    if (mode.flat > 0) {
-      x.globalAlpha = mode.flat; x.strokeStyle = mode.flatCol;
-      for (const [a, b, c, d, dep] of segs) { x.lineWidth = Math.max(2, S * 0.05 / (1 + dep * 0.55)); x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); }
-      for (const [, , c, d, dep] of segs) if (dep === P.depth) { x.fillStyle = mode.flatCol; x.beginPath(); x.arc(c, d, S * 0.028, 0, TAU); x.fill(); }
-      x.globalAlpha = 1;
-    }
-    if (mode.own > 0) {
-      x.globalAlpha = mode.own;
-      for (const [a, b, c, d, dep] of segs) { x.strokeStyle = dep < 2 ? INK : SOFT; x.lineWidth = Math.max(1, S * 0.03 / (1 + dep * 0.7)); x.beginPath(); x.moveTo(a, b); x.quadraticCurveTo((a + c) / 2 + (d - b) * 0.18, (b + d) / 2 - (c - a) * 0.18, c, d); x.stroke(); }
-      let i = 0;
-      for (const [, , c, d, dep] of segs) {
-        if (dep < P.depth) continue;
-        const col = P.pal[i++ % P.pal.length], rr = S * (0.012 + (i % 3) * 0.006);
-        x.fillStyle = col; x.beginPath(); x.arc(c, d, rr, 0, TAU); x.fill();
-        if (i % 2) { x.strokeStyle = INK; x.lineWidth = 1; x.beginPath(); x.arc(c, d, rr * 1.7, 0, TAU); x.stroke(); }
-        if (i % 4 === 0) { x.fillStyle = NIGHT; x.beginPath(); x.arc(c, d, rr * 0.4, 0, TAU); x.fill(); }
-      }
-      x.globalAlpha = 1;
-    }
+    nodes.forEach((n, i) => {
+      const [ax, ay, bx, by, a] = pos[i]; if (o.reach <= n.depth) return;
+      const w0 = wd(n.depth), w1 = wd(n.depth + 1), nx = -Math.sin(a), ny = Math.cos(a), mx = (ax + bx) / 2 + nx * P.bend * S * 0.08 * n.side, my = (ay + by) / 2 + ny * P.bend * S * 0.08 * n.side;
+      x.fillStyle = o.limb; x.beginPath(); x.moveTo(ax + nx * w0, ay + ny * w0); x.quadraticCurveTo(mx + nx * (w0 + w1) / 2, my + ny * (w0 + w1) / 2, bx + nx * w1, by + ny * w1); x.arc(bx, by, w1, a + Math.PI / 2, a - Math.PI / 2, true); x.quadraticCurveTo(mx - nx * (w0 + w1) / 2, my - ny * (w0 + w1) / 2, ax - nx * w0, ay - ny * w0); x.closePath(); x.fill();
+      if (o.ink > 0.02 && n.depth < 4) { x.strokeStyle = SHEET; x.globalAlpha = o.ink * 0.8; x.lineWidth = Math.max(0.6, S * 0.0022); const m = Math.round(9 - n.depth * 1.4); for (let j = 1; j < m; j++) { const f = j / m, px = lerp(ax, bx, f), py = lerp(ay, by, f), ww = lerp(w0, w1, f); x.beginPath(); x.moveTo(px + nx * ww * 0.75, py + ny * ww * 0.75); x.quadraticCurveTo(px + Math.cos(a) * ww * 0.7, py + Math.sin(a) * ww * 0.7, px - nx * ww * 0.1, py - ny * ww * 0.1); x.stroke(); } x.globalAlpha = 1; }
+    });
+    let li = 0;
+    nodes.forEach((n, i) => {
+      if (n.depth < D - 1) return; li++;
+      const k = smooth(clamp01((o.leaf - n.d * 0.6) / 0.4)); if (k <= 0) return;
+      const [, , bx, by, a] = pos[i], R = S * (0.013 + n.c * 0.014) * k;
+      x.save(); x.translate(bx, by); x.rotate(a);
+      if (o.kind === 0) { const col = o.pal[li % o.pal.length]; x.fillStyle = col; x.beginPath(); x.arc(0, 0, R, 0, TAU); x.fill(); if (li % 3 === 0) { x.fillStyle = SHEET; x.beginPath(); x.arc(R * 0.1, 0, R * 0.52, 0, TAU); x.fill(); x.fillStyle = NAVY; x.beginPath(); x.arc(R * 0.18, 0, R * 0.26, 0, TAU); x.fill(); } else if (li % 3 === 1) { x.strokeStyle = NAVY; x.lineWidth = Math.max(0.7, S * 0.002); x.beginPath(); x.arc(0, 0, R * 1.5, 0, TAU); x.stroke(); } }
+      else { const L = R * 3.4, f = 0.75 + 0.25 * Math.sin(o.time * 1.3 + n.c * 9) * o.sway; for (const sd of [-1, 1]) { x.save(); x.rotate(sd * 0.62 * f); x.fillStyle = o.pal[(li + (sd > 0 ? 1 : 0)) % o.pal.length]; x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(L * 0.25, -L * 0.34, L * 0.8, -L * 0.24, L, 0); x.bezierCurveTo(L * 0.7, L * 0.12, L * 0.25, L * 0.14, 0, 0); x.fill(); x.strokeStyle = NAVY; x.lineWidth = Math.max(0.5, S * 0.0016); x.beginPath(); x.moveTo(0, 0); x.lineTo(L * 0.82, -L * 0.04); x.stroke(); x.restore(); } }
+      x.restore();
+    });
   }
-  const ORIG = { seed: 11, depth: 6, kids: 2, spread: 0.5, jit: 0.25, shrink: 0.76, lean: 0, pal: [GOLD, SEAL, '#E3A9A0', '#2F7F7A'] };
-  st.draw = () => {
+  st.draw = now => {
     if (st.w < 40) return;
-    const { x, w, h } = st; x.clearRect(0, 0, w, h); x.fillStyle = PAPER2; x.fillRect(0, 0, w, h);
-    const narrow = w < 640, S = narrow ? Math.min(w * 0.8, h * 0.42) : Math.min(w * 0.38, h * 0.78);
-    const A = narrow ? [w / 2, h * 0.25] : [w * 0.27, h * 0.48], B = narrow ? [w / 2, h * 0.73] : [w * 0.73, h * 0.48];
-    drawOrganism(x, A[0], A[1], S, ORIG, { flat: 0, own: 1 });
-    const e = t * t * (3 - 2 * t);
-    const COPY = { seed: 11 + Math.round(e * 6) * 13, depth: 6, kids: 2, spread: 0.5 + e * 0.35, jit: 0.25 + e * 0.5, shrink: 0.76 - e * 0.08, lean: e * 0.22, pal: ['#2F7F7A', '#3F5BA9', '#D9A441', '#E3A9A0'] };
-    const flatCol = '#8B93B5';
-    if (e < 0.98) drawOrganism(x, B[0], B[1], S, { ...ORIG, depth: 4 }, { flat: 1 - e, flatCol, own: 0 });
-    if (e > 0.02) drawOrganism(x, B[0], B[1], S, COPY, { flat: 0, own: e });
-    const fs = narrow ? 13 : 15;
-    label(x, 'The idea that came first', A[0], narrow ? h * 0.47 + 8 : h * 0.95, fs, MUTE, 'center');
-    label(x, e < 0.35 ? 'A copy: the outline, nothing inside' : e < 0.75 ? 'Something is being digested' : 'A new form that remembers its source', B[0], narrow ? h * 0.98 : h * 0.95, fs, e < 0.35 ? MUTE : GOLD, 'center');
+    const time = typeof now === 'number' ? now : 0, { x, w, h } = st, narrow = w < 640, gap = narrow ? 14 : 28, lab = narrow ? 34 : 46;
+    x.fillStyle = PAPER; x.fillRect(0, 0, w, h);
+    const sw = narrow ? w : (w - gap) / 2, sh = narrow ? (h - gap - lab * 2) / 2 : h - lab, S = Math.min(sw * 0.86, sh * 0.98), e = smooth(t);
+    const sheet = (sx, sy, fn) => { x.save(); x.beginPath(); x.rect(sx, sy, sw, sh); x.clip(); x.fillStyle = SHEET; x.fillRect(sx, sy, sw, sh); x.translate(sx + sw / 2, sy + sh * 0.52); fn(); x.restore(); };
+    sheet(0, 0, () => tree(x, S, ORIG, { time, sway: 1, reach: D + 1, limb: NAVY, ink: 1, leaf: 1, kind: 0, pal: ['#B0322A', '#D9A441', '#2F7F7A', '#E3A9A0', '#C96A2B'] }));
+    const P = {}; for (const k in ORIG) P[k] = lerp(ORIG[k], OWN[k], e);
+    const mixc = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(lerp(parseInt(a.substr(i, 2), 16), parseInt(b.substr(i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+    const bx = narrow ? 0 : sw + gap, by = narrow ? sh + lab + gap : 0;
+    sheet(bx, by, () => tree(x, S, P, { time: time + 3, sway: e, reach: 5 + e * 3.2, limb: mixc(FLAT, '#7A2E26', clamp01(e * 1.4)), ink: clamp01(e * 2 - 0.6), leaf: clamp01((e - 0.35) / 0.65), kind: 1, pal: ['#2F7F7A', '#6E8B5E', '#D9A441', '#3F5BA9', '#E3A9A0'] }));
+    const fs = narrow ? 15 : 18;
+    label(x, 'The idea that came first', 0, sh + fs + 10, fs, INK, 'left', 600);
+    label(x, e < 0.3 ? 'A copy: the outline, nothing inside' : e < 0.72 ? 'Something is being digested' : 'A new form that remembers its source', bx, by + sh + fs + 10, fs, e < 0.3 ? MUTE : GOLD, 'left', 600);
     val.textContent = 'Time with the idea: ' + stops[Math.round(t * (stops.length - 1))];
   };
-  inp.addEventListener('input', () => { t = inp.value / 100; st.draw(); });
+  /* the first time it is seen, three years go by once; after that the slider is yours */
+  const kick = live(el, (dt, now) => { if (!touched && !RM) { const vis = el.getBoundingClientRect(); if (vis.top < innerHeight * 0.45) demo = Math.min(1, demo + dt / 5); goal = smooth(demo); inp.value = goal * 100; } t += (goal - t) * (RM ? 1 : Math.min(1, dt * 7)); st.draw(now); });
+  inp.addEventListener('input', () => { touched = true; goal = inp.value / 100; kick(); });
 }
 
 /* Study 2: four parameters */
 function knobs(el) {
-  const ins = [...el.querySelectorAll('input')], val = el.querySelector('.val');
-  const p = { hue: 200, count: 8, size: 1, rot: 0 };
-  const st = mount(el, w => w < 640 ? 1.05 : 0.42);
+  const ins = [...el.querySelectorAll('input')], val = el.querySelector('.val'), [bShuf, bPile] = el.querySelectorAll('.bt');
+  const p = { hue: 200, count: 8, size: 1, rot: 0 }, q = { ...p };
+  let pile = 0, piled = false;
+  const st = mount(el, w => w < 640 ? 1.36 : 0.36);
   const read = () => { p.hue = +ins[0].value; p.count = +ins[1].value; p.size = ins[2].value / 100; p.rot = ins[3].value / 100 * TAU; };
-  st.draw = () => {
+  const paint = () => {
     if (st.w < 40) return;
-    const { x, w, h } = st; x.fillStyle = PAPER2; x.fillRect(0, 0, w, h);
-    const cols = w < 640 ? 3 : 6, rows = w < 640 ? 3 : 2, gap = 12;
-    const s = Math.min((w - gap * (cols + 1)) / cols, (h - gap * (rows + 1)) / rows);
-    const ox = (w - (cols * s + (cols - 1) * gap)) / 2, oy = (h - (rows * s + (rows - 1) * gap)) / 2;
-    let k = 0;
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++, k++) {
-      const q = { hue: (p.hue + k * 9) % 360, count: p.count, size: p.size * (0.92 + (k % 3) * 0.05), rot: p.rot + k * 0.05 };
-      hollow(x, ox + i * (s + gap) + s / 2, oy + j * (s + gap) + s / 2, s, q);
+    const { x, w, h } = st; x.globalAlpha = 1; x.fillStyle = PAPER; x.fillRect(0, 0, w, h);
+    const cols = w < 640 ? 3 : 6, rows = 12 / cols, gap = w < 640 ? 8 : 14, s = Math.min((w - gap * (cols - 1)) / cols, (h - gap * (rows - 1)) / rows);
+    const ox = 0, oy = (h - (rows * s + (rows - 1) * gap)) / 2, big = Math.min(h, w) / s, e = smooth(pile);
+    for (let k = 0; k < 12; k++) {
+      const i = k % cols, j = Math.floor(k / cols), k2 = smooth(clamp01(pile * 1.5 - k * 0.045));
+      const cx = lerp(ox + i * (s + gap) + s / 2, w / 2, k2), cy = lerp(oy + j * (s + gap) + s / 2, h / 2, k2), z = s * lerp(1, big, k2);
+      /* laid on top of each other, each sheet counts for one twelfth */
+      x.globalAlpha = lerp(1, 1 / (k + 1), k2);
+      hollow(x, cx, cy, z, { hue: (q.hue + k * 9) % 360, count: Math.round(q.count), size: q.size * (0.92 + (k % 3) * 0.05), rot: q.rot + k * 0.05 });
     }
-    val.textContent = `${cols * rows} outputs, one picture`;
+    x.globalAlpha = 1;
+    val.textContent = e > 0.9 ? 'Twelve sheets in one pile' : '12 outputs, one picture';
   };
-  ins.forEach(i => i.addEventListener('input', () => { read(); st.draw(); }));
-  el.querySelector('.bt').addEventListener('click', () => {
+  st.draw = paint;
+  const kick = live(el, dt => { const f = RM ? 1 : Math.min(1, dt * 9); let mv = 0; for (const k in p) { const d = p[k] - q[k]; q[k] += d * f; mv += Math.abs(d); } const g = piled ? 1 : 0, d = g - pile; pile = RM ? g : Math.abs(d) < 0.002 ? g : pile + Math.sign(d) * Math.min(Math.abs(d), dt / 1.1); if (mv > 0.001 || d || dt === 0) paint(); });
+  ins.forEach(i => i.addEventListener('input', () => { read(); kick(); }));
+  bShuf.addEventListener('click', () => {
     ins[0].value = Math.random() * 360 | 0; ins[1].value = 4 + Math.random() * 12 | 0; ins[2].value = 70 + Math.random() * 60 | 0; ins[3].value = Math.random() * 100 | 0;
-    read(); st.draw();
+    read(); kick();
   });
-  read();
+  bPile.addEventListener('click', () => { piled = !piled; bPile.textContent = piled ? 'Spread them out' : 'Lay them on top of each other'; bPile.classList.toggle('on', piled); kick(); });
+  read(); Object.assign(q, p);
 }
 
 /* Study 3: the feed */
@@ -166,9 +181,11 @@ function feed(el) {
     li.append(thumb(posts + thoughts + 3, kind), body);
     list.prepend(li);
     while (list.children.length > 7) list.lastChild.remove();
+    if (!RM && li.animate) { const d = li.offsetHeight + 10; [...list.children].forEach((o, k) => o.animate(k ? [{ transform: `translateY(${-d}px)` }, { transform: 'none' }] : [{ opacity: 0, transform: `translateY(${-d * 0.4}px) scale(.96)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,1,.36,1)' })); }
     if (kind === 'sale') posts++; else thoughts++;
     val.textContent = `${posts} sales ${posts === 1 ? 'post' : 'posts'}, ${thoughts} ${thoughts === 1 ? 'thought' : 'thoughts'}`;
   };
+  [bSale, bThought].forEach(b => b.addEventListener('click', () => list.setAttribute('aria-live', 'polite')));
   bSale.addEventListener('click', () => add('sale'));
   bThought.addEventListener('click', () => add('note'));
   bClear.addEventListener('click', () => { list.textContent = ''; posts = thoughts = 0; si = ni = 0; for (let i = 0; i < 4; i++) add('sale'); });
@@ -186,53 +203,54 @@ function feed(el) {
 
 /* Study 4: written forever */
 function chain(el) {
-  const val = el.querySelector('.val'), [bMint, bDel] = el.querySelectorAll('.bt');
-  const blocks = [];
-  let shake = 0, msg = '', msgT = 0, raf = 0, made = 0;
-  const st = mount(el, w => w < 640 ? 0.9 : 0.34);
-  const start = new Date(2026, 11, 22);
-  const mint = () => {
-    const d = new Date(start.getTime() + made * 86400000 * 37);
-    blocks.push({ seed: 13 + made * 7, date: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), born: performance.now() });
-    made++; loop();
-  };
-  const loop = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
-  const tick = now => {
-    st.draw(now);
-    const busy = blocks.some(b => now - b.born < 600) || now < shake || now < msgT;
-    if (busy && !RM) raf = requestAnimationFrame(tick);
-  };
-  st.draw = now => {
+  const val = el.querySelector('.val'), [bMint, bDel] = el.querySelectorAll('.bt'), box = el.querySelector('.cv');
+  const blocks = [], start = new Date(2026, 11, 22), NAVY = '#1D2A52';
+  let cam = 0, camV = 0, drag = null, msg = 0, wind = 0;
+  const st = mount(el, w => w < 640 ? 0.98 : 0.36);
+  const geo = () => { const n = st.w < 640, bw = n ? Math.min(150, st.w * 0.4) : Math.min(210, st.h * 0.46); return { bw, bh: bw + (n ? 44 : 50), g: bw + (n ? 22 : 44), top: n ? 64 : 76 }; };
+  const sheet = b => { const { bw, bh } = geo(), d = Math.min(2, devicePixelRatio || 1); if (b.cv && b.bw === bw) return b.cv; const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = bw * d; c.height = bh * d; x.setTransform(d, 0, 0, d, 0, 0);
+    x.fillStyle = '#F4EEDF'; x.fillRect(0, 0, bw, bh); const m = bw * 0.05; hollow(x, bw / 2, bw / 2, bw - m * 2, { hue: b.seed * 41 % 360, count: 6 + b.seed % 6, size: 1, rot: b.seed }); x.strokeStyle = 'rgba(29,42,82,.25)'; x.lineWidth = 1; x.strokeRect(m, m, bw - m * 2, bw - m * 2);
+    const f = bw < 160 ? 12.5 : 14; label(x, b.date, m, bh - f - 11, f, NAVY, 'left', 600); label(x, 'Chista', m, bh - 9, f, '#B0322A', 'left', 600); b.cv = c; b.bw = bw; return c; };
+  const last = () => { const { g } = geo(); return Math.max(0, blocks.length * g + 30 - st.w); };
+  const mint = quiet => { const i = blocks.length, d = new Date(start.getTime() + i * 86400000 * 37);
+    blocks.push({ seed: 13 + i * 7, date: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }), y: quiet ? 0 : -st.h * 0.9, vy: 0, a: quiet ? 0 : 0.35, va: quiet ? 0.25 : 0, knot: quiet ? 1 : 0 });
+    if (!quiet) { const n = blocks[i - 1]; if (n) n.va += 0.9; drag = null; } goal = null; kick(); };
+  let goal = null;
+  const step = (dt, t) => {
     if (st.w < 40) return;
-    now = now || performance.now();
-    const { x, w, h } = st; x.fillStyle = NIGHT; x.fillRect(0, 0, w, h);
-    const narrow = w < 640, cols = narrow ? 3 : 7, bw = Math.min(130, (w - 40) / cols - 14), bh = bw + 40, gap = 14;
-    const rows = Math.ceil(Math.max(1, blocks.length) / cols);
-    const oy = Math.max(24, (h - rows * (bh + gap) - 40) / 2);
-    const vis = blocks.slice(-cols * Math.max(1, Math.floor((h - 60) / (bh + gap))));
-    vis.forEach((b, i) => {
-      const cx = (w - (cols * bw + (cols - 1) * gap)) / 2 + (i % cols) * (bw + gap), cy = oy + Math.floor(i / cols) * (bh + gap);
-      const k = RM ? 1 : Math.min(1, (now - b.born) / 600), ease = 1 - Math.pow(1 - k, 3);
-      const sx = now < shake && b === blocks[blocks.length - 1] ? Math.sin(now / 28) * 6 * (shake - now) / 500 : 0;
-      x.save(); x.globalAlpha = ease; x.translate(cx + sx, cy + (1 - ease) * -24);
-      x.strokeStyle = 'rgba(241,233,214,.35)'; x.lineWidth = 1; x.strokeRect(0, 0, bw, bh);
-      hollow(x, bw / 2, bw / 2 + 6, bw - 12, { hue: b.seed * 41 % 360, count: 6 + b.seed % 6, size: 1, rot: b.seed });
-      label(x, b.date, 6, bh - 22, 11.5, SOFT);
-      label(x, 'Chista', 6, bh - 8, 11.5, GOLD, 'left', 600);
-      x.restore();
-      if (i % cols) { x.strokeStyle = 'rgba(201,162,75,.6)'; x.beginPath(); x.moveTo(cx - gap, cy + bh / 2); x.lineTo(cx, cy + bh / 2); x.stroke(); }
-    });
-    if (!blocks.length) label(x, 'Nothing minted yet.', w / 2, h / 2, 15, MUTE, 'center');
-    if (now < msgT) { x.globalAlpha = Math.min(1, (msgT - now) / 400); label(x, msg, w / 2, h - 18, narrow ? 14 : 16, INK, 'center', 600); x.globalAlpha = 1; }
+    const { x, w, h } = st, { bw, bh, g, top } = geo(), end = last(), h2 = dt / 2;
+    if (!drag) { const to = goal == null ? end : goal; for (let k = 0; k < 2; k++) { camV += ((to - cam) * 60 - camV * 14) * h2; cam += camV * h2; } if (RM) cam = to; }
+    msg = Math.max(0, msg - dt); wind *= 0.92;
+    blocks.forEach((b, i) => { for (let k = 0; k < 2; k++) {
+      b.vy += (-b.y * 210 - b.vy * (b.y < -4 ? 9 : 15)) * h2; b.y += b.vy * h2;
+      const nb = ((blocks[i - 1] || b).a + (blocks[i + 1] || b).a) / 2; b.va += (-Math.sin(b.a) * 26 + (nb - b.a) * 7 + wind * (0.7 + (i % 3) * 0.3) - b.va * 1.5 + Math.sin(t * 0.8 + i * 0.9) * 0.12) * h2; b.a += b.va * h2; }
+      if (RM) { b.y = b.a = 0; } if (Math.abs(b.y) < 8) b.knot = Math.min(1, b.knot + dt * 4); });
+    x.fillStyle = NIGHT; x.fillRect(0, 0, w, h);
+    const px = i => i * g + g / 2 + 8 - cam, sag = b => Math.max(0, b.y) * 0.75;
+    /* the thread */
+    x.strokeStyle = GOLD; x.lineWidth = 2.5; x.lineCap = 'round'; x.beginPath(); x.moveTo(px(-1), top - 16);
+    blocks.forEach((b, i) => { const y = top + sag(b), X = px(i), P = i ? top + sag(blocks[i - 1]) : top - 16, X0 = px(i - 1); x.bezierCurveTo(X0 + g * 0.35, P + 15, X - g * 0.35, y + 15, X, y); });
+    x.stroke();
+    if (blocks.length) { const b = blocks[blocks.length - 1], X = px(blocks.length - 1), y = top + sag(b); x.globalAlpha = 0.5; x.setLineDash([2, 9]); x.beginPath(); x.moveTo(X, y); x.quadraticCurveTo(X + g * 0.6, y + 22, X + g * 3, top - 30); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
+    blocks.forEach((b, i) => { const X = px(i); if (X < -bw || X > w + bw) return; x.save(); x.translate(X, top + b.y); x.rotate(b.a);
+      x.strokeStyle = GOLD; x.lineWidth = 1.6; x.beginPath(); x.moveTo(0, 0); x.lineTo(-bw * 0.2, 18); x.moveTo(0, 0); x.lineTo(bw * 0.2, 18); x.stroke();
+      x.drawImage(sheet(b), -bw / 2, 18, bw, bh);
+      x.fillStyle = GOLD; for (const s of [-1, 1]) { x.beginPath(); x.arc(s * bw * 0.2, 20, 3.2, 0, TAU); x.fill(); }
+      x.beginPath(); x.arc(0, 0, 5.5 * b.knot, 0, TAU); x.fill(); x.restore(); });
+    if (msg > 0) { const a = Math.min(1, msg * 2.5, (2.6 - msg) * 6 + (RM ? 1 : 0)); x.globalAlpha = Math.max(0, a); label(x, 'It stays, attached to your name.', w / 2, h - 22, w < 640 ? 17 : 24, INK, 'center', 600); x.globalAlpha = 1; }
     val.textContent = `${blocks.length} on chain, 0 removed`;
   };
-  bMint.addEventListener('click', mint);
-  bDel.addEventListener('click', () => {
-    if (!blocks.length) return;
-    shake = performance.now() + 500; msg = 'It stays. Attached to your name.'; msgT = performance.now() + 2200; loop();
-    if (RM) st.draw(msgT - 1);
-  });
-  for (let i = 0; i < 3; i++) { mint(); blocks[i].born = -1e6; }
+  st.draw = () => step(0, 0);
+  const kick = live(el, step);
+  bMint.addEventListener('click', () => mint(false));
+  bDel.addEventListener('click', () => { const b = blocks[blocks.length - 1]; if (!b) return; goal = null; b.vy = RM ? 0 : 1050; b.va += 2.2; msg = 2.6; kick(); });
+  box.addEventListener('pointerdown', e => { drag = { x: e.clientX, c: cam }; });
+  addEventListener('pointermove', e => { if (!drag) return; const d = e.clientX - drag.x, was = cam; cam = Math.max(-40, Math.min(last() + 40, drag.c - d)); wind = Math.max(-9, Math.min(9, (cam - was) * 0.7)); if (RM) kick(); });
+  const up = () => { if (drag) { goal = Math.max(0, Math.min(last(), cam)); camV = 0; drag = null; } };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  box.addEventListener('pointermove', e => { if (!drag && e.pointerType === 'mouse') wind = Math.max(-5, Math.min(5, e.movementX * 0.35)); });
+  for (let i = 0; i < 5; i++) mint(true);
+  cam = last();
 }
 
 const MAP = { clock, knobs, feed, chain };

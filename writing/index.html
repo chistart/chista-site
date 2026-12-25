@@ -313,9 +313,9 @@ figcaption>div,figcaption>:not(span){grid-column:5 / span 7}
 .card:hover h2{color:var(--red)}
 @media (max-width:760px){.card{grid-template-columns:1fr}}
 .card{position:relative}a.rd{color:inherit;text-decoration:none;display:inline-block;margin:0 26px 12px 0}.go::after{content:"";position:absolute;inset:0}.md{position:relative;z-index:1}.md:hover{color:var(--red)}
-</style><style>@media (max-width:600px){.top .sig{display:none}.top nav{gap:12px;font-size:10px;letter-spacing:.04em}.top nav a{white-space:nowrap}}@media (max-width:376px){.top nav{gap:9px;font-size:9.5px;letter-spacing:.02em}}</style></head><body>
-<div class="top"><a class="logo" href="../" aria-label="Chista — home"><img class="seal" src="../seal.png" alt=""><img class="sig" src="../sig.png" alt="Chista"></a>
-<nav><a href="../">Works</a><a href="../#index">Index</a><a href="/open-projects/">Open Projects</a><a class="on" href="./">Writing</a><a href="/cv/">CV</a></nav></div>
+</style><style></style><link rel="stylesheet" href="/assets/nav.css"></head><body>
+<div class="top"><a class="logo nvl" href="/" aria-label="Chista, home"><img class="k" src="/seal.png" alt="" width="32" height="32"><img class="s sigimg" src="/sig.png" alt="" width="33" height="36"></a>
+<nav class="sn" id="nav" aria-label="Main"><a href="/">Works</a><a href="/#index">Index</a><a href="/open-projects/">Open Projects</a><a href="/writing/" class="on" aria-current="page">Writing</a><a href="/#index/about">About</a><a href="/cv/">CV</a><a href="/#index/collect">Collect</a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <main class="wl"><h1>Writing</h1><p class="in">Notes from the studio on painting, code, and what an algorithm can and cannot decide.</p>
 <a class="card" href="seventy-eight-ancestors/"><div class="pv"><img src="seventy-eight-ancestors/img/card.jpg" alt="Chista, Nue, three imaginary creatures of one family" style="width:100%;height:100%;object-fit:cover;display:block;background:#F3ECDD"></div>
 <div><span class="k">Essay · December 2026</span><h2>Seventy-Eight <em>Ancestors</em></h2><p>The family behind the creatures of Nue.</p><span class="rd">Read the essay</span></div></a>
@@ -891,4 +891,5 @@ if (bar) addEventListener('scroll', () => { const h = document.documentElement; 
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
 })();
-</script></body></html>
+</script><script src="/assets/nav.js" defer></script>
+</body></html>

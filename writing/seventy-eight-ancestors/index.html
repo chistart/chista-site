@@ -97,7 +97,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
  .back .s{margin-top:40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:420px){.top{padding:14px 14px}.top nav{gap:12px;font-size:13.5px}.logo .sig{display:none}}
+
 .mast .im{grid-column:8 / span 5;margin:0;align-self:end}
 .mast .im img{display:block;width:100%;height:auto}
 .mast .im figcaption{position:static;margin-top:10px;font-family:var(--sans);font-size:13px;color:var(--mute)}
@@ -123,11 +123,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 }
 .pp img{mix-blend-mode:normal}.pp picture img{max-width:1352px;margin:0 auto}
 .gen .pa img{width:100%;aspect-ratio:5/6;object-fit:contain}.blood{display:flex;height:6px;margin-top:16px}.blood i{display:block}
-</style></head>
+</style><link rel="stylesheet" href="/assets/nav.css"></head>
 <body>
 <div id="progress"></div>
-<div class="top"><a class="logo" href="../../" aria-label="Chista, home"><img class="seal" src="../../seal.png" alt=""><img class="sig" src="../../sig.png" alt="Chista"></a>
-<nav><a href="../../">Works</a><a href="../../#index">Index</a><a href="/open-projects/">Open Projects</a><a class="on" href="../">Writing</a><a href="/cv/">CV</a></nav></div>
+<div class="top"><a class="logo nvl" href="/" aria-label="Chista, home"><img class="k" src="/seal.png" alt="" width="32" height="32"><img class="s sigimg" src="/sig.png" alt="" width="33" height="36"></a>
+<nav class="sn" id="nav" aria-label="Main"><a href="/">Works</a><a href="/#index">Index</a><a href="/open-projects/">Open Projects</a><a href="/writing/" class="on" aria-current="true">Writing</a><a href="/#index/about">About</a><a href="/cv/">CV</a><a href="/#index/collect">Collect</a></nav><button class="mb" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 <header class="mast">
 <div class="t"><h1>Seventy-Eight Ancestors</h1>
 <p class="sub">The family behind the creatures of Nue</p>
@@ -163,4 +163,5 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <div class="s"><h3>Read next</h3><ul class="works"><li><a href="../when-selling-fast/">When Selling Fast Erases the Artist<span>Essay</span></a></li><li><a href="../the-right-to-lose-control/">The Right to Lose Control<span>Essay</span></a></li><li><a href="../beyond-the-algorithm/">Beyond the Algorithm<span>Essay</span></a></li></ul></div></section>
 <footer><a href="../">Writing</a><a href="../../">chista.design</a></footer>
 <script>const bar=document.getElementById("progress");addEventListener("scroll",()=>{const h=document.documentElement;bar.style.transform=`scaleX(${h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)})`},{passive:true});</script>
+<script src="/assets/nav.js" defer></script>
 </body></html>

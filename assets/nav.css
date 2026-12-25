@@ -1,0 +1,26 @@
+/* One header for every page. Loaded last, so it wins over each page's own header rules. */
+.sn.sn.sn,.mb{--nv-p:#1D2A52;--nv-i:#F1E9D6;--nv-g:#C9A24B;font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:500;letter-spacing:0;text-transform:none}
+.sn.sn.sn{display:flex;gap:clamp(16px,2vw,30px);font-size:15px;line-height:1.2}
+.sn.sn.sn a{position:relative;padding:8px 0;border:0;text-decoration:none;white-space:nowrap;color:var(--nv-i);-webkit-tap-highlight-color:transparent}
+.sn.sn.sn a::after{content:'';position:absolute;left:0;right:0;bottom:3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.sn.sn.sn a.on::after{transform:none}
+.mb{display:none;appearance:none;background:none;border:0;margin:0;padding:12px 0 12px 20px;min-height:44px;font-size:17px;line-height:20px;color:var(--nv-i);cursor:pointer;position:relative;z-index:2;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sn a:focus-visible,.mb:focus-visible{outline:2px solid var(--nv-g);outline-offset:4px}
+.nvl{display:flex;align-items:center;gap:12px;text-decoration:none;position:relative;z-index:2}
+.nvl .k{display:block;width:32px;height:auto;margin:0}
+.nvl .s{display:block;height:36px;width:auto;margin:8px 0 0}
+body.dark .sn.sn.sn,body.dark .mb{display:none}
+@media (hover:hover) and (pointer:fine){.sn.sn.sn a:hover::after{transform:none}}
+@media (max-width:860px){
+ .mb{display:block}
+ .sn.sn.sn{position:fixed;inset:0;z-index:1;flex-direction:column;justify-content:flex-end;gap:2px;background:var(--nv-p);padding:96px clamp(18px,5vw,40px) max(40px,calc(env(safe-area-inset-bottom) + 24px));font-size:clamp(34px,min(11.5vw,8.2svh),60px);font-weight:600;letter-spacing:-.04em;line-height:1;overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s .2s}
+ .sn.sn.sn a{align-self:flex-start;padding:7px 0;transform:translateY(14px);transition:transform .4s cubic-bezier(.22,1,.36,1)}
+ .sn.sn.sn a::after{display:none}
+ .sn.sn.sn a.on{color:var(--nv-g)}
+ .sn.sn.sn a:active{color:var(--nv-g)}
+ html.menu .sn.sn.sn{visibility:visible;opacity:1;transition:opacity .24s ease}
+ html.menu .sn.sn.sn a{transform:none;transition-delay:calc(var(--i,0)*28ms)}
+ html.menu,html.menu body{overflow:hidden}
+ html.menu .top,html.menu header:has(.sn){z-index:80}
+}
+@media (prefers-reduced-motion:reduce){.sn.sn.sn,.sn.sn.sn a,.sn.sn.sn a::after{transition:none!important;transform:none}.sn.sn.sn a:not(.on)::after{transform:scaleX(0)}}
